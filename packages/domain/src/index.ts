@@ -1,4 +1,5 @@
 export type Environment = 'mock' | 'sandbox' | 'production';
+export type * from './trade.js';
 export type PreviewTheme = 'dark' | 'light';
 export type PreviewState = 'active' | 'loading' | 'empty' | 'error' | 'disabled';
 export type ErrorCode = 'AUTHENTICATION_REQUIRED' | 'NOT_FOUND' | 'INVALID_REQUEST' | 'INTERNAL_ERROR';
@@ -9,6 +10,38 @@ export interface ApiError {
 export interface SessionContext {
   userId: string;
   sessionId: string;
+}
+
+export interface MonetaryUnit {
+  readonly id: string;
+  readonly scale: number;
+}
+
+export interface Money {
+  readonly unit: MonetaryUnit;
+  readonly minorUnits: string;
+}
+
+function validateUnit(unit: MonetaryUnit): void {
+  if (!/^[A-Za-z0-9:_-]{1,80}$/.test(unit.id) || !Number.isInteger(unit.scale) || unit.scale < 0 || unit.scale > 30) {
+    throw new RangeError('Invalid monetary unit.');
+  }
+}
+
+// JSON carries integers as strings so large balances survive serialization exactly.
+export function moneyFromMinorUnits(unit: MonetaryUnit, minorUnits: string): Money {
+  validateUnit(unit);
+  if (!/^(0|[1-9][0-9]{0,77})$/.test(minorUnits)) throw new RangeError('Invalid minor units.');
+  return { unit: { id: unit.id, scale: unit.scale }, minorUnits };
+}
+
+export function parseMoney(unit: MonetaryUnit, decimal: string): Money {
+  validateUnit(unit);
+  const parts = /^(0|[1-9][0-9]{0,77})(?:\.([0-9]{1,30}))?$/.exec(decimal);
+  const whole = parts?.[1];
+  const fraction = parts?.[2] ?? '';
+  if (whole === undefined || fraction.length > unit.scale) throw new RangeError('Invalid decimal or currency scale.');
+  return moneyFromMinorUnits(unit, (whole + fraction.padEnd(unit.scale, '0')).replace(/^0+(?=\d)/, ''));
 }
 
 export const coinSymbols = ['USDT', 'BTC', 'ETH', 'BNB', 'SOL', 'XRP'] as const;

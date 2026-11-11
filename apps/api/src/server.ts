@@ -1,9 +1,13 @@
+import { Pool } from 'pg';
 import { createApp } from './app.js';
 import { readConfig } from './config.js';
+import { createOrderReader } from './db/orders.js';
 
 try {
   const config = readConfig();
-  const server = createApp(config);
+  const pool = config.databaseUrl ? new Pool({ connectionString: config.databaseUrl }) : undefined;
+  const server = createApp(config, { orders: pool ? createOrderReader(pool) : undefined });
+  if (pool) server.addHook('onClose', () => pool.end());
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {
     process.once(signal, () => { void server.close(); });
   }

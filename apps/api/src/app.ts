@@ -2,11 +2,12 @@ import Fastify from 'fastify';
 import type { ApiError, ErrorCode } from '@bridle/domain';
 import type { Config } from './config.js';
 import { noSession, type SessionResolver } from './auth/session.js';
+import type { OrderReader } from './db/orders.js';
 import { createMockHomeProvider, type HomePreviewProvider } from './providers/home.js';
 
 export function createApp(
   config: Config,
-  dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider } = {},
+  dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader } = {},
 ) {
   const app = Fastify({ logger: false });
   const home = dependencies.home ?? createMockHomeProvider();
@@ -26,6 +27,18 @@ export function createApp(
     const session = await sessions.resolve(request);
     if (!session) return reply.code(401).send(error('AUTHENTICATION_REQUIRED', 'Sign in to continue.', request.id));
     return { userId: session.userId };
+  });
+  app.get<{ Params: { orderId: string } }>('/v1/orders/:orderId', async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
+    const session = await sessions.resolve(request);
+    if (!session) return reply.code(401).send(error('AUTHENTICATION_REQUIRED', 'Sign in to continue.', request.id));
+    const { orderId } = request.params;
+    if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(orderId)) {
+      return reply.code(400).send(error('INVALID_REQUEST', 'Check the order ID and try again.', request.id));
+    }
+    const order = await dependencies.orders?.findForOwner(config.environment, session.userId, orderId);
+    if (!order) return reply.code(404).send(error('NOT_FOUND', 'This order was not found.', request.id));
+    return { id: order.id, side: order.side, status: order.status, revision: order.revision, updatedAt: order.updatedAt };
   });
 
   app.setNotFoundHandler((request, reply) => reply.code(404).send(error('NOT_FOUND', 'This route was not found.', request.id)));

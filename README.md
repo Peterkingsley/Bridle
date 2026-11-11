@@ -41,4 +41,4 @@ For schema setup only, create a dedicated PostgreSQL database named `bridle_mock
 | `apps/api` | Fastify service, config, auth boundary and mock adapters |
 | `apps/api/migrations` | PostgreSQL migration history |
 
-Mock and sandbox select the same local adapters at this stage. Production configuration fails closed. The first external integrations will require the owner’s approved test setup for Greenstreet, Smile ID, Google, Apple and Resend. Module 18A adds durable trade, money and ledger contracts before live settlement work.
+Mock and sandbox select the same local adapters at this stage. Production configuration fails closed. The first external integrations will require the owner’s approved test setup for Greenstreet, Smile ID, Google, Apple and Resend. See the [Module 18A trade and ledger contracts](docs/trade-contracts.md) for the schema and order status API.
