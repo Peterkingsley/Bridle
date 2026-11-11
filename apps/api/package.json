@@ -1,0 +1,16 @@
+{
+  "name": "@bridle/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --conditions=development --env-file-if-exists=.env --import tsx src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --conditions=development --import tsx --test test/*.test.ts",
+    "db:migrate": "node --conditions=development --env-file-if-exists=.env --import tsx src/db/migrate.ts"
+  },
+  "dependencies": { "@bridle/domain": "0.1.0", "fastify": "^5.12.8", "pg": "^8.23.1" },
+  "devDependencies": { "@types/pg": "^8.15.0" }
+}

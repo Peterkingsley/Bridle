@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Bridle",
+    "slug": "bridle",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.bridle.app.sandbox" },
+    "android": { "package": "com.bridle.app.sandbox" },
+    "web": { "bundler": "metro" }
+  }
+}

@@ -1,0 +1,39 @@
+name: Check Bridle
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bridle_ci
+          POSTGRES_PASSWORD: bridle_ci
+          POSTGRES_DB: bridle_mock
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bridle_ci -d bridle_mock"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:api
+      - run: npm run build:mobile
+      - name: Verify database bootstrap is repeatable
+        run: |
+          npm run db:migrate
+          npm run db:migrate
+        env:
+          BRIDLE_DATABASE_URL: postgresql://bridle_ci:bridle_ci@localhost:5432/bridle_mock
