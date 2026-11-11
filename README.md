@@ -18,7 +18,7 @@ The API binds to `127.0.0.1:3000`. Check `GET /health` and `GET /v1/preview/home
 
 ## Components and design
 
-Copy `apps/mobile/.env.example` to `apps/mobile/.env` and uncomment the preview setting to open the internal component gallery on restart. It has light and dark themes, active, loading, empty, error and disabled examples, a picker, and the swipe control with a button alternative.
+Copy `apps/mobile/.env.example` to `apps/mobile/.env` and uncomment the preview setting. Restart Metro with `npm run start -w @bridle/mobile -- --clear` so it picks up the change. The component gallery has light and dark themes, active, loading, empty, error and disabled examples, a picker, and the swipe control with a button alternative.
 
 See the [component map](docs/design.md) for the approved Figma references and coin artwork sources. The Home menu and shortcuts navigate to bounded route placeholders for the next modules.
 
