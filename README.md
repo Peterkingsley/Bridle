@@ -1,6 +1,6 @@
 # Bridle
 
-iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03 and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally; Resend inbox delivery remains to verify.
+iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03 and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally; Resend sandbox inbox delivery is verified.
 
 ## Start locally
 
@@ -22,7 +22,7 @@ Set `EXPO_PUBLIC_BRIDLE_API_URL` to the API origin to enable session bootstrap. 
 
 Module 03 needs a migrated database and a random server-only `BRIDLE_OTP_PEPPER` of at least 32 characters. Configure those in the private `apps/api/.env` file. Local mock email can use the explicit fixture code `123456` through `BRIDLE_MOCK_EMAIL_CODE`. It is rejected outside mock environment. Set `BRIDLE_WEB_ORIGIN=http://localhost:8083`, set `EXPO_PUBLIC_BRIDLE_API_URL=http://localhost:3000` in the mobile environment, and run `npm run web -w @bridle/mobile -- --port 8083` for browser review. Use the same hostname on both services for browser cookies.
 
-See the [registration contract](docs/registration.md) for endpoints and limits and the [Resend setup guide](docs/email-setup.md) for actual test email delivery. Resend configuration and live delivery are pending. The [verification email HTML](apps/api/templates/verify-email.html) is ready to import and review.
+See the [registration contract](docs/registration.md) for endpoints and limits and the [Resend setup guide](docs/email-setup.md) for actual test email delivery. The local sandbox is configured for Resend; its test email was marked Delivered and inbox receipt was confirmed. Native device UI and verification using a real delivered code remain to test. The [verification email HTML](apps/api/templates/verify-email.html) is published in Resend.
 
 ## Components and design
 

@@ -21,4 +21,4 @@ Native session tokens and resumable challenge handles use Expo SecureStore. An i
 
 The new-account Home uses zero volume and XP and displays the existing identity verification prompt. Email verification leaves identity status unverified. Provider KYC is Module 05.
 
-Mock mode can use the explicit local fixture code 123456 through `BRIDLE_MOCK_EMAIL_CODE`. A fixed code is rejected in sandbox and production. The local setup uses mock delivery and performs no email sends. See [email setup](email-setup.md) to configure Resend test delivery.
+Mock mode can use the explicit local fixture code 123456 through `BRIDLE_MOCK_EMAIL_CODE`. A fixed code is rejected in sandbox and production. Default mock setup performs no email sends. The configured local sandbox now uses Resend, with provider delivery and inbox receipt confirmed for the test recipient. See [email setup](email-setup.md) for configuration and remaining acceptance checks.

@@ -1,12 +1,16 @@
 # Bridle test email setup
 
-The verification template was published in Resend on 18 November 2026. Its ID is `532eb308-f6e6-47a4-9184-6ee9c9242765`. `CODE` is a string with no fallback; `EXPIRES_MINUTES` is a number with fallback 10. Sending-key configuration, sender-domain verification and actual inbox delivery remain to confirm. The local app still uses mock email delivery.
+Sandbox email delivery was verified on 18 November 2026. The actual signup endpoint sent a verification email through Resend, Resend marked it Delivered, and Peter confirmed inbox receipt. The temporary test challenge was then closed; this test did not create an account. Native device UI and verification using a real delivered code remain to test.
+
+The published template ID is `532eb308-f6e6-47a4-9184-6ee9c9242765`. `CODE` is a string with no fallback; `EXPIRES_MINUTES` is a number with fallback 10. The sender is `Bridle <onboarding@akademi.study>`. Its DKIM and sending SPF/MX records are verified in Resend. The domain's Partially Failed status comes from conflicting receiving MX records; those records were left unchanged.
+
+The local backend uses the dedicated sandbox database and real Resend email delivery, restricted to the configured test recipient. Financial adapters remain mock. The sending key is stored only in the ignored backend environment file. Peter plans to replace that key later; no key value belongs in documentation or source control.
 
 Resend's test sender can send to the email address associated with your Resend account before a custom domain is verified. Sending to other people requires a verified domain. [Resend test sender rules](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
 
 ## Publish the verification template
 
-1. Open Templates in your Resend dashboard and create a template named Bridle Email Verification.
+1. The existing template is published as Email Verification. When recreating it, open Templates in your Resend dashboard and create a template named Bridle Email Verification.
 2. Import or paste the HTML from `apps/api/templates/verify-email.html`. Use the template alias `bridle-email-verification` if available.
 3. Define `CODE` as a string variable with no fallback. Define `EXPIRES_MINUTES` as a number variable with a fallback of 10. The HTML uses Resend's triple-brace syntax.
 4. Set the subject to `Verify your Bridle email`. For testing, set the sender to `Bridle <onboarding@resend.dev>`.
@@ -32,7 +36,7 @@ Change these values in that private file.
 ```dotenv
 BRIDLE_ENV=sandbox
 BRIDLE_EMAIL_MODE=resend
-BRIDLE_EMAIL_FROM=Bridle <onboarding@resend.dev>
+BRIDLE_EMAIL_FROM=Bridle <onboarding@akademi.study>
 BRIDLE_RESEND_TEMPLATE_ID=532eb308-f6e6-47a4-9184-6ee9c9242765
 BRIDLE_EMAIL_TEST_RECIPIENTS=YOUR_RESEND_ACCOUNT_EMAIL
 RESEND_API_KEY=YOUR_PRIVATE_SENDING_KEY
@@ -53,4 +57,4 @@ For delivery simulations, Resend documents designated test recipients. [Testing 
 
 ## Add a Bridle domain later
 
-Choose a domain you own, then add a sending domain or subdomain in Resend's Domains page. Copy the exact DNS records Resend supplies to your DNS provider, verify the domain, and change `BRIDLE_EMAIL_FROM` to an address on that verified domain. Update the test-recipient list when expanding the sandbox to more testers. The choice and purchase of a domain remain yours.
+The existing verified sending domain is used for this sandbox. To use a dedicated Bridle domain later, choose a domain you own, then add a sending domain or subdomain in Resend's Domains page. Copy the exact DNS records Resend supplies to your DNS provider, verify the domain, and change `BRIDLE_EMAIL_FROM` to an address on that verified domain. Update the test-recipient list when expanding the sandbox to more testers. The choice and purchase of a domain remain yours.
