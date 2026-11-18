@@ -54,4 +54,6 @@ Reset and login emails use their separate checked-in HTML templates and the exis
 
 Local lint/type checks, database integration tests and browser checks cover valid/invalid credentials, two-step gating, expiry, renewal and replay, logout, owned device revocation, generic recovery, reset replay and purpose separation, code limits, provider failure fixtures, untrusted identity email, callback state/PKCE, relay profile preservation and account-link conflicts. Browser acceptance exercises both themes, pasted codes, restart restoration and normal login after reset. Native device UI and real Google/Apple sign-in remain unverified.
 
+The actual sandbox recovery endpoint submitted the purpose-specific reset email through Resend, and Peter confirmed inbox receipt. Its temporary challenge was closed without changing a password. Verification using a real delivered code remains an acceptance check.
+
 Reference guidance: [OWASP password recovery](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html), [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
