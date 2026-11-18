@@ -3,6 +3,7 @@ import { hash, argon2id } from 'argon2';
 import type { Pool, PoolClient } from 'pg';
 import { signupValidation, type EmailChallenge, type PendingSignup, type RegistrationError, type SignupInput, type VerifiedSignup } from '@bridle/domain';
 import type { VerificationEmail } from '../providers/email.js';
+import { issueSession } from './shared.js';
 
 export type AuthResult<T> = { ok: true; value: T } | { ok: false; code: RegistrationError; retryAfter?: number };
 const failure = (code: RegistrationError, retryAfter?: number): AuthResult<never> => ({ ok: false, code, retryAfter });
@@ -144,7 +145,7 @@ export function createRegistration(pool: Pool, options: RegistrationOptions) {
       });
       return result.ok ? deliver(result.value,code) : result;
     },
-    async verify(token: string, code: string): Promise<AuthResult<VerifiedSignup & { sessionToken: string }>> {
+    async verify(token: string, code: string): Promise<AuthResult<VerifiedSignup & { sessionToken: string;refreshToken:string }>> {
       return transaction(async db => {
         const row = await lockChallenge(db,token);
         if (!row || row.status !== 'pending') return failure('CHALLENGE_CLOSED');
@@ -164,15 +165,12 @@ export function createRegistration(pool: Pool, options: RegistrationOptions) {
           [environment,userId,row.email,row.full_name,row.password_hash,new Date(now())],
         );
         if (!created.rowCount) return failure('INVALID_CODE');
-        const sessionToken = randomBytes(32).toString('hex');
-        await db.query('INSERT INTO bridle.auth_sessions VALUES ($1,$2,$3,$4,$5)', [
-          environment,randomUUID(),digest(sessionToken),userId,new Date(now()+86400000),
-        ]);
+        const credentials = await issueSession(db,environment,userId,now());
         await db.query(
           `UPDATE bridle.signup_challenges SET status='used',password_hash=NULL,code_digest=NULL WHERE environment=$1 AND token_hash=$2`,
           [environment,row.token_hash],
         );
-        return { ok: true, value: { userId,fullName:row.full_name,emailVerified:true,kycStatus:'unverified',sessionToken } } as const;
+        return { ok: true, value: { userId,fullName:row.full_name,emailVerified:true,kycStatus:'unverified',...credentials } } as const;
       });
     },
   };

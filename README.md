@@ -1,6 +1,6 @@
 # Bridle
 
-iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03 and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally; Resend sandbox inbox delivery is verified.
+iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03, 04A/04C and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally. Module 04B has tested provider boundaries; real Google/Apple sign-in awaits registrations and SDK integration. Resend signup inbox delivery is verified.
 
 ## Start locally
 
@@ -14,15 +14,17 @@ npm run api
 
 Run the last two commands in separate terminals. Expo prints its preview options. Use the development client matching the pinned Expo SDK, a compatible Android emulator, or `npm run web -w @bridle/mobile` for the browser review. The iOS simulator requires a Mac with Xcode. Android native builds use the Android SDK and a supported JDK. The identifiers in `apps/mobile/app.json` are provisional sandbox identifiers and need to be registered before Google or Apple sign-in.
 
-The API binds to `127.0.0.1:3000`. Check `GET /health` and `GET /v1/preview/home`. The mobile fixture preview is available independently of the API. A verified signup can issue a session. Login, renewal and revocation are Module 04.
+The API binds to `127.0.0.1:3000`. Check `GET /health` and `GET /v1/preview/home`. The mobile fixture preview is available independently of the API. Verified signup and password login issue server-backed sessions. Module 04 adds renewal, revocation, logout and password recovery.
 
 The default app now starts with the Module 02 launch player and three welcome slides. Next moves between slides. Skip and Create account open the sign-up route, and Log in opens the login route. The installation-local completion key is `bridle.onboarding.completed`. A completed welcome flow starts at login on subsequent launches. Completion is independent of authentication. Android backup is disabled so a reinstall begins with fresh local state.
 
-Set `EXPO_PUBLIC_BRIDLE_API_URL` to the API origin to enable session bootstrap. A verified session restores Home. An offline response routes to account entry with a session retry, and a startup timeout or storage read failure shows Retry. Signup and email OTP use Module 03's PostgreSQL service and native SecureStore or browser HttpOnly session credentials. Login, recovery, Google and Apple submission services follow in Module 04.
+Set `EXPO_PUBLIC_BRIDLE_API_URL` to the API origin to enable session bootstrap. A verified session restores Home. An offline response routes to account entry with a session retry, and a startup timeout or storage read failure shows Retry. Signup, login, email two-step and recovery use PostgreSQL services with native SecureStore or browser HttpOnly credentials. Access lasts 15 minutes; rotating refresh credentials last up to 7 days. Google/Apple buttons show truthful availability messages until their real integrations are ready.
 
 Module 03 needs a migrated database and a random server-only `BRIDLE_OTP_PEPPER` of at least 32 characters. Configure those in the private `apps/api/.env` file. Local mock email can use the explicit fixture code `123456` through `BRIDLE_MOCK_EMAIL_CODE`. It is rejected outside mock environment. Set `BRIDLE_WEB_ORIGIN=http://localhost:8083`, set `EXPO_PUBLIC_BRIDLE_API_URL=http://localhost:3000` in the mobile environment, and run `npm run web -w @bridle/mobile -- --port 8083` for browser review. Use the same hostname on both services for browser cookies.
 
 See the [registration contract](docs/registration.md) for endpoints and limits and the [Resend setup guide](docs/email-setup.md) for actual test email delivery. The local sandbox is configured for Resend; its test email was marked Delivered and inbox receipt was confirmed. Native device UI and verification using a real delivered code remain to test. The [verification email HTML](apps/api/templates/verify-email.html) is published in Resend.
+
+See the [Module 04 contract](docs/authentication.md) for login/recovery endpoints, session rules and rollout, and the [Google/Apple setup guide](docs/social-sign-in-setup.md) for the next provider steps. Recovery and two-step emails use their separate checked-in HTML templates; optional published Resend template IDs are also supported. Apply migration `0003_login_recovery.sql` before starting the updated API. It requires existing users to log in again.
 
 ## Components and design
 

@@ -81,3 +81,20 @@ export const previewHome = {
   level: 'Level 2',
   rates: sampleRates,
 } as const;
+export type * from './authentication.js';
+
+export function loginValidation(input:{email:string;password:string}) {
+  const errors:Partial<Record<'email'|'password',string>>={};
+  if(!input.email.trim())errors.email='Enter your email address.';
+  else if(input.email.length>254||input.email.includes('\0')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim()))errors.email='Enter a valid email address.';
+  if(!input.password)errors.password='Enter your password.';
+  else if(input.password.length>128)errors.password='Use no more than 128 characters.';
+  return errors;
+}
+export function resetPasswordValidation(password:string,confirmation:string) {
+  const errors:Partial<Record<'password'|'confirmation',string>>={};
+  if(Array.from(password).length<8)errors.password='Use at least 8 characters.';
+  else if(password.length>128)errors.password='Use no more than 128 characters.';
+  if(password!==confirmation)errors.confirmation='Your passwords don’t match.';
+  return errors;
+}

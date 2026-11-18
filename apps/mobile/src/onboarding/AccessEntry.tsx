@@ -1,11 +1,13 @@
-import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useContext,useState } from 'react';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Image } from 'expo-image';
-import { font, useTheme } from '../theme';
+import { font,ThemeContext,useTheme } from '../theme';
+import { Icon } from '../ui/Icon';
 import { Button, IconButton, Label } from '../ui/core';
 import type { EntryRoute } from './flow';
 import googleMark from '../../assets/auth/google.png';
 import appleMark from '../../assets/auth/apple.png';
+import appleWhiteMark from '../../assets/auth/apple-white.png';
 
 // Modules 03 and 04 supply the account services behind these established routes.
 export function AccessEntry({ route, navigate, back }: {
@@ -47,27 +49,39 @@ export function AccountField({ label, placeholder, email, password, value, onCha
   onChange?: (value:string)=>void; error?: string; newPassword?: boolean; disabled?: boolean;
 }) {
   const theme = useTheme();
+  const [visible,setVisible]=useState(false);
   return <View style={styles.field}>
     <Label size="small">{label}</Label>
-    <TextInput accessibilityLabel={label} accessibilityHint={error} placeholder={placeholder} placeholderTextColor={theme.muted} secureTextEntry={password}
+    <View>
+    <TextInput accessibilityLabel={label} accessibilityHint={error} placeholder={placeholder} placeholderTextColor={theme.muted} secureTextEntry={password&&!visible}
       value={value} onChangeText={onChange} editable={!disabled}
       keyboardType={email ? 'email-address' : 'default'} autoCapitalize={email || password ? 'none' : 'words'} autoCorrect={!email && !password}
       autoComplete={email ? 'email' : password ? newPassword ? 'new-password' : 'current-password' : 'name'}
-      style={[styles.input, { color: theme.ink, backgroundColor: theme.panel, borderColor: error ? theme.error : theme.line }]} />
+      style={[styles.input, { color: theme.ink, backgroundColor: theme.panel, borderColor: error ? theme.error : theme.line,paddingRight:password?48:14 }]} />
+    {password&&<Pressable accessibilityRole="button" accessibilityLabel={(visible?'Hide ':'Show ')+label.toLowerCase()} disabled={disabled} onPress={()=>setVisible(!visible)}
+      style={{position:'absolute',right:3,top:3,width:44,height:44,alignItems:'center',justifyContent:'center'}}><Icon name="eye" size={20} color={theme.muted}/></Pressable>}
+    </View>
     {!!error && <Label tone="error" size="small" accessibilityRole="alert">{error}</Label>}
   </View>;
 }
 
-export function AccountProviders({ signup, onPress }: { signup:boolean; onPress:()=>void }) {
+export function AccountProviders({ signup, onPress,disabled }: { signup:boolean; onPress:(provider:'google'|'apple')=>void;disabled?:boolean }) {
   const theme = useTheme();
-  return <>
+  const mode=useContext(ThemeContext);
+  return <View style={{gap:16}}>
     <View style={styles.divider}><View style={[styles.line,{ backgroundColor:theme.line }]} />
       <Label tone="muted" size="small">or continue with</Label><View style={[styles.line,{ backgroundColor:theme.line }]} /></View>
-    {(['Google','Apple'] as const).map(provider => <View key={provider} style={styles.provider}>
-      <Image source={provider === 'Google' ? googleMark : appleMark} style={styles.mark} contentFit="contain" />
-      <View style={styles.flex}><Button label={(signup ? 'Sign up with ' : 'Sign in with ') + provider} secondary onPress={onPress} /></View>
-    </View>)}
-  </>;
+    <View style={{gap:9}}>{(['Google','Apple'] as const).map(provider=>{
+      const white=provider==='Google'||mode==='dark',label=(signup?'Sign up with ':'Sign in with ')+provider;
+      return <Pressable key={provider} accessibilityRole="button" accessibilityLabel={label} disabled={disabled} accessibilityState={{disabled:!!disabled}}
+        onPress={()=>onPress(provider==='Google'?'google':'apple')}
+        style={[styles.provider,{backgroundColor:white?'#FFFFFF':'#000000',borderColor:provider==='Google'?'#747775':'transparent',opacity:disabled?0.6:1}]}>
+        <Image source={provider==='Google'?googleMark:white?appleMark:appleWhiteMark}
+          style={provider==='Google'?{position:'absolute',left:15,top:13,width:20,height:20}:{position:'absolute',left:9,top:2,width:42,height:42}} contentFit="contain"/>
+        <Label weight="bold" style={{color:white?'#1F1F1F':'#FFFFFF',textAlign:'center'}}>{label}</Label>
+      </Pressable>;
+    })}</View>
+  </View>;
 }
 
 const styles = StyleSheet.create({
@@ -78,8 +92,8 @@ const styles = StyleSheet.create({
   copy: { lineHeight: 22, marginBottom: 6 },
   field: { gap: 8 },
   input: { minHeight: 50, borderWidth: 1, borderRadius: 13, paddingHorizontal: 14, fontFamily: font.regular, fontSize: 15 },
-  divider: { flexDirection: 'row', alignItems: 'center', gap: 12, marginVertical: 6 },
+  divider: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   line: { height: 1, flex: 1 },
-  provider: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  provider: { minHeight:46,borderRadius:8,borderWidth:1,alignItems:'center',justifyContent:'center',paddingHorizontal:45 },
   mark: { width: 22, height: 22, backgroundColor: '#FFFFFF', borderRadius: 4 },
 });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, BackHandler, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -12,11 +12,11 @@ import { palettes, ThemeContext } from './theme';
 import { Button, IconButton, Label, Surface } from './ui/core';
 import { Launch } from './onboarding/Launch';
 import { Welcome } from './onboarding/Welcome';
-import { AccessEntry } from './onboarding/AccessEntry';
+import { AccessFlow } from './auth/AccessFlow';
 import { bootstrapEntry, entryBack, finishOnboarding, type EntryRoute, type RestoreSession } from './onboarding/flow';
 import { AuthSubmit, SignupFlow } from './auth/SignupFlow';
-import { restoreAccountSession } from './auth/api';
-import { loadPendingSignup } from './auth/vault';
+import { onSessionExpired,restoreAccountSession,signOut } from './auth/api';
+import { loadPendingAccess,loadPendingSignup } from './auth/vault';
 import { Overlay } from './ui/overlay';
 import shieldDark from '../assets/auth/shield-dark.svg';
 import shieldLight from '../assets/auth/shield-light.svg';
@@ -40,6 +40,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   const bindSignupBack = useCallback((handler:(()=>void)|null)=>{ signupBack.current=handler; },[]);
   const [account,setAccount] = useState<AccountProfile>();
   const [identityPrompt,setIdentityPrompt] = useState(false);
+  const [logoutError,setLogoutError] = useState('');
   const [loaded, fontError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_700Bold });
 
   useEffect(() => {
@@ -51,8 +52,9 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     }).catch(() => {});
     void bootstrapEntry(AsyncStorage, restoreSession, controller.signal).then(async entry => {
       const pending = entry.session === 'authenticated' ? null : await loadPendingSignup();
+      const access = entry.session === 'authenticated' ? null : await loadPendingAccess();
       if (controller.signal.aborted) return;
-      setRoute(preview === 'home' ? 'home' : pending ? 'signUp' : entry.route);
+      setRoute(preview === 'home' ? 'home' : access ? access.purpose==='recovery'?'recovery':'logIn' : pending ? 'signUp' : entry.route);
       setAccount(entry.account);
       setOffline(entry.session === 'unavailable');
       setReady(true);
@@ -62,9 +64,27 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     return () => controller.abort();
   }, [attempt, restoreSession]);
 
+  useEffect(()=>onSessionExpired(()=>{setAccount(undefined);setIdentityPrompt(false);setOffline(false);setRoute('logIn');}),[]);
+  useEffect(()=>{
+    if(!account)return;
+    const controller=new AbortController();let checking=false;
+    const check=async()=>{
+      if(checking||AppState.currentState==='background')return;checking=true;
+      try {
+        const result=await restoreSession(controller.signal);if(controller.signal.aborted)return;
+        const state=typeof result==='string'?result:result.state;
+        if(state!=='authenticated'){setAccount(undefined);setIdentityPrompt(false);setRoute('logIn');setOffline(state==='unavailable');}
+        else setOffline(false);
+      }finally{checking=false;}
+    };
+    const timer=setInterval(()=>{void check().catch(()=>setOffline(true));},60000);
+    const subscription=AppState.addEventListener('change',state=>{if(state==='active')void check().catch(()=>setOffline(true));});
+    return()=>{controller.abort();clearInterval(timer);subscription.remove();};
+  },[account,restoreSession]);
+
   const back = () => {
     if (busy || !ready) return false;
-    if (route === 'signUp' && signupBack.current) { signupBack.current(); return true; }
+    if (['signUp','logIn','recovery'].includes(route) && signupBack.current) { signupBack.current(); return true; }
     if (route === 'identity') { setRoute('home'); return true; }
     if (route in destinations) { setRoute('home'); return true; }
     const previous = entryBack(route as EntryRoute, slide);
@@ -104,6 +124,14 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     if (slide < 2) { setSlide(slide + 1); setCompletionError(''); }
     else void finish('signUp');
   };
+  const logout=async()=>{
+    if(completing.current)return;completing.current=true;setBusy(true);setLogoutError('');
+    try{
+      const confirmed=await signOut();setAccount(undefined);setIdentityPrompt(false);setOffline(false);setRoute('logIn');
+      if(!confirmed)setLogoutError('You’re signed out on this device. Reconnect to manage your other sessions.');
+    }catch{setLogoutError('Couldn’t log out. Check your connection and try again.');}
+    finally{completing.current=false;setBusy(false);}
+  };
 
   let screen;
   if (startupError) {
@@ -132,7 +160,10 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
         <Label tone="muted" accessibilityRole="alert">We couldn’t check your session. Check your connection and try again.</Label>
         <Button label="Retry session check" secondary onPress={() => setAttempt(attempt + 1)} />
       </Surface>}
-      <AccessEntry key={route} route={route} back={back} navigate={setRoute} />
+      {!!logoutError&&<Label tone="error" accessibilityRole="alert">{logoutError}</Label>}
+      <AccessFlow key={route} purpose={route==='recovery'?'recovery':'login'} bindBack={bindSignupBack} onTheme={switchTheme}
+        onExit={()=>{setSlide(2);setRoute('welcome');}} onNavigate={setRoute}
+        onAuthenticated={verified=>{setAccount(verified);setOffline(false);setLogoutError('');setIdentityPrompt(!!verified.newAccount);setRoute('home');}}/>
     </View>;
   } else if (route === 'home') {
     screen = <>
@@ -165,6 +196,10 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
         <Label accessibilityRole="header" size="title" weight="bold">{destinations[route]}</Label>
       </View>
       <Surface><Label tone="muted">This screen will be connected in a later module.</Label></Surface>
+      {route==='profile'&&account&&<>
+        {!!logoutError&&<Label tone="error" accessibilityRole="alert">{logoutError}</Label>}
+        <Button label="Log out" loading={busy} onPress={()=>void logout()}/>
+      </>}
     </View>;
   }
   return <SafeAreaProvider>

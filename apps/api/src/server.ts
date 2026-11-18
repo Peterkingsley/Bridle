@@ -1,10 +1,14 @@
 import { Pool } from 'pg';
+import { readFile } from 'node:fs/promises';
 import { createApp } from './app.js';
 import { readConfig } from './config.js';
 import { createOrderReader } from './db/orders.js';
 import { createRegistration } from './auth/registration.js';
 import { createStoredSessions } from './auth/stored-session.js';
-import { createMockEmail, createResendEmail } from './providers/email.js';
+import { createMockEmail, createResendEmail,createResendHtmlEmail } from './providers/email.js';
+import { createAuthChallenges } from './auth/challenges.js';
+import { createAuthentication } from './auth/login.js';
+import { createSocialAuthentication } from './auth/social.js';
 
 try {
   const config = readConfig();
@@ -14,10 +18,24 @@ try {
     environment:config.environment,pepper:config.otpPepper,email,
     code:config.mockEmailCode ? () => config.mockEmailCode! : undefined,
   }) : undefined;
+  const challengeEmail=async(purpose:'reset'|'login',templateId?:string)=>{
+    if(!config.resend)return createMockEmail();
+    const subject=purpose==='reset'?'Reset your Bridle password':'Your Bridle sign-in code';
+    return templateId?createResendEmail({...config.resend,templateId,subject}):createResendHtmlEmail({...config.resend,subject,
+      htmlTemplate:await readFile(new URL('../templates/'+(purpose==='reset'?'reset-password':'login-code')+'.html',import.meta.url),'utf8')});
+  };
+  const challenges=pool&&config.otpPepper?createAuthChallenges(pool,{
+    environment:config.environment,pepper:config.otpPepper,
+    email:{password_reset:await challengeEmail('reset',config.resend?.resetTemplateId),login_second_factor:await challengeEmail('login',config.resend?.secondFactorTemplateId)},
+    code:config.mockEmailCode?()=>config.mockEmailCode!:undefined,
+  }):undefined;
+  const auth=pool&&config.otpPepper&&challenges?createAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges}):undefined;
+  const social=pool&&config.otpPepper&&challenges?createSocialAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges,adapters:{}}):undefined;
   const server = createApp(config, {
     orders:pool ? createOrderReader(pool) : undefined,
     sessions:pool ? createStoredSessions(pool,config.environment) : undefined,
     registration,
+    challenges,auth,social,
   });
   if (pool) server.addHook('onClose', () => pool.end());
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {

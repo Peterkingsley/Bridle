@@ -9,7 +9,7 @@ export interface Config {
   otpPepper?: string;
   emailMode: 'mock' | 'resend';
   mockEmailCode?: string;
-  resend?: { apiKey: string; from: string; templateId: string; recipients: string[] };
+  resend?: { apiKey: string; from: string; templateId: string; recipients: string[];resetTemplateId?:string;secondFactorTemplateId?:string };
 }
 
 export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
@@ -48,7 +48,8 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
     if (environment !== 'sandbox' || !apiKey || !from || !templateId || !recipients.length) {
       throw new Error('Resend needs sandbox mode, sender, template, key and configured test recipients.');
     }
-    resend = { apiKey,from,templateId,recipients };
+    resend = { apiKey,from,templateId,recipients,resetTemplateId:input.BRIDLE_RESEND_RESET_TEMPLATE_ID||undefined,
+      secondFactorTemplateId:input.BRIDLE_RESEND_SECOND_FACTOR_TEMPLATE_ID||undefined };
   }
   return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend };
 }

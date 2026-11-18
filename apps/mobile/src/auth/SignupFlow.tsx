@@ -6,7 +6,7 @@ import { signupValidation, type PendingSignup, type SignupInput, type VerifiedSi
 import { ThemeContext, font, useTheme } from '../theme';
 import { Button, Label } from '../ui/core';
 import { AccountField, AccountProviders } from '../onboarding/AccessEntry';
-import { AccountError, cancelSignup, resendSignup, resumeSignup, startSignup, verifySignup } from './api';
+import { AccountError, cancelSignup, resendSignup, resumeSignup, signInWithProvider, startSignup, verifySignup } from './api';
 import { loadPendingSignup, savePendingSignup } from './vault';
 import mailDark from '../../assets/auth/mail-dark.svg';
 import mailLight from '../../assets/auth/mail-light.svg';
@@ -176,7 +176,12 @@ export function SignupFlow({ onVerified, onExit, onLogin, bindBack, onTheme }: {
         <Label tone="muted" size="small">Use at least 8 characters.</Label>
         {!!error && <Label tone="error" accessibilityRole="alert">{error}</Label>}
         <AuthSubmit label="Create account" busy={busy} onPress={()=>void action('start')} />
-        <AccountProviders signup onPress={()=>setError('Account access is currently unavailable. Please try again later.')} />
+        <AccountProviders signup disabled={busy} onPress={provider=>{
+          if(running.current)return;
+          running.current=true;setBusy(true);setError('');
+          void signInWithProvider(provider).catch(failure=>setError(failure instanceof Error?failure.message:'Something went wrong. Try again in a moment.'))
+            .finally(()=>{running.current=false;setBusy(false);});
+        }} />
         <Button label="Already have an account? Log in" secondary disabled={busy} onPress={()=>void leave(true)} />
       </>}
     </ScrollView>

@@ -2,6 +2,8 @@
 
 [Approved Figma design](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange). The latest editable baseline is `Bridle - Home Menu Rewards.fig`. Modules 01 and 02 used the editable desktop design and construction sources while the cloud connector was rate-limited. Module 03 inspected the current cloud frames and screenshots and exported their original SVG icons.
 
+Module 04's cloud reads reached the Figma Starter plan limit. Login and recovery use the saved account-access layers and original `auth-onboarding.js`/`auth-errors.js` construction sources, with existing components and the original Google/Apple marks. The white Apple mark was restored from those original source assets. Browser screenshots of both themes were reviewed; a fresh cloud comparison remains unavailable.
+
 | Figma reference | Code |
 | --- | --- |
 | [Home](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=2-4), [Home · Light](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=2-2650) | `Home.tsx`, `CalculatorPreview.tsx`, `theme.tsx` |
@@ -12,6 +14,7 @@
 | [Welcome, Light](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-58077), [Sign up](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-57593), [Log in](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-57616) | `onboarding/Welcome.tsx`, `onboarding/AccessEntry.tsx` |
 | [Verify email, Dark](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-59422), [Verify email, Light](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-59525) | `auth/SignupFlow.tsx` |
 | [New-account identity prompt, Dark](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-57904), [New-account identity prompt, Light](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-58377) | `Home.tsx`, `ui/overlay.tsx` |
+| [Log in, Dark](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-57616), [Log in, Light](https://www.figma.com/design/BCy3AsPOfGYmndhQPZq8Z1/Bridle-Crypto-Fiat-Exchange?node-id=47-58137), saved Password recovery construction source | `auth/AccessFlow.tsx`, `auth/AuthPage.tsx`, `onboarding/AccessEntry.tsx` |
 
 Inter is shared by both themes. Theme tokens keep the design’s lime accent and palette separate from component logic. The shell uses flexible heights and safe areas and gives the swipe confirmation an alternate button. The Home example uses sample quotes only.
 

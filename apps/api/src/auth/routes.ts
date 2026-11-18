@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { SignupInput } from '@bridle/domain';
 import type { RegistrationService, AuthResult } from './registration.js';
+import { authenticatedBody } from './http.js';
 
 const tokenProperties = { challengeToken: { type: 'string', pattern: '^[a-f0-9]{64}$' } };
 const tokenBody = { type: 'object', additionalProperties: false, required: ['challengeToken'], properties: tokenProperties };
@@ -57,13 +58,6 @@ export function registrationRoutes(app: FastifyInstance, service?: RegistrationS
     if (!service) return unavailable(request,reply);
     const result = await service.verify(request.body.challengeToken,request.body.code);
     if (!result.ok) return send(request,reply,result);
-    // Browser credentials stay in an HttpOnly cookie. Native clients use the bearer token.
-    if (request.headers.origin) {
-      const secure = webOrigin?.startsWith('https://') ? '; Secure' : '';
-      reply.header('Set-Cookie','bridle_session=' + result.value.sessionToken + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=86400' + secure);
-      const { userId,fullName,emailVerified,kycStatus } = result.value;
-      return reply.send({ userId,fullName,emailVerified,kycStatus });
-    }
-    return reply.send(result.value);
+    return reply.send(authenticatedBody(request,reply,result.value,webOrigin));
   });
 }

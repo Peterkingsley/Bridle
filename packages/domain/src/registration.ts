@@ -28,4 +28,5 @@ export interface AccountProfile {
 export interface VerifiedSignup extends AccountProfile {
   kycStatus: 'unverified';
   sessionToken?: string;
+  refreshToken?: string;
 }

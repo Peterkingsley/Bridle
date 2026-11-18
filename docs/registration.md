@@ -2,7 +2,7 @@
 
 Apply migration `0002_registration.sql` after the trade foundation. Registration uses PostgreSQL accounts, pending signup challenges, sessions and rate counters. Passwords use Argon2id with random salts. Code verifiers are purpose-bound HMACs using the server OTP pepper and the environment, challenge token hash and generation. The database stores challenge and session token hashes.
 
-The approved provisional sandbox code policy is six digits, ten-minute expiry, sixty-second resend cooldown and five attempts per challenge generation. Each flow can send five codes. Additional request limits are thirty registration/resend requests per IP per hour and ten registrations per email per hour. These counters persist across process restarts. Sandbox sessions currently expire after twenty-four hours. Module 04 will finalize session renewal, revocation and login rules.
+The approved provisional sandbox code policy is six digits, ten-minute expiry, sixty-second resend cooldown and five attempts per challenge generation. Each flow can send five codes. Additional request limits are thirty registration/resend requests per IP per hour and ten registrations per email per hour. These counters persist across process restarts. Module 04 supersedes the initial 24-hour session default with the approved 15-minute access and 7-day rotating refresh policy. See [authentication](authentication.md).
 
 | Endpoint | Request | Result |
 | --- | --- | --- |

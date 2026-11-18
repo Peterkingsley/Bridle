@@ -1,77 +1,84 @@
-import type { AccountProfile, EmailChallenge, PendingSignup, RegistrationError, SignupInput, VerifiedSignup } from '@bridle/domain';
-import { loadSessionToken, savePendingSignup, saveSessionToken } from './vault';
+import { Platform } from 'react-native';
+import type { AccountProfile,AuthenticatedAccount,EmailChallenge,IdentityProvider,LoginResult,PendingSignup,SignupInput,VerifiedSignup } from '@bridle/domain';
+import { clearCredentials,loadCredentials,saveCredentials,savePendingSignup,savePendingAccess } from './vault';
 import type { RestoreSession } from '../onboarding/flow';
+import { AccountError,createAccountClient } from './session-client';
+export {AccountError} from './session-client';
 
-export class AccountError extends Error {
-  constructor(public code: RegistrationError | 'AUTHENTICATION_REQUIRED', message: string, public retryAfter?: number) { super(message); }
-}
+const expiredListeners=new Set<()=>void>();
+export function onSessionExpired(listener:()=>void){expiredListeners.add(listener);return()=>{expiredListeners.delete(listener);};}
+const client=createAccountClient({baseUrl:()=>process.env.EXPO_PUBLIC_BRIDLE_API_URL,
+  storage:{read:loadCredentials,write:saveCredentials,clear:clearCredentials,requiresTokens:Platform.OS!=='web'},
+  onExpired:()=>{for(const listener of expiredListeners)listener();}});
+export const accountRequest=client.request;
 
-export async function accountRequest<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
-  const base = process.env.EXPO_PUBLIC_BRIDLE_API_URL;
-  if (!base) throw new AccountError('SERVICE_UNAVAILABLE','Account access is currently unavailable. Please try again later.');
-  const controller = new AbortController();
-  const abort = () => controller.abort();
-  signal?.addEventListener('abort',abort,{ once:true });
-  if (signal?.aborted) abort();
-  const timer = setTimeout(abort,10000);
-  try {
-    const token = await loadSessionToken();
-    const response = await fetch(base.replace(/\/$/,'') + path, {
-      method:body === undefined ? 'GET' : 'POST', credentials:'include', signal:controller.signal,
-      headers:{ Accept:'application/json',...(body === undefined ? {} : { 'Content-Type':'application/json' }),
-        ...(token ? { Authorization:'Bearer ' + token } : {}) },
-      body:body === undefined ? undefined : JSON.stringify(body),
-    });
-    if (response.status === 204) return undefined as T;
-    const result = await response.json();
-    if (!response.ok) throw new AccountError(result.error?.code ?? 'SERVICE_UNAVAILABLE',
-      result.error?.message ?? 'Something went wrong. Try again in a moment.',result.error?.retryAfter);
-    return result as T;
-  } catch (error) {
-    if (error instanceof AccountError) throw error;
-    throw new AccountError('SERVICE_UNAVAILABLE','Couldn’t connect. Check your connection and try again.');
-  } finally {
-    clearTimeout(timer);
-    signal?.removeEventListener('abort',abort);
+async function acceptAccount(account:AuthenticatedAccount) {
+  if(account.sessionToken&&account.refreshToken){
+    try{await saveCredentials({sessionToken:account.sessionToken,refreshToken:account.refreshToken});}
+    catch{await client.raw('/v1/auth/logout',{refreshToken:account.refreshToken}).catch(()=>{});throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t save your session. Please try again.');}
   }
+  const session=await accountRequest<AccountProfile>('/v1/session');
+  if(session.userId!==account.userId||session.emailVerified!==true)throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t restore your account. Please try logging in.');
+  await savePendingSignup(null);await savePendingAccess(null);
+  return {...session,newAccount:account.newAccount};
 }
-
-export async function startSignup(input: SignupInput): Promise<PendingSignup> {
-  const pending = await accountRequest<PendingSignup>('/v1/auth/signup',input);
-  try { await savePendingSignup(pending); }
-  catch {
-    await accountRequest('/v1/auth/signup/cancel',{ challengeToken:pending.challengeToken }).catch(() => {});
-    throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t save your verification. Please try again.');
-  }
+export async function startSignup(input:SignupInput):Promise<PendingSignup> {
+  const pending=await accountRequest<PendingSignup>('/v1/auth/signup',input);
+  try{await savePendingSignup(pending);}catch{await accountRequest('/v1/auth/signup/cancel',{challengeToken:pending.challengeToken}).catch(()=>{});throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t save your verification. Please try again.');}
   return pending;
 }
-
-export const resumeSignup = (challengeToken: string) => accountRequest<EmailChallenge>('/v1/auth/signup/resume',{ challengeToken });
-export const resendSignup = (challengeToken: string) => accountRequest<EmailChallenge>('/v1/auth/signup/resend',{ challengeToken });
-
-export async function cancelSignup(challengeToken: string) {
-  await accountRequest('/v1/auth/signup/cancel',{ challengeToken });
-  await savePendingSignup(null);
+export const resumeSignup=(challengeToken:string)=>accountRequest<EmailChallenge>('/v1/auth/signup/resume',{challengeToken});
+export const resendSignup=(challengeToken:string)=>accountRequest<EmailChallenge>('/v1/auth/signup/resend',{challengeToken});
+export async function cancelSignup(challengeToken:string){await accountRequest('/v1/auth/signup/cancel',{challengeToken});await savePendingSignup(null);}
+export async function verifySignup(challengeToken:string,code:string):Promise<VerifiedSignup> {
+  const result=await acceptAccount(await accountRequest<VerifiedSignup>('/v1/auth/signup/verify',{challengeToken,code}));
+  return {...result,kycStatus:'unverified'};
 }
-
-export async function verifySignup(challengeToken: string, code: string): Promise<VerifiedSignup> {
-  const account = await accountRequest<VerifiedSignup>('/v1/auth/signup/verify',{ challengeToken,code });
-  if (account.sessionToken) await saveSessionToken(account.sessionToken);
-  const session = await accountRequest<VerifiedSignup>('/v1/session');
-  if (session.userId !== account.userId || session.emailVerified !== true) {
-    throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t restore your account. Please try logging in.');
-  }
-  await savePendingSignup(null);
-  return session;
+export async function login(email:string,password:string):Promise<LoginResult> {
+  const result=await accountRequest<LoginResult>('/v1/auth/login',{email,password,deviceLabel:Platform.OS==='web'?'Bridle browser':'Bridle '+Platform.OS});
+  if(result.kind==='authenticated')return {kind:'authenticated',account:await acceptAccount(result.account)};
+  await clearCredentials();
+  try{await savePendingAccess({purpose:'login',pending:result.pending});}
+  catch{await accountRequest('/v1/auth/login/code/cancel',{challengeToken:result.pending.challengeToken}).catch(()=>{});throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t save your verification. Please try again.');}
+  return result;
 }
-
-export const restoreAccountSession: RestoreSession = async signal => {
-  if (!process.env.EXPO_PUBLIC_BRIDLE_API_URL) return 'signed-out';
+export async function startRecovery(email:string) {
+  const pending=await accountRequest<PendingSignup>('/v1/auth/recovery',{email});
+  try{await savePendingAccess({purpose:'recovery',pending});}
+  catch{await accountRequest('/v1/auth/recovery/cancel',{challengeToken:pending.challengeToken}).catch(()=>{});throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t save your verification. Please try again.');}
+  return pending;
+}
+const challengePath=(purpose:'login'|'recovery')=>'/v1/auth/'+(purpose==='login'?'login/code':'recovery');
+export const resumeAccess=(purpose:'login'|'recovery',challengeToken:string)=>accountRequest<EmailChallenge>(challengePath(purpose)+'/resume',{challengeToken});
+export async function resendAccess(purpose:'login'|'recovery',pending:PendingSignup) {
+  const next={...pending,...await accountRequest<EmailChallenge>(challengePath(purpose)+'/resend',{challengeToken:pending.challengeToken})};
+  await savePendingAccess({purpose,pending:next});return next;
+}
+export async function cancelAccess(purpose:'login'|'recovery',challengeToken:string){await accountRequest(challengePath(purpose)+'/cancel',{challengeToken});await savePendingAccess(null);}
+export async function verifyLogin(challengeToken:string,code:string){return acceptAccount(await accountRequest<AuthenticatedAccount>('/v1/auth/login/code/verify',{challengeToken,code}));}
+export async function verifyReset(challengeToken:string,code:string) {
+  const result=await accountRequest<{resetToken:string}>('/v1/auth/recovery/verify',{challengeToken,code});
+  await savePendingAccess(null);return result.resetToken;
+}
+export async function resetPassword(resetToken:string,password:string){await accountRequest('/v1/auth/recovery/reset',{resetToken,password});await clearCredentials();}
+export async function signOut() {
+  const credentials=await loadCredentials();
+  let confirmed=true;
+  try{await client.raw('/v1/auth/logout',credentials?.refreshToken?{refreshToken:credentials.refreshToken}:{});}
+  catch(error){if(Platform.OS==='web')throw error;confirmed=false;}
+  await clearCredentials();await savePendingAccess(null);await savePendingSignup(null);
+  return confirmed;
+}
+export async function signInWithProvider(provider:IdentityProvider) {
+  const enabled=await accountRequest<Record<IdentityProvider,boolean>>('/v1/auth/providers');
+  if(!enabled[provider])throw new AccountError('PROVIDER_UNAVAILABLE',(provider==='google'?'Google':'Apple')+' sign-in isn’t set up yet. Use your email and password.');
+  throw new AccountError('PROVIDER_UNAVAILABLE','This sign-in option is awaiting its app registration. Use your email and password.');
+}
+export const restoreAccountSession:RestoreSession=async signal=>{
+  if(!process.env.EXPO_PUBLIC_BRIDLE_API_URL)return 'signed-out';
   try {
-    const account = await accountRequest<AccountProfile>('/v1/session',undefined,signal);
-    if (typeof account.userId !== 'string' || account.emailVerified !== true || typeof account.fullName !== 'string') return 'unavailable';
-    return { state:'authenticated',account };
-  } catch (error) {
-    return error instanceof AccountError && error.code === 'AUTHENTICATION_REQUIRED' ? 'signed-out' : 'unavailable';
-  }
+    const account=await accountRequest<AccountProfile>('/v1/session',undefined,signal);
+    if(typeof account.userId!=='string'||account.emailVerified!==true||typeof account.fullName!=='string')return 'unavailable';
+    return {state:'authenticated',account};
+  }catch(error){return error instanceof AccountError&&error.code==='AUTHENTICATION_REQUIRED'?'signed-out':'unavailable';}
 };

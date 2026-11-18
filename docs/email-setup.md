@@ -6,6 +6,8 @@ The published template ID is `532eb308-f6e6-47a4-9184-6ee9c9242765`. `CODE` is a
 
 The local backend uses the dedicated sandbox database and real Resend email delivery, restricted to the configured test recipient. Financial adapters remain mock. The sending key is stored only in the ignored backend environment file. Peter plans to replace that key later; no key value belongs in documentation or source control.
 
+Module 04 adds separate password-reset and login-code HTML templates. The restored sandbox API successfully submitted the real password-reset email through Resend on 18 November 2026; recipient confirmation is pending. Full recovery and two-step browser flows passed against the real local API with mock delivery. The existing signup dashboard template is not reused for password reset or two-step sign-in.
+
 Resend's test sender can send to the email address associated with your Resend account before a custom domain is verified. Sending to other people requires a verified domain. [Resend test sender rules](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
 
 ## Publish the verification template

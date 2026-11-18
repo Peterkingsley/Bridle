@@ -18,6 +18,9 @@ const paths = {
   arrow: 'M4 12h15m-6-6 6 6-6 6',
   arrowDown: 'M12 4v15m-5-5 5 5 5-5',
   tick: 'm5 12 4 4 10-10',
+  key: 'M14 10a5 5 0 1 0-5 5h2l2 2h3v-3h3l2-2-3-3h-4Zm-6 0h.01',
+  lock: 'M6 10h12v10H6zM8 10V7a4 4 0 1 1 8 0v3m-4 4v2',
+  eye: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
 } as const;
 
 export type IconName = keyof typeof paths;

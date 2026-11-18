@@ -6,10 +6,16 @@ import type { OrderReader } from './db/orders.js';
 import { createMockHomeProvider, type HomePreviewProvider } from './providers/home.js';
 import type { RegistrationService } from './auth/registration.js';
 import { registrationRoutes } from './auth/routes.js';
+import { accessRoutes } from './auth/access-routes.js';
+import { socialRoutes } from './auth/social-routes.js';
+import type { Authentication } from './auth/login.js';
+import type { AuthChallenges } from './auth/challenges.js';
+import type { SocialAuthentication } from './auth/social.js';
 
 export function createApp(
   config: Config,
-  dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader; registration?: RegistrationService } = {},
+  dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader; registration?: RegistrationService;
+    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication } = {},
 ) {
   const app = Fastify({ logger:false,bodyLimit:16384,ajv:{customOptions:{removeAdditional:false}} });
   const home = dependencies.home ?? createMockHomeProvider();
@@ -33,6 +39,8 @@ export function createApp(
     return reply.code(204).send();
   });
   registrationRoutes(app,dependencies.registration,config.webOrigin);
+  accessRoutes(app,{auth:dependencies.auth,challenges:dependencies.challenges,sessions,webOrigin:config.webOrigin});
+  socialRoutes(app,dependencies.social,config.webOrigin);
 
   app.get('/health', () => ({ status: 'ok', environment: config.environment, providerMode: home.mode }));
   app.get('/v1/preview/home', async (_request, reply) => {
