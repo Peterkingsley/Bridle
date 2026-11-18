@@ -1,6 +1,8 @@
 # Bridle test email setup
 
-Your Resend account exists. The sending domain and email template are still pending. Resend's test sender can send to the email address associated with your Resend account before a custom domain is verified. Sending to other people requires a verified domain. [Resend test sender rules](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
+The verification template was published in Resend on 18 November 2026. Its ID is `532eb308-f6e6-47a4-9184-6ee9c9242765`. `CODE` is a string with no fallback; `EXPIRES_MINUTES` is a number with fallback 10. Sending-key configuration, sender-domain verification and actual inbox delivery remain to confirm. The local app still uses mock email delivery.
+
+Resend's test sender can send to the email address associated with your Resend account before a custom domain is verified. Sending to other people requires a verified domain. [Resend test sender rules](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
 
 ## Publish the verification template
 
@@ -31,7 +33,7 @@ Change these values in that private file.
 BRIDLE_ENV=sandbox
 BRIDLE_EMAIL_MODE=resend
 BRIDLE_EMAIL_FROM=Bridle <onboarding@resend.dev>
-BRIDLE_RESEND_TEMPLATE_ID=bridle-email-verification
+BRIDLE_RESEND_TEMPLATE_ID=532eb308-f6e6-47a4-9184-6ee9c9242765
 BRIDLE_EMAIL_TEST_RECIPIENTS=YOUR_RESEND_ACCOUNT_EMAIL
 RESEND_API_KEY=YOUR_PRIVATE_SENDING_KEY
 ```
