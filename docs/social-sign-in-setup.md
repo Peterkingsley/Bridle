@@ -8,9 +8,12 @@ Google registration is in progress; Apple registration remains pending. The app 
 - Google Auth Platform initial setup is saved with External audience. Peter added `peterkingslayer098@gmail.com` as a test user.
 - Web/server OAuth client: `Bridle Sandbox Server`.
 - Client ID, copied and supplied by Peter: `710288897217-a30ror32fsd7k3quose4cfthe58egdu9.apps.googleusercontent.com`.
+- iOS OAuth client: `Bridle Sandbox iOS`, registered with bundle ID `com.bridle.app.sandbox`.
+- iOS client ID, copied and supplied by Peter: `710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl.apps.googleusercontent.com`.
+- Corresponding iOS reversed-client URL scheme for the later native SDK configuration: `com.googleusercontent.apps.710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl`. Native SDK configuration and device testing remain pending.
 - JavaScript origins and redirect URIs were left empty for the initial native/backend audience registration. Browser sign-in still needs its actual approved configuration.
 - This ID is a configuration reference only; the runtime adapter is still disabled. No client secret is recorded here.
-- Next: register platform clients. Android needs the real development-build signing certificate SHA-1; do not invent a fingerprint or use an unrelated keystore. iOS needs the configured sandbox bundle identifier.
+- Next: register the Android client. Android Studio, its Java tools and the local Android SDK are installed. A user-level debug keystore exists, but Bridle has no generated Android project or EAS signing configuration yet; its use for Bridle has not been established. Bind the actual development-build signing certificate before supplying its SHA-1; do not invent a fingerprint or use an unrelated keystore.
 
 The current sandbox iOS bundle identifier and Android package are both `com.bridle.app.sandbox`. These are provisional identifiers in `apps/mobile/app.json`; confirm ownership and registration before changing them. Do not create production registrations with a guessed identifier.
 
