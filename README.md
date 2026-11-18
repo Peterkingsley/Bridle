@@ -16,9 +16,13 @@ Run the last two commands in separate terminals. Expo prints its preview options
 
 The API binds to `127.0.0.1:3000`. Check `GET /health` and `GET /v1/preview/home`. The mobile fixture preview is available independently of the API. The session boundary intentionally denies access until Module 04 implements sign-in.
 
+The default app now starts with the Module 02 launch player and three welcome slides. Next moves between slides. Skip and Create account open the sign-up route, and Log in opens the login route. The installation-local completion key is `bridle.onboarding.completed`. A completed welcome flow starts at login on subsequent launches. Completion is independent of authentication. Android backup is disabled so a reinstall begins with fresh local state.
+
+Set `EXPO_PUBLIC_BRIDLE_API_URL` to the sandbox API origin to enable the session bootstrap request. A successful session response with a user ID restores Home. An offline response routes to account entry with a session retry, and a startup timeout or storage read failure shows Retry. Module 04 will install the authenticated native session transport. The sign-up, login and recovery routes have entry forms, while their submission and external sign-in services are implemented in Modules 03 and 04. Buttons currently report that account access is unavailable.
+
 ## Components and design
 
-Copy `apps/mobile/.env.example` to `apps/mobile/.env` and uncomment the preview setting. Restart Metro with `npm run start -w @bridle/mobile -- --clear` so it picks up the change. The component gallery has light and dark themes, active, loading, empty, error and disabled examples, a picker, and the swipe control with a button alternative.
+Copy `apps/mobile/.env.example` to `apps/mobile/.env` and uncomment the preview setting. Restart Metro with `npm run start -w @bridle/mobile -- --clear` so it picks up the change. The component gallery has light and dark themes, active, loading, empty, error and disabled examples, a picker, and the swipe control with a button alternative. Use `EXPO_PUBLIC_BRIDLE_PREVIEW=home` for the fixture Home preview.
 
 See the [component map](docs/design.md) for the approved Figma references and coin artwork sources. The Home menu and shortcuts navigate to bounded route placeholders for the next modules.
 
