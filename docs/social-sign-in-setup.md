@@ -13,7 +13,24 @@ Google registration is in progress; Apple registration remains pending. The app 
 - Corresponding iOS reversed-client URL scheme for the later native SDK configuration: `com.googleusercontent.apps.710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl`. Native SDK configuration and device testing remain pending.
 - JavaScript origins and redirect URIs were left empty for the initial native/backend audience registration. Browser sign-in still needs its actual approved configuration.
 - This ID is a configuration reference only; the runtime adapter is still disabled. No client secret is recorded here.
-- Next: register the Android client. Android Studio, its Java tools and the local Android SDK are installed. A user-level debug keystore exists, but Bridle has no generated Android project or EAS signing configuration yet; its use for Bridle has not been established. Bind the actual development-build signing certificate before supplying its SHA-1; do not invent a fingerprint or use an unrelated keystore.
+- Android native project generated locally from `expo-template-bare-minimum@56.0.38`, matching the pinned Expo SDK 56. The first default prebuild selected a newer template; it was regenerated with the explicit SDK 56 template before recording any certificate. No dependencies were upgraded.
+- Verified generated `android/app/build.gradle`: application ID `com.bridle.app.sandbox`; debug build uses `signingConfigs.debug`, `storeFile file('debug.keystore')`, alias `androiddebugkey`. Read the referenced `apps/mobile/android/app/debug.keystore` with Android Studio's `keytool`, rather than the unrelated user-level debug keystore.
+- Local debug certificate SHA-1: `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25`.
+- Local debug certificate SHA-256: `FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C`.
+- Next: Peter creates `Bridle Sandbox Android` using that package and local debug SHA-1, then supplies its client ID. This fingerprint is for local debug builds only. EAS and Google Play builds must use their actual signing certificate and an appropriate OAuth client. No native compilation or real Google sign-in has been verified yet.
+
+### Reproduce the Android registration fingerprint
+
+From the repository root, run `npm run prebuild:android -w @bridle/mobile` to generate the ignored Android directory using the explicit SDK 56 template. Avoid an unversioned template while the app remains on SDK 56. If regenerating from scratch, pass `-- --clean` only after preserving any intentional native changes. The generated project and keystore remain ignored by Git.
+
+In PowerShell from `apps/mobile`, inspect the generated signing configuration and certificate:
+
+```powershell
+Select-String -LiteralPath 'android/app/build.gradle' -Pattern 'applicationId|storeFile|keyAlias|signingConfig'
+& 'C:/Program Files/Android/Android Studio/jbr/bin/keytool.exe' -list -v -keystore './android/app/debug.keystore' -alias androiddebugkey -storepass android
+```
+
+The template debug key is a development fixture, not a production signing identity. Recheck the certificate after any signing/template change before reusing an OAuth client. Prebuild reported that `expo-system-ui` is needed for native `userInterfaceStyle`; native appearance support remains a follow-up, not a verified result of this registration step.
 
 The current sandbox iOS bundle identifier and Android package are both `com.bridle.app.sandbox`. These are provisional identifiers in `apps/mobile/app.json`; confirm ownership and registration before changing them. Do not create production registrations with a guessed identifier.
 
