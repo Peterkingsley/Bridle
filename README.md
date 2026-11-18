@@ -1,6 +1,6 @@
 # Bridle
 
-iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03, 04A/04C and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally. Module 04B has tested provider boundaries; real Google/Apple sign-in awaits registrations and SDK integration. Resend signup inbox delivery is verified.
+iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03, 04A/04C and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally. Module 04B includes registered Google clients, a native SDK flow and server token verification, pending real device/provider acceptance. Apple registration/integration is still pending. Resend signup and recovery inbox delivery are verified.
 
 ## Start locally
 
@@ -12,7 +12,7 @@ npm run mobile
 npm run api
 ```
 
-Run the last two commands in separate terminals. Expo prints its preview options. Use the development client matching the pinned Expo SDK, a compatible Android emulator, or `npm run web -w @bridle/mobile` for the browser review. The iOS simulator requires a Mac with Xcode. Android native builds use the Android SDK and a supported JDK. The identifiers in `apps/mobile/app.json` are provisional sandbox identifiers and need to be registered before Google or Apple sign-in.
+Run the last two commands in separate terminals. Expo prints its preview options. Use a native build matching the pinned Expo SDK, a compatible Android emulator, or `npm run web -w @bridle/mobile` for the browser review. The iOS simulator requires a Mac with Xcode. Android native builds use the Android SDK and a supported JDK. The identifiers in `apps/mobile/app.json` are sandbox identifiers; Google clients are registered for them. Native Google sign-in requires a custom binary and is unavailable in Expo Go. See the [provider setup](docs/social-sign-in-setup.md) for the pinned Android prebuild and signing fingerprint.
 
 The API binds to `127.0.0.1:3000`. Check `GET /health` and `GET /v1/preview/home`. The mobile fixture preview is available independently of the API. Verified signup and password login issue server-backed sessions. Module 04 adds renewal, revocation, logout and password recovery.
 

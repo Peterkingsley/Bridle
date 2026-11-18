@@ -9,6 +9,7 @@ export interface Config {
   otpPepper?: string;
   emailMode: 'mock' | 'resend';
   mockEmailCode?: string;
+  google?:{webClientId:string;nativeClientIds:string[];testEmails:string[]};
   resend?: { apiKey: string; from: string; templateId: string; recipients: string[];resetTemplateId?:string;secondFactorTemplateId?:string };
 }
 
@@ -51,7 +52,18 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
     resend = { apiKey,from,templateId,recipients,resetTemplateId:input.BRIDLE_RESEND_RESET_TEMPLATE_ID||undefined,
       secondFactorTemplateId:input.BRIDLE_RESEND_SECOND_FACTOR_TEMPLATE_ID||undefined };
   }
-  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend };
+  let google:Config['google'];
+  if(input.BRIDLE_GOOGLE_ENABLED!==undefined&&!['true','false'].includes(input.BRIDLE_GOOGLE_ENABLED))throw new Error('Invalid Google enabled setting.');
+  if(input.BRIDLE_GOOGLE_ENABLED==='true'){
+    const webClientId=input.BRIDLE_GOOGLE_WEB_CLIENT_ID??'';
+    const nativeClientIds=(input.BRIDLE_GOOGLE_NATIVE_CLIENT_IDS??'').split(',').map(value=>value.trim()).filter(Boolean);
+    const testEmails=(input.BRIDLE_GOOGLE_TEST_EMAILS??'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+    if(environment!=='sandbox'||!databaseUrl||!otpPepper||!nativeClientIds.length||!testEmails.length||
+      ![webClientId,...nativeClientIds].every(value=>/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(value))||
+      !testEmails.every(value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))throw new Error('Google sandbox sign-in needs a database, pepper, client IDs and test-email allowlist.');
+    google={webClientId,nativeClientIds,testEmails};
+  }
+  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {

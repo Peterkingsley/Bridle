@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { signupValidation, type PendingSignup, type SignupInput, type VerifiedSignup } from '@bridle/domain';
+import { signupValidation, type PendingSignup, type SignupInput, type AuthenticatedAccount } from '@bridle/domain';
 import { ThemeContext, font, useTheme } from '../theme';
 import { Button, Label } from '../ui/core';
 import { AccountField, AccountProviders } from '../onboarding/AccessEntry';
@@ -16,7 +16,7 @@ import sunDark from '../../assets/auth/sun-dark.svg';
 import moonLight from '../../assets/auth/moon-light.svg';
 
 export function SignupFlow({ onVerified, onExit, onLogin, bindBack, onTheme }: {
-  onVerified:(account:VerifiedSignup)=>void; onExit:()=>void; onLogin:()=>void;
+  onVerified:(account:AuthenticatedAccount)=>void; onExit:()=>void; onLogin:()=>void;
   bindBack:(handler:(()=>void)|null)=>void; onTheme:()=>void;
 }) {
   const theme = useTheme();
@@ -179,7 +179,10 @@ export function SignupFlow({ onVerified, onExit, onLogin, bindBack, onTheme }: {
         <AccountProviders signup disabled={busy} onPress={provider=>{
           if(running.current)return;
           running.current=true;setBusy(true);setError('');
-          void signInWithProvider(provider).catch(failure=>setError(failure instanceof Error?failure.message:'Something went wrong. Try again in a moment.'))
+          void signInWithProvider(provider,'signup').then(result=>{
+            if(result?.kind==='authenticated')onVerified(result.account);
+            else if(result?.kind==='email_code')onLogin();
+          }).catch(failure=>setError(failure instanceof Error?failure.message:'Something went wrong. Try again in a moment.'))
             .finally(()=>{running.current=false;setBusy(false);});
         }} />
         <Button label="Already have an account? Log in" secondary disabled={busy} onPress={()=>void leave(true)} />

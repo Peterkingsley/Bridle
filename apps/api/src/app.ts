@@ -40,7 +40,7 @@ export function createApp(
   });
   registrationRoutes(app,dependencies.registration,config.webOrigin);
   accessRoutes(app,{auth:dependencies.auth,challenges:dependencies.challenges,sessions,webOrigin:config.webOrigin});
-  socialRoutes(app,dependencies.social,config.webOrigin);
+  socialRoutes(app,dependencies.social,config.webOrigin,dependencies.auth);
 
   app.get('/health', () => ({ status: 'ok', environment: config.environment, providerMode: home.mode }));
   app.get('/v1/preview/home', async (_request, reply) => {

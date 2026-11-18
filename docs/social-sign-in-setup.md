@@ -1,6 +1,6 @@
 # Google and Apple setup for Bridle
 
-Google registration is in progress; Apple registration remains pending. The app currently displays a clear availability message for Google/Apple buttons on Sign up and Log in. The backend workflow and deterministic mocks are tested, but real SDKs, token verification and provider callback integration still need implementation and device testing after the registration details are available. Supplying an ID alone does not enable the unfinished integration.
+Google's web/server, iOS and local-debug Android clients are registered. A native Google SDK flow and server ID-token verification adapter are implemented; actual provider sign-in and native device acceptance remain unverified. Apple registration and its real adapter remain pending. The sandbox API explicitly enables Google for Peter's configured test email; default configuration keeps it disabled. Financial providers remain mock.
 
 ## Registration checkpoint — 18 November 2026
 
@@ -10,14 +10,15 @@ Google registration is in progress; Apple registration remains pending. The app 
 - Client ID, copied and supplied by Peter: `710288897217-a30ror32fsd7k3quose4cfthe58egdu9.apps.googleusercontent.com`.
 - iOS OAuth client: `Bridle Sandbox iOS`, registered with bundle ID `com.bridle.app.sandbox`.
 - iOS client ID, copied and supplied by Peter: `710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl.apps.googleusercontent.com`.
-- Corresponding iOS reversed-client URL scheme for the later native SDK configuration: `com.googleusercontent.apps.710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl`. Native SDK configuration and device testing remain pending.
+- Corresponding iOS reversed-client URL scheme configured in the native SDK plugin: `com.googleusercontent.apps.710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl`. Native iOS compilation and device testing remain pending.
 - JavaScript origins and redirect URIs were left empty for the initial native/backend audience registration. Browser sign-in still needs its actual approved configuration.
-- This ID is a configuration reference only; the runtime adapter is still disabled. No client secret is recorded here.
+- These are public configuration references. Native Google sign-in uses ID tokens; no client secret or offline Google API access is required, and no client secret is recorded here.
 - Android native project generated locally from `expo-template-bare-minimum@56.0.38`, matching the pinned Expo SDK 56. The first default prebuild selected a newer template; it was regenerated with the explicit SDK 56 template before recording any certificate. No dependencies were upgraded.
 - Verified generated `android/app/build.gradle`: application ID `com.bridle.app.sandbox`; debug build uses `signingConfigs.debug`, `storeFile file('debug.keystore')`, alias `androiddebugkey`. Read the referenced `apps/mobile/android/app/debug.keystore` with Android Studio's `keytool`, rather than the unrelated user-level debug keystore.
 - Local debug certificate SHA-1: `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25`.
 - Local debug certificate SHA-256: `FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C`.
-- Next: Peter creates `Bridle Sandbox Android` using that package and local debug SHA-1, then supplies its client ID. This fingerprint is for local debug builds only. EAS and Google Play builds must use their actual signing certificate and an appropriate OAuth client. No native compilation or real Google sign-in has been verified yet.
+- Android client ID, copied and supplied by Peter after registering the local debug package/certificate: `710288897217-keco2r6hm1b4rneanh6s3ujk3r9ithtm.apps.googleusercontent.com`.
+- Android registration is saved as `Bridle Sandbox Android`. This fingerprint is for local debug builds only. EAS and Google Play builds must use their actual signing certificate and an appropriate OAuth client. Native compilation and real Google sign-in remain acceptance checks.
 
 ### Reproduce the Android registration fingerprint
 
@@ -30,7 +31,18 @@ Select-String -LiteralPath 'android/app/build.gradle' -Pattern 'applicationId|st
 & 'C:/Program Files/Android/Android Studio/jbr/bin/keytool.exe' -list -v -keystore './android/app/debug.keystore' -alias androiddebugkey -storepass android
 ```
 
-The template debug key is a development fixture, not a production signing identity. Recheck the certificate after any signing/template change before reusing an OAuth client. Prebuild reported that `expo-system-ui` is needed for native `userInterfaceStyle`; native appearance support remains a follow-up, not a verified result of this registration step.
+The template debug key is a development fixture, not a production signing identity. Recheck the certificate after any signing/template change before reusing an OAuth client. Installed the SDK-compatible `expo-system-ui` so prebuild can configure native `userInterfaceStyle`; actual native appearance is still subject to device acceptance.
+
+## Implemented Google integration
+
+- Native library: `react-native-nitro-google-signin` 2.3.1 with `react-native-nitro-modules` 0.37.2. It uses Android Credential Manager and the native Google iOS SDK, including a nonce on the interactive flow. This is the free native path described by [Expo's current Google guide](https://docs.expo.dev/guides/google-authentication/). A custom native build is required; Expo Go cannot load this module.
+- Both signup and login buttons start a one-time server request. A fresh random client verifier binds completion to that request; the server nonce is passed to the native SDK and must appear in the signed Google token. Google credentials and request proofs stay in component-call memory rather than app storage or logs. Cancellation closes the request without creating an account/session. No user profile or email from the native SDK is trusted for authentication.
+- The API verifies RS256 signatures with Google's fixed, cached HTTPS JWKS endpoint; issuer, the web/server audience, required claims, expiry, issue time/freshness, nonce, verified email and any authorized-party claim are checked. Only the configured sandbox test-email allowlist can use this adapter. Account linking remains explicit; existing-email conflicts cannot silently attach an identity.
+- New provider users get the same KYC prompt; returning users restore their account. Enabled email two-step remains mandatory before session issuance. Browser Google sign-in and Apple still show availability messages instead of pretending to sign in.
+- Configure `BRIDLE_GOOGLE_ENABLED=true`, `BRIDLE_GOOGLE_WEB_CLIENT_ID`, `BRIDLE_GOOGLE_NATIVE_CLIENT_IDS` and `BRIDLE_GOOGLE_TEST_EMAILS` only in the sandbox API's ignored environment file. This is done locally for the registered IDs and Peter's test email. Public native identifiers are in `apps/mobile/src/auth/google-config.ts`; the iOS URL scheme is in `apps/mobile/app.json`.
+- Verification: `npm run check` passed, and all 33 tests passed in each mock and sandbox database environment. Signed local RSA fixtures exercise Google verification and HTTP/session boundaries; these are not evidence of a real Google login. All 20 browser regression checks passed with mock delivery. API build and Android/iOS/web JavaScript exports passed. Native APK compilation, Google account selection/cancellation on a device, and live provider acceptance remain pending.
+- Peter chose an Android emulator for acceptance. A separate `Bridle_Sandbox` API 35 Google Play AVD was created from hardware configuration only, with fresh user data. The default GPU renderer failed its Vulkan driver check; software rendering booted successfully. Peter must sign in to Google Play manually. The native build is installing the required NDK 27.1.12297006; it is not yet recorded as compiled.
+- Dependency audit still reports advisories in the existing Expo/CLI and lint toolchain. No broad SDK downgrade or forced audit fix was applied as part of authentication; review compatible upstream fixes before release.
 
 The current sandbox iOS bundle identifier and Android package are both `com.bridle.app.sandbox`. These are provisional identifiers in `apps/mobile/app.json`; confirm ownership and registration before changing them. Do not create production registrations with a guessed identifier.
 

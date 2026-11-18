@@ -9,6 +9,7 @@ import { createMockEmail, createResendEmail,createResendHtmlEmail } from './prov
 import { createAuthChallenges } from './auth/challenges.js';
 import { createAuthentication } from './auth/login.js';
 import { createSocialAuthentication } from './auth/social.js';
+import { createGoogleIdentity } from './providers/google.js';
 
 try {
   const config = readConfig();
@@ -30,7 +31,9 @@ try {
     code:config.mockEmailCode?()=>config.mockEmailCode!:undefined,
   }):undefined;
   const auth=pool&&config.otpPepper&&challenges?createAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges}):undefined;
-  const social=pool&&config.otpPepper&&challenges?createSocialAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges,adapters:{}}):undefined;
+  const google=config.google?createGoogleIdentity(config.google):undefined;
+  const social=pool&&config.otpPepper&&challenges?createSocialAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges,
+    adapters:google?{google}:{}}):undefined;
   const server = createApp(config, {
     orders:pool ? createOrderReader(pool) : undefined,
     sessions:pool ? createStoredSessions(pool,config.environment) : undefined,

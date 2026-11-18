@@ -153,7 +153,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   } else if (route === 'signUp') {
     screen = <SignupFlow bindBack={bindSignupBack} onTheme={switchTheme}
       onExit={()=>{ setSlide(2);setRoute('welcome'); }} onLogin={()=>setRoute('logIn')}
-      onVerified={verified=>{ setAccount(verified);setIdentityPrompt(true);setRoute('home'); }} />;
+      onVerified={verified=>{ setAccount(verified);setIdentityPrompt(verified.newAccount!==false);setRoute('home'); }} />;
   } else if (route === 'logIn' || route === 'recovery') {
     screen = <View style={styles.flex}>
       {offline && <Surface>

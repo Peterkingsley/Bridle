@@ -52,7 +52,11 @@ export function AccessFlow({purpose,onAuthenticated,onNavigate,onExit,onTheme,bi
     if(kind==='reset'){const invalid=resetPasswordValidation(password,confirmation);setFields(invalid);if(Object.keys(invalid).length)return;}
     running.current=true;setBusy(true);setError('');
     try{
-      if(kind==='google'||kind==='apple')await signInWithProvider(kind);
+      if(kind==='google'||kind==='apple'){
+        const result=await signInWithProvider(kind,'login');
+        if(result?.kind==='authenticated')onAuthenticated(result.account);
+        else if(result?.kind==='email_code'){setPending(result.pending);setStage('code');setCode('');setNow(Date.now());setClosed(false);setResent(false);}
+      }
       else if(kind==='submit'){
         if(purpose==='recovery'){setPending(await startRecovery(email));setStage('code');setPassword('');}
         else{const result=await login(email,password);setPassword('');if(result.kind==='authenticated')onAuthenticated(result.account);else{setPending(result.pending);setStage('code');}}

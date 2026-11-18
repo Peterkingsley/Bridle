@@ -13,6 +13,8 @@ import { createSocialAuthentication } from '../src/auth/social.js';
 import { createMockEmail } from '../src/providers/email.js';
 import { createMockIdentity } from '../src/providers/identity.js';
 import type { Result } from '../src/auth/shared.js';
+import { createLocalJWKSet,exportJWK,generateKeyPair,SignJWT } from 'jose';
+import { createGoogleIdentity } from '../src/providers/google.js';
 
 const connectionString=process.env.BRIDLE_TEST_DATABASE_URL;
 const database={skip:!connectionString&&'Set BRIDLE_TEST_DATABASE_URL to a migrated test database.'};
@@ -214,4 +216,51 @@ test('Google/Apple identity contracts bind state/PKCE, preserve relay profile an
     assert.equal((await service.complete({...appleInput,challengeToken:expired.challengeToken,state:expired.state},randomUUID())).ok,false);
     assert.deepEqual((await h.app.inject({url:'/v1/auth/providers'})).json(),{google:false,apple:false});
   }finally{await h.app.close();await h.pool.end();}
+});
+
+test('signed Google ID tokens pass the bound native route, prevent replay and honor existing accounts and second steps',database,async()=>{
+  const h=await harness();
+  const {privateKey,publicKey}=await generateKeyPair('RS256'),jwk=await exportJWK(publicKey);
+  const googleEmail=h.person().email,web='123-web.apps.googleusercontent.com',native='123-native.apps.googleusercontent.com';
+  const existing=await h.account();
+  const adapter=createGoogleIdentity({webClientId:web,nativeClientIds:[native],testEmails:[googleEmail,existing.input.email],
+    now:h.now,keys:createLocalJWKSet({keys:[{...jwk,kid:'local-google-fixture',alg:'RS256'}]})});
+  const service=createSocialAuthentication(h.pool,{environment:h.environment,pepper:h.pepper,challenges:h.challenges,now:h.now,adapters:{google:adapter}});
+  const app=createApp(readConfig({BRIDLE_ENV:h.environment,BRIDLE_WEB_ORIGIN:'http://localhost:8083'}),
+    {social:service,auth:h.auth,sessions:createStoredSessions(h.pool,h.environment)});
+  const verifier=randomBytes(48).toString('base64url'),codeChallenge=createHash('sha256').update(verifier).digest('base64url');
+  async function begin(){
+    const response=await app.inject({method:'POST',url:'/v1/auth/social/start',payload:{provider:'google',intent:'login',codeChallenge}});
+    assert.equal(response.statusCode,200);return response.json() as {challengeToken:string;state:string;nonce:string;credentialType:string};
+  }
+  async function payload(pending:Awaited<ReturnType<typeof begin>>,email=googleEmail,subject='google-'+googleEmail){
+    const iat=Math.floor(h.now()/1000);
+    const idToken=await new SignJWT({email,email_verified:true,name:'Google Test',nonce:pending.nonce,azp:native})
+      .setIssuer('https://accounts.google.com').setAudience(web).setSubject(subject).setIssuedAt(iat).setExpirationTime(iat+3600)
+      .setProtectedHeader({alg:'RS256',kid:'local-google-fixture'}).sign(privateKey);
+    return {provider:'google',challengeToken:pending.challengeToken,state:pending.state,idToken,codeVerifier:verifier};
+  }
+  try{
+    assert.deepEqual((await app.inject('/v1/auth/providers')).json(),{google:true,apple:false});
+    const pending=await begin();assert.equal(pending.credentialType,'id_token');
+    const body=await payload(pending);
+    assert.equal((await app.inject({method:'POST',url:'/v1/auth/social/complete',payload:{...body,code:'ambiguous'}})).statusCode,400);
+    const response=await app.inject({method:'POST',url:'/v1/auth/social/complete',payload:body,
+      headers:{authorization:'Bearer '+existing.account.sessionToken}});
+    assert.equal(response.statusCode,200);const account=response.json().account;
+    assert.equal(account.newAccount,true);assert.equal(account.emailVerified,true);assert.ok(account.refreshToken);
+    assert.equal((await app.inject({method:'POST',url:'/v1/auth/social/complete',payload:body})).json().error.code,'INVALID_CALLBACK');
+    assert.equal((await h.auth.refresh(existing.account.refreshToken!)).ok,false);
+    const duplicate=await begin();
+    const conflict=await app.inject({method:'POST',url:'/v1/auth/social/complete',payload:await payload(duplicate,existing.input.email,'different-subject')});
+    assert.equal(conflict.json().error.code,'ACCOUNT_LINK_REQUIRED');
+    await h.pool.query('UPDATE bridle.auth_users SET second_factor_enabled=true WHERE environment=$1 AND id=$2',[h.environment,account.userId]);
+    const second=await begin();
+    const gated=await app.inject({method:'POST',url:'/v1/auth/social/complete',payload:await payload(second),headers:{origin:'http://localhost:8083'}});
+    assert.equal(gated.json().kind,'email_code');assert.equal(gated.json().account,undefined);
+    assert.ok(String(gated.headers['set-cookie']).includes('Max-Age=0'));
+    const swapped=await begin();
+    const wrongNonce={...await payload(swapped),idToken:body.idToken};
+    assert.equal((await app.inject({method:'POST',url:'/v1/auth/social/complete',payload:wrongNonce})).json().error.code,'INVALID_CALLBACK');
+  }finally{await app.close();await h.app.close();await h.pool.end();}
 });

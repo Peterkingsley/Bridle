@@ -1,6 +1,6 @@
 # Module 04 authentication contract
 
-Password login, rotating sessions, email two-step verification and password recovery are implemented. Google/Apple have a provider interface, a server workflow and deterministic contract tests; real provider SDKs, token verification adapters and callbacks remain pending app registrations. The runtime reports both providers unavailable and never grants a simulated identity session.
+Password login, rotating sessions, email two-step verification and password recovery are implemented. Google now has a registered native SDK flow and server ID-token verification adapter; real device/provider acceptance remains pending. Apple has the provider interface and deterministic contract tests but still needs registration and a real adapter. Default runtime configuration disables Google; the local sandbox enables it only for Peter's configured test email. No runtime grants a simulated identity session.
 
 ## Approved sandbox policies
 
@@ -31,7 +31,7 @@ Login and challenge requests additionally use persistent hourly IP/email limits.
 | POST /v1/auth/login/code/verify | challengeToken, code | Fully authenticated account after server verification |
 | GET /v1/auth/providers | — | Readiness of Google and Apple |
 | POST /v1/auth/social/start | provider, intent, codeChallenge | One-time request, state, nonce and adapter authorization metadata |
-| POST /v1/auth/social/complete | provider, challengeToken, state, code, codeVerifier | Adapter-verified identity account or required email step |
+| POST /v1/auth/social/complete | provider, challengeToken, state, codeVerifier and exactly one of code or idToken | Adapter-verified identity account or required email step |
 | POST /v1/auth/social/cancel | challengeToken | Consumes the request without creating a session |
 
 Native access/refresh credentials are saved together in one SecureStore value. Browser credentials are HttpOnly, SameSite Strict cookies and become Secure on HTTPS. Public authentication mutations reject unexpected origins and extra body fields. The client retries a protected request only once after renewal, with one shared renewal for concurrent requests. Offline renewal retains credentials for a later retry. A revoked or expired refresh returns to login.
@@ -42,7 +42,7 @@ Online logout clears both cookies or native credentials after server revocation.
 
 Unknown addresses and accounts that only use an external provider receive the same public reset response shape. Their challenges cannot change a password. Recovery UI provides the same Google/Apple guidance to everyone. Correct reset codes produce a separate purpose-bound grant; that grant stays in component memory and cannot sign in or be replayed. Reloading after code verification restarts recovery rather than persisting the password-change grant. Pending code handles can resume after reload and are canceled on Back or Change email.
 
-Google/Apple identities are keyed by provider and stable subject. A verified email matching a different account never silently merges accounts. Linking must require explicit proof of the existing account in Module 16. Apple relay email and first-login display name are preserved in the mocked contract. Before real adapters are enabled, implement and verify provider signature, issuer, audience, expiry and nonce validation, SDK/callback binding and cancellation on real devices. See [provider setup](social-sign-in-setup.md).
+Google/Apple identities are keyed by provider and stable subject. A verified email matching a different account never silently merges accounts. Linking must require explicit proof of the existing account in Module 16. Apple relay email and first-login display name are preserved in the mocked contract. Google uses an interactive native SDK request with a server nonce, followed by server verification of RS256 signature, issuer, web-client audience, authorized party when supplied, required claims, expiry, issue time/freshness, nonce and verified email. Sandbox email allowlisting is enforced after cryptographic verification. A Google token is not an authorization code: completion accepts exactly one credential type. State, the per-request verifier, expiry and one-time consumption are enforced before identity verification. Google completion also revokes the replaced session and keeps email two-step gating. Real Google account selection/cancellation and iOS compilation still need acceptance. See [provider setup](social-sign-in-setup.md).
 
 ## Database and rollout
 

@@ -3,6 +3,9 @@ import type { AccountProfile,AuthenticatedAccount,EmailChallenge,IdentityProvide
 import { clearCredentials,loadCredentials,saveCredentials,savePendingSignup,savePendingAccess } from './vault';
 import type { RestoreSession } from '../onboarding/flow';
 import { AccountError,createAccountClient } from './session-client';
+import * as Crypto from 'expo-crypto';
+import { nativeGoogleToken } from './google-sdk';
+import { runGoogleSignIn } from './google-flow';
 export {AccountError} from './session-client';
 
 const expiredListeners=new Set<()=>void>();
@@ -69,10 +72,22 @@ export async function signOut() {
   await clearCredentials();await savePendingAccess(null);await savePendingSignup(null);
   return confirmed;
 }
-export async function signInWithProvider(provider:IdentityProvider) {
+export async function signInWithProvider(provider:IdentityProvider,intent:'signup'|'login'='login'):Promise<LoginResult|null> {
   const enabled=await accountRequest<Record<IdentityProvider,boolean>>('/v1/auth/providers');
   if(!enabled[provider])throw new AccountError('PROVIDER_UNAVAILABLE',(provider==='google'?'Google':'Apple')+' sign-in isn’t set up yet. Use your email and password.');
-  throw new AccountError('PROVIDER_UNAVAILABLE','This sign-in option is awaiting its app registration. Use your email and password.');
+  if(provider!=='google')throw new AccountError('PROVIDER_UNAVAILABLE','This sign-in option is awaiting its app registration. Use your email and password.');
+  if(Platform.OS==='web'){await nativeGoogleToken('');return null;}
+  const result=await runGoogleSignIn({intent,deviceLabel:'Bridle '+Platform.OS,
+    verifier:()=>Array.from(Crypto.getRandomBytes(48),value=>value.toString(16).padStart(2,'0')).join(''),
+    challenge:async verifier=>(await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256,verifier,{encoding:Crypto.CryptoEncoding.BASE64}))
+      .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,''),
+    token:nativeGoogleToken,request:accountRequest});
+  if(!result)return null;
+  if(result.kind==='authenticated')return {kind:'authenticated',account:await acceptAccount(result.account)};
+  await clearCredentials();
+  try{await savePendingAccess({purpose:'login',pending:result.pending});}
+  catch{await accountRequest('/v1/auth/login/code/cancel',{challengeToken:result.pending.challengeToken}).catch(()=>{});throw new AccountError('SERVICE_UNAVAILABLE','We couldn’t save your verification. Please try again.');}
+  return result;
 }
 export const restoreAccountSession:RestoreSession=async signal=>{
   if(!process.env.EXPO_PUBLIC_BRIDLE_API_URL)return 'signed-out';
