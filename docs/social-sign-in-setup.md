@@ -1,6 +1,16 @@
 # Google and Apple setup for Bridle
 
-Peter confirmed neither provider's app registration is ready. The app currently displays a clear availability message for Google/Apple buttons on Sign up and Log in. The backend workflow and deterministic mocks are tested, but real SDKs, token verification and provider callback integration still need implementation and device testing after the registration details are available. Supplying an ID alone does not enable the unfinished integration.
+Google registration is in progress; Apple registration remains pending. The app currently displays a clear availability message for Google/Apple buttons on Sign up and Log in. The backend workflow and deterministic mocks are tested, but real SDKs, token verification and provider callback integration still need implementation and device testing after the registration details are available. Supplying an ID alone does not enable the unfinished integration.
+
+## Registration checkpoint — 18 November 2026
+
+- Google Cloud project: `Bridle`, project ID `bridle-515121`, project number `710288897217`.
+- Google Auth Platform initial setup is saved with External audience. Peter added `peterkingslayer098@gmail.com` as a test user.
+- Web/server OAuth client: `Bridle Sandbox Server`.
+- Client ID, copied and supplied by Peter: `710288897217-a30ror32fsd7k3quose4cfthe58egdu9.apps.googleusercontent.com`.
+- JavaScript origins and redirect URIs were left empty for the initial native/backend audience registration. Browser sign-in still needs its actual approved configuration.
+- This ID is a configuration reference only; the runtime adapter is still disabled. No client secret is recorded here.
+- Next: register platform clients. Android needs the real development-build signing certificate SHA-1; do not invent a fingerprint or use an unrelated keystore. iOS needs the configured sandbox bundle identifier.
 
 The current sandbox iOS bundle identifier and Android package are both `com.bridle.app.sandbox`. These are provisional identifiers in `apps/mobile/app.json`; confirm ownership and registration before changing them. Do not create production registrations with a guessed identifier.
 
