@@ -8,4 +8,3 @@ export interface AuthenticatedAccount extends AccountProfile, SessionCredentials
 export type LoginResult = { kind:'authenticated'; account:AuthenticatedAccount }
   | { kind:'email_code'; pending:PendingSignup };
 export type ChallengePurpose = 'password_reset' | 'login_second_factor';
-
