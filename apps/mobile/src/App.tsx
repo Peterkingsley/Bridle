@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Platform, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, BackHandler, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Image } from 'expo-image';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Inter_400Regular, Inter_500Medium, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { StatusBar } from 'expo-status-bar';
-import type { PreviewTheme } from '@bridle/domain';
+import type { PreviewTheme, AccountProfile } from '@bridle/domain';
 import { ComponentPreview } from './ComponentPreview';
 import { destinations, Home, type Destination } from './Home';
 import { palettes, ThemeContext } from './theme';
@@ -12,13 +13,19 @@ import { Button, IconButton, Label, Surface } from './ui/core';
 import { Launch } from './onboarding/Launch';
 import { Welcome } from './onboarding/Welcome';
 import { AccessEntry } from './onboarding/AccessEntry';
-import { bootstrapEntry, entryBack, finishOnboarding, restoreApiSession, type EntryRoute, type RestoreSession } from './onboarding/flow';
+import { bootstrapEntry, entryBack, finishOnboarding, type EntryRoute, type RestoreSession } from './onboarding/flow';
+import { AuthSubmit, SignupFlow } from './auth/SignupFlow';
+import { restoreAccountSession } from './auth/api';
+import { loadPendingSignup } from './auth/vault';
+import { Overlay } from './ui/overlay';
+import shieldDark from '../assets/auth/shield-dark.svg';
+import shieldLight from '../assets/auth/shield-light.svg';
 
-type Route = EntryRoute | Destination;
+type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
 const preview = process.env.EXPO_PUBLIC_BRIDLE_PREVIEW;
 
-export default function App({ restoreSession = restoreApiSession }: { restoreSession?: RestoreSession }) {
+export default function App({ restoreSession = restoreAccountSession }: { restoreSession?: RestoreSession }) {
   const [route, setRoute] = useState<Route>('launch');
   const [slide, setSlide] = useState(0);
   const [theme, setTheme] = useState<PreviewTheme>('dark');
@@ -29,6 +36,10 @@ export default function App({ restoreSession = restoreApiSession }: { restoreSes
   const [busy, setBusy] = useState(false);
   const [completionError, setCompletionError] = useState('');
   const completing = useRef(false);
+  const signupBack = useRef<(()=>void)|null>(null);
+  const bindSignupBack = useCallback((handler:(()=>void)|null)=>{ signupBack.current=handler; },[]);
+  const [account,setAccount] = useState<AccountProfile>();
+  const [identityPrompt,setIdentityPrompt] = useState(false);
   const [loaded, fontError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_700Bold });
 
   useEffect(() => {
@@ -38,9 +49,11 @@ export default function App({ restoreSession = restoreApiSession }: { restoreSes
     void AsyncStorage.getItem(themeKey).then(savedTheme => {
       if (!controller.signal.aborted && (savedTheme === 'light' || savedTheme === 'dark')) setTheme(savedTheme);
     }).catch(() => {});
-    void bootstrapEntry(AsyncStorage, restoreSession, controller.signal).then(entry => {
+    void bootstrapEntry(AsyncStorage, restoreSession, controller.signal).then(async entry => {
+      const pending = entry.session === 'authenticated' ? null : await loadPendingSignup();
       if (controller.signal.aborted) return;
-      setRoute(preview === 'home' ? 'home' : entry.route);
+      setRoute(preview === 'home' ? 'home' : pending ? 'signUp' : entry.route);
+      setAccount(entry.account);
       setOffline(entry.session === 'unavailable');
       setReady(true);
     }).catch(() => {
@@ -51,6 +64,8 @@ export default function App({ restoreSession = restoreApiSession }: { restoreSes
 
   const back = () => {
     if (busy || !ready) return false;
+    if (route === 'signUp' && signupBack.current) { signupBack.current(); return true; }
+    if (route === 'identity') { setRoute('home'); return true; }
     if (route in destinations) { setRoute('home'); return true; }
     const previous = entryBack(route as EntryRoute, slide);
     if (!previous) return false;
@@ -107,7 +122,11 @@ export default function App({ restoreSession = restoreApiSession }: { restoreSes
   } else if (route === 'welcome') {
     screen = <Welcome slide={slide} busy={busy} error={completionError} next={next} back={back}
       skip={() => void finish('signUp')} login={() => void finish('logIn')} onTheme={switchTheme} />;
-  } else if (route === 'signUp' || route === 'logIn' || route === 'recovery') {
+  } else if (route === 'signUp') {
+    screen = <SignupFlow bindBack={bindSignupBack} onTheme={switchTheme}
+      onExit={()=>{ setSlide(2);setRoute('welcome'); }} onLogin={()=>setRoute('logIn')}
+      onVerified={verified=>{ setAccount(verified);setIdentityPrompt(true);setRoute('home'); }} />;
+  } else if (route === 'logIn' || route === 'recovery') {
     screen = <View style={styles.flex}>
       {offline && <Surface>
         <Label tone="muted" accessibilityRole="alert">We couldn’t check your session. Check your connection and try again.</Label>
@@ -116,7 +135,29 @@ export default function App({ restoreSession = restoreApiSession }: { restoreSes
       <AccessEntry key={route} route={route} back={back} navigate={setRoute} />
     </View>;
   } else if (route === 'home') {
-    screen = <Home mode={theme} onTheme={switchTheme} navigate={setRoute} />;
+    screen = <>
+      <Home mode={theme} onTheme={switchTheme} navigate={setRoute} account={account} onIdentity={()=>setRoute('identity')} />
+      <Overlay visible={identityPrompt} title="Verify your identity" onClose={()=>setIdentityPrompt(false)} hideHeaderTitle
+        headerLeading={<View style={{width:54,height:54,borderRadius:15,backgroundColor:palettes[theme].soft,alignItems:'center',justifyContent:'center'}}>
+          <Image source={theme==='dark'?shieldDark:shieldLight} style={{width:28,height:28}} />
+        </View>}>
+        <View style={{ gap:16 }}>
+          <Label weight="bold" style={{fontSize:35,lineHeight:40,letterSpacing:-1.15}}>Verify your identity</Label>
+          <Label tone="muted">Complete identity verification before you buy or sell crypto.</Label>
+          <AuthSubmit label="Verify now" busy={false} onPress={()=>{ setIdentityPrompt(false);setRoute('identity'); }} />
+          <Pressable accessibilityRole="button" accessibilityLabel="Maybe later" onPress={()=>setIdentityPrompt(false)}
+            style={{minHeight:44,alignItems:'center',justifyContent:'center'}}><Label weight="bold" tone="tintInk">Maybe later</Label></Pressable>
+        </View>
+      </Overlay>
+    </>;
+  } else if (route === 'identity') {
+    screen = <View style={styles.destination}>
+      <IconButton label="Back to Home" icon="back" onPress={()=>setRoute('home')} />
+      <Label accessibilityRole="header" weight="bold" style={{ fontSize:35 }}>Verify your identity</Label>
+      <Label tone="muted">Get ready to verify your account so you can buy or sell crypto.</Label>
+      <Surface><Label weight="bold">Have your ID ready</Label><Label tone="muted">You’ll use it in the identity check.</Label></Surface>
+      <Button label="Back to Home" secondary onPress={()=>setRoute('home')} />
+    </View>;
   } else {
     screen = <View style={styles.destination}>
       <View style={styles.header}>

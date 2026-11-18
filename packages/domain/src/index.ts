@@ -1,5 +1,6 @@
 export type Environment = 'mock' | 'sandbox' | 'production';
 export type * from './trade.js';
+export type * from './registration.js';
 export type PreviewTheme = 'dark' | 'light';
 export type PreviewState = 'active' | 'loading' | 'empty' | 'error' | 'disabled';
 export type ErrorCode = 'AUTHENTICATION_REQUIRED' | 'NOT_FOUND' | 'INVALID_REQUEST' | 'INTERNAL_ERROR';
@@ -10,6 +11,21 @@ export interface ApiError {
 export interface SessionContext {
   userId: string;
   sessionId: string;
+  fullName?: string;
+  emailVerified?: boolean;
+  kycStatus?: 'unverified' | 'pending' | 'verified' | 'rejected';
+}
+
+export function signupValidation(input: { fullName: string; email: string; password: string }): Partial<Record<'fullName' | 'email' | 'password', string>> {
+  const errors: Partial<Record<'fullName' | 'email' | 'password', string>> = {};
+  if (!input.fullName.trim() || input.fullName.includes('\0')) errors.fullName = 'Enter your full name.';
+  else if (input.fullName.trim().length > 100) errors.fullName = 'Use no more than 100 characters.';
+  if (!input.email.trim()) errors.email = 'Enter your email address.';
+  else if (input.email.trim().length > 254 || input.email.includes('\0') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) errors.email = 'Enter a valid email address.';
+  if (!input.password) errors.password = 'Create a password.';
+  else if (Array.from(input.password).length < 8) errors.password = 'Use at least 8 characters.';
+  else if (input.password.length > 128) errors.password = 'Use no more than 128 characters.';
+  return errors;
 }
 
 export interface MonetaryUnit {

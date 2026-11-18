@@ -11,7 +11,6 @@ import appleMark from '../../assets/auth/apple.png';
 export function AccessEntry({ route, navigate, back }: {
   route: 'signUp' | 'logIn' | 'recovery'; navigate: (route: EntryRoute) => void; back: () => void;
 }) {
-  const theme = useTheme();
   const [error, setError] = useState('');
   const signup = route === 'signUp';
   const recovery = route === 'recovery';
@@ -26,21 +25,15 @@ export function AccessEntry({ route, navigate, back }: {
         <Label tone="muted" style={styles.copy}>
           {recovery ? 'Enter your email address to reset your password.' : signup ? 'Get started with Bridle.' : 'Welcome back. Enter your details to continue.'}
         </Label>
-        {signup && <Field label="Full name" placeholder="Enter your full name" />}
-        <Field label="Email address" placeholder="Enter your email address" email />
-        {!recovery && <Field label="Password" placeholder={signup ? 'Create a password' : 'Enter your password'} password />}
+        {signup && <AccountField label="Full name" placeholder="Enter your full name" />}
+        <AccountField label="Email address" placeholder="Enter your email address" email />
+        {!recovery && <AccountField label="Password" placeholder={signup ? 'Create a password' : 'Enter your password'} password />}
         {signup && <Label size="small" tone="muted">Use at least 8 characters.</Label>}
         {!signup && !recovery && <Button label="Forgot password?" secondary onPress={() => navigate('recovery')} />}
         {!!error && <Label accessibilityRole="alert" tone="error">{error}</Label>}
         <Button label={recovery ? 'Send reset code' : signup ? 'Create account' : 'Log in'} onPress={unavailable} />
         {!recovery && <>
-          <View style={styles.divider}><View style={[styles.line, { backgroundColor: theme.line }]} />
-            <Label tone="muted" size="small">or continue with</Label><View style={[styles.line, { backgroundColor: theme.line }]} /></View>
-          {(['Google', 'Apple'] as const).map(provider => <View key={provider} style={styles.provider}>
-            <Image source={provider === 'Google' ? googleMark : appleMark}
-              style={styles.mark} contentFit="contain" />
-            <View style={styles.flex}><Button label={signup ? 'Sign up with ' + provider : 'Sign in with ' + provider} secondary onPress={unavailable} /></View>
-          </View>)}
+          <AccountProviders signup={signup} onPress={unavailable} />
           <Button label={signup ? 'Already have an account? Log in' : 'New to Bridle? Sign up'} secondary
             onPress={() => navigate(signup ? 'logIn' : 'signUp')} />
         </>}
@@ -49,15 +42,32 @@ export function AccessEntry({ route, navigate, back }: {
   );
 }
 
-function Field({ label, placeholder, email, password }: { label: string; placeholder: string; email?: boolean; password?: boolean }) {
+export function AccountField({ label, placeholder, email, password, value, onChange, error, newPassword, disabled }: {
+  label: string; placeholder: string; email?: boolean; password?: boolean; value?: string;
+  onChange?: (value:string)=>void; error?: string; newPassword?: boolean; disabled?: boolean;
+}) {
   const theme = useTheme();
   return <View style={styles.field}>
     <Label size="small">{label}</Label>
-    <TextInput accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={theme.muted} secureTextEntry={password}
+    <TextInput accessibilityLabel={label} accessibilityHint={error} placeholder={placeholder} placeholderTextColor={theme.muted} secureTextEntry={password}
+      value={value} onChangeText={onChange} editable={!disabled}
       keyboardType={email ? 'email-address' : 'default'} autoCapitalize={email || password ? 'none' : 'words'} autoCorrect={!email && !password}
-      autoComplete={email ? 'email' : password ? 'current-password' : 'name'}
-      style={[styles.input, { color: theme.ink, backgroundColor: theme.panel, borderColor: theme.line }]} />
+      autoComplete={email ? 'email' : password ? newPassword ? 'new-password' : 'current-password' : 'name'}
+      style={[styles.input, { color: theme.ink, backgroundColor: theme.panel, borderColor: error ? theme.error : theme.line }]} />
+    {!!error && <Label tone="error" size="small" accessibilityRole="alert">{error}</Label>}
   </View>;
+}
+
+export function AccountProviders({ signup, onPress }: { signup:boolean; onPress:()=>void }) {
+  const theme = useTheme();
+  return <>
+    <View style={styles.divider}><View style={[styles.line,{ backgroundColor:theme.line }]} />
+      <Label tone="muted" size="small">or continue with</Label><View style={[styles.line,{ backgroundColor:theme.line }]} /></View>
+    {(['Google','Apple'] as const).map(provider => <View key={provider} style={styles.provider}>
+      <Image source={provider === 'Google' ? googleMark : appleMark} style={styles.mark} contentFit="contain" />
+      <View style={styles.flex}><Button label={(signup ? 'Sign up with ' : 'Sign in with ') + provider} secondary onPress={onPress} /></View>
+    </View>)}
+  </>;
 }
 
 const styles = StyleSheet.create({

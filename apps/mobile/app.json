@@ -5,8 +5,19 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "ios": { "supportsTablet": true, "bundleIdentifier": "com.bridle.app.sandbox" },
-    "android": { "package": "com.bridle.app.sandbox", "allowBackup": false },
-    "web": { "bundler": "metro" }
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bridle.app.sandbox"
+    },
+    "android": {
+      "package": "com.bridle.app.sandbox",
+      "allowBackup": false
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
   }
 }

@@ -1,6 +1,6 @@
 # Bridle
 
-iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. This repository implements Module 01 of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4).
+iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03 and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally; Resend inbox delivery remains to verify.
 
 ## Start locally
 
@@ -14,11 +14,15 @@ npm run api
 
 Run the last two commands in separate terminals. Expo prints its preview options. Use the development client matching the pinned Expo SDK, a compatible Android emulator, or `npm run web -w @bridle/mobile` for the browser review. The iOS simulator requires a Mac with Xcode. Android native builds use the Android SDK and a supported JDK. The identifiers in `apps/mobile/app.json` are provisional sandbox identifiers and need to be registered before Google or Apple sign-in.
 
-The API binds to `127.0.0.1:3000`. Check `GET /health` and `GET /v1/preview/home`. The mobile fixture preview is available independently of the API. The session boundary intentionally denies access until Module 04 implements sign-in.
+The API binds to `127.0.0.1:3000`. Check `GET /health` and `GET /v1/preview/home`. The mobile fixture preview is available independently of the API. A verified signup can issue a session. Login, renewal and revocation are Module 04.
 
 The default app now starts with the Module 02 launch player and three welcome slides. Next moves between slides. Skip and Create account open the sign-up route, and Log in opens the login route. The installation-local completion key is `bridle.onboarding.completed`. A completed welcome flow starts at login on subsequent launches. Completion is independent of authentication. Android backup is disabled so a reinstall begins with fresh local state.
 
-Set `EXPO_PUBLIC_BRIDLE_API_URL` to the sandbox API origin to enable the session bootstrap request. A successful session response with a user ID restores Home. An offline response routes to account entry with a session retry, and a startup timeout or storage read failure shows Retry. Module 04 will install the authenticated native session transport. The sign-up, login and recovery routes have entry forms, while their submission and external sign-in services are implemented in Modules 03 and 04. Buttons currently report that account access is unavailable.
+Set `EXPO_PUBLIC_BRIDLE_API_URL` to the API origin to enable session bootstrap. A verified session restores Home. An offline response routes to account entry with a session retry, and a startup timeout or storage read failure shows Retry. Signup and email OTP use Module 03's PostgreSQL service and native SecureStore or browser HttpOnly session credentials. Login, recovery, Google and Apple submission services follow in Module 04.
+
+Module 03 needs a migrated database and a random server-only `BRIDLE_OTP_PEPPER` of at least 32 characters. Configure those in the private `apps/api/.env` file. Local mock email can use the explicit fixture code `123456` through `BRIDLE_MOCK_EMAIL_CODE`. It is rejected outside mock environment. Set `BRIDLE_WEB_ORIGIN=http://localhost:8083`, set `EXPO_PUBLIC_BRIDLE_API_URL=http://localhost:3000` in the mobile environment, and run `npm run web -w @bridle/mobile -- --port 8083` for browser review. Use the same hostname on both services for browser cookies.
+
+See the [registration contract](docs/registration.md) for endpoints and limits and the [Resend setup guide](docs/email-setup.md) for actual test email delivery. Resend configuration and live delivery are pending. The [verification email HTML](apps/api/templates/verify-email.html) is ready to import and review.
 
 ## Components and design
 
@@ -45,4 +49,4 @@ For schema setup only, create a dedicated PostgreSQL database named `bridle_mock
 | `apps/api` | Fastify service, config, auth boundary and mock adapters |
 | `apps/api/migrations` | PostgreSQL migration history |
 
-Mock and sandbox select the same local adapters at this stage. Production configuration fails closed. The first external integrations will require the owner’s approved test setup for Greenstreet, Smile ID, Google, Apple and Resend. See the [Module 18A trade and ledger contracts](docs/trade-contracts.md) for the schema and order status API.
+Financial adapters remain local mocks. Email defaults to mock delivery; sandbox can select Resend after its test configuration is supplied. Production configuration fails closed. External integrations require the owner’s approved test setup for Greenstreet, Smile ID, Google, Apple and Resend. See the [Module 18A trade and ledger contracts](docs/trade-contracts.md) for the schema and order status API.

@@ -1,18 +1,20 @@
+import type { AccountProfile } from '@bridle/domain';
+
 export const onboardingKey = 'bridle.onboarding.completed';
 export type EntryRoute = 'launch' | 'welcome' | 'signUp' | 'logIn' | 'recovery' | 'home';
 export type SessionState = 'authenticated' | 'signed-out' | 'unavailable';
-export type RestoreSession = (signal: AbortSignal) => Promise<SessionState>;
+export type RestoreSession = (signal: AbortSignal) => Promise<SessionState | { state: SessionState; account?: AccountProfile }>;
 
 export interface EntryStorage {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
 }
 
-export async function restoreApiSession(signal: AbortSignal): Promise<SessionState> {
+export async function restoreApiSession(signal: AbortSignal, token?: string | null): Promise<SessionState> {
   const baseUrl = process.env.EXPO_PUBLIC_BRIDLE_API_URL;
   if (!baseUrl) return 'signed-out';
   const response = await fetch(baseUrl.replace(/\/$/, '') + '/v1/session', {
-    credentials: 'include', signal, headers: { Accept: 'application/json' },
+    credentials: 'include', signal, headers: { Accept:'application/json',...(token ? { Authorization:'Bearer ' + token } : {}) },
   });
   if (response.status === 401) return 'signed-out';
   if (!response.ok) return 'unavailable';
@@ -26,7 +28,7 @@ export async function bootstrapEntry(
   restoreSession: RestoreSession,
   signal: AbortSignal,
   timeoutMs = 4000,
-): Promise<{ route: EntryRoute; session: SessionState }> {
+): Promise<{ route: EntryRoute; session: SessionState; account?: AccountProfile }> {
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal.addEventListener('abort', abort, { once: true });
@@ -43,8 +45,10 @@ export async function bootstrapEntry(
       storage.getItem(onboardingKey),
       Promise.resolve().then(() => restoreSession(controller.signal)).catch((): SessionState => 'unavailable'),
     ]);
-    const [saved, session] = await Promise.race([read, deadline]);
-    return { session, route: session === 'authenticated' ? 'home' : saved === '1' ? 'logIn' : 'launch' };
+    const [saved, result] = await Promise.race([read, deadline]);
+    const session = typeof result === 'string' ? result : result.state;
+    const account = typeof result === 'string' ? undefined : result.account;
+    return { session,account,route: session === 'authenticated' ? 'home' : saved === '1' ? 'logIn' : 'launch' };
   } finally {
     clearTimeout(timer);
     signal.removeEventListener('abort', abort);

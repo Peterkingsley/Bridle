@@ -4,18 +4,35 @@ import type { Config } from './config.js';
 import { noSession, type SessionResolver } from './auth/session.js';
 import type { OrderReader } from './db/orders.js';
 import { createMockHomeProvider, type HomePreviewProvider } from './providers/home.js';
+import type { RegistrationService } from './auth/registration.js';
+import { registrationRoutes } from './auth/routes.js';
 
 export function createApp(
   config: Config,
-  dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader } = {},
+  dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader; registration?: RegistrationService } = {},
 ) {
-  const app = Fastify({ logger: false });
+  const app = Fastify({ logger:false,bodyLimit:16384,ajv:{customOptions:{removeAdditional:false}} });
   const home = dependencies.home ?? createMockHomeProvider();
   const sessions = dependencies.sessions ?? noSession;
 
   const error = (code: ErrorCode, message: string, requestId: string): ApiError => ({
     error: { code, message, requestId },
   });
+
+  app.addHook('onRequest', async (request,reply) => {
+    if (config.webOrigin && request.headers.origin === config.webOrigin) {
+      reply.header('Access-Control-Allow-Origin',config.webOrigin);
+      reply.header('Access-Control-Allow-Credentials','true');
+      reply.header('Vary','Origin');
+    }
+  });
+  app.options('/*', async (request,reply) => {
+    if (!config.webOrigin || request.headers.origin !== config.webOrigin) return reply.code(403).send();
+    reply.header('Access-Control-Allow-Methods','GET,POST,OPTIONS');
+    reply.header('Access-Control-Allow-Headers','Content-Type,Authorization');
+    return reply.code(204).send();
+  });
+  registrationRoutes(app,dependencies.registration,config.webOrigin);
 
   app.get('/health', () => ({ status: 'ok', environment: config.environment, providerMode: home.mode }));
   app.get('/v1/preview/home', async (_request, reply) => {
@@ -26,7 +43,7 @@ export function createApp(
     reply.header('Cache-Control', 'no-store');
     const session = await sessions.resolve(request);
     if (!session) return reply.code(401).send(error('AUTHENTICATION_REQUIRED', 'Sign in to continue.', request.id));
-    return { userId: session.userId };
+    return { userId:session.userId,fullName:session.fullName,emailVerified:session.emailVerified,kycStatus:session.kycStatus };
   });
   app.get<{ Params: { orderId: string } }>('/v1/orders/:orderId', async (request, reply) => {
     reply.header('Cache-Control', 'no-store');

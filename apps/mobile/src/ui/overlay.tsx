@@ -6,8 +6,9 @@ import { radius, spacing, useTheme } from '../theme';
 import { IconButton, Label } from './core';
 import { Icon } from './Icon';
 
-export function Overlay({ visible, title, onClose, placement = 'sheet', children }: {
+export function Overlay({ visible, title, onClose, placement = 'sheet', children, headerLeading, hideHeaderTitle }: {
   visible: boolean; title: string; onClose: () => void; placement?: 'sheet' | 'menu'; children: ReactNode;
+  headerLeading?:ReactNode; hideHeaderTitle?:boolean;
 }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -29,7 +30,10 @@ export function Overlay({ visible, title, onClose, placement = 'sheet', children
           }]}
         >
           <View style={styles.header}>
-            <View ref={titleRef} accessible accessibilityRole="header" style={styles.title}><Label size="heading" weight="bold">{title}</Label></View>
+            {headerLeading}
+            <View ref={titleRef} accessible accessibilityRole="header" accessibilityLabel={title} style={styles.title}>
+              {!hideHeaderTitle&&<Label size="heading" weight="bold">{title}</Label>}
+            </View>
             <IconButton label={'Close ' + title} icon="close" onPress={onClose} />
           </View>
           <ScrollView keyboardShouldPersistTaps="handled" bounces={false}>{children}</ScrollView>

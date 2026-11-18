@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Defs, Path, RadialGradient, Stop } from 'react-native-svg';
-import { previewHome, type PreviewTheme } from '@bridle/domain';
+import { previewHome, type PreviewTheme, type AccountProfile } from '@bridle/domain';
 import { spacing, useTheme } from './theme';
-import { Badge, IconButton, Label, Row } from './ui/core';
+import { Badge, Button, IconButton, Label, Row, Surface } from './ui/core';
 import { Icon, type IconName } from './ui/Icon';
 import { CoinMark } from './ui/CoinMark';
 import { Overlay } from './ui/overlay';
@@ -24,11 +24,20 @@ const menuItems = [
   ['profile', 'profile'], ['banks', 'bank'], ['transactions', 'transactions'], ['rewards', 'rewards'],
 ] as const satisfies ReadonlyArray<readonly [Destination, IconName]>;
 
-export function Home({ mode, onTheme, navigate }: { mode: PreviewTheme; onTheme: () => void; navigate: (route: Destination) => void }) {
+type HomeSummary = Record<'initials'|'tier'|'experience'|'volume'|'growth'|'level',string> & { rates:typeof previewHome.rates };
+
+export function Home({ mode, onTheme, navigate, account, onIdentity }: {
+  mode: PreviewTheme; onTheme: () => void; navigate: (route: Destination) => void;
+  account?: AccountProfile; onIdentity?:()=>void;
+}) {
   const theme = useTheme();
   const [menu, setMenu] = useState(false);
   const { width, fontScale } = useWindowDimensions();
   const stackActions = width < 345 || fontScale > 1.35;
+  const summary: HomeSummary = account ? {
+    ...previewHome, initials:account.fullName.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase(),
+    experience:'0 / 1,000 XP',volume:'$0.00',growth:'+0.0%',level:'Level 1',
+  } : previewHome;
   return (
     <>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, { paddingHorizontal: width < 360 ? 16 : 24 }]}>
@@ -37,10 +46,15 @@ export function Home({ mode, onTheme, navigate }: { mode: PreviewTheme; onTheme:
           <Label size="title" weight="bold" style={styles.greeting}>Hi Bridle</Label>
           <View style={[styles.circle, { backgroundColor: theme.menu }]} accessible={false}><Icon name="bell" color={theme.ink} size={19} /></View>
           <Pressable accessibilityRole="button" accessibilityLabel="Profile" onPress={() => navigate('profile')} style={[styles.circle, { backgroundColor: theme.avatar }]}>
-            <Label tone="onAccent" weight="bold" size="small">{previewHome.initials}</Label>
+            <Label tone="onAccent" weight="bold" size="small">{summary.initials}</Label>
           </Pressable>
         </View>
-        <VolumeCard onBank={() => navigate('banks')} roomy={stackActions} />
+        <VolumeCard onBank={() => navigate('banks')} roomy={stackActions} summary={summary} />
+        {account && account.kycStatus !== 'verified' && <Surface>
+          <Label weight="bold">Verify your identity</Label>
+          <Label tone="muted">Complete verification to start trading.</Label>
+          <Button label="Verify now" onPress={onIdentity} />
+        </Surface>}
         <View style={[styles.actions, stackActions && styles.stackActions]}>
           <Shortcut destination="buy" onPress={() => navigate('buy')} />
           <Shortcut destination="sell" onPress={() => navigate('sell')} />
@@ -57,13 +71,13 @@ export function Home({ mode, onTheme, navigate }: { mode: PreviewTheme; onTheme:
   );
 }
 
-function VolumeCard({ onBank, roomy }: { onBank: () => void; roomy: boolean }) {
+function VolumeCard({ onBank, roomy, summary }: { onBank: () => void; roomy: boolean; summary:HomeSummary }) {
   const theme = useTheme();
   return (
     <View>
       <LinearGradient colors={[theme.accent, theme.accentEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0.25 }} style={styles.tier}>
-        <Label tone="onAccent" weight="bold" size="small" style={styles.shrink}>{previewHome.tier}</Label>
-        <Label tone="onAccent" weight="bold" size="caption">{previewHome.experience}</Label>
+        <Label tone="onAccent" weight="bold" size="small" style={styles.shrink}>{summary.tier}</Label>
+        <Label tone="onAccent" weight="bold" size="caption">{summary.experience}</Label>
       </LinearGradient>
       <View style={styles.volumeWrap}>
         {roomy ? (
@@ -82,9 +96,9 @@ function VolumeCard({ onBank, roomy }: { onBank: () => void; roomy: boolean }) {
         <View style={styles.volume}>
           <Label tone="muted" size="small" weight="bold">Total Volume</Label>
           <View style={styles.amountRow}>
-            <Label size="amount" weight="bold" style={styles.shrink}>{previewHome.volume}</Label>
+            <Label size="amount" weight="bold" style={styles.shrink}>{summary.volume}</Label>
             <View style={[styles.growth, { backgroundColor: theme.growth }]}>
-              <Label tone="tintInk" size="caption" weight="bold">↗ {previewHome.growth}</Label>
+              <Label tone="tintInk" size="caption" weight="bold">↗ {summary.growth}</Label>
               <Label tone="muted" size="caption">this week</Label>
             </View>
           </View>
@@ -106,7 +120,7 @@ function VolumeCard({ onBank, roomy }: { onBank: () => void; roomy: boolean }) {
           </ScrollView>
         </View>
         <View style={styles.cardFooter}>
-          <View style={styles.level}><Label size="small" weight="bold">{previewHome.level}</Label></View>
+          <View style={styles.level}><Label size="small" weight="bold">{summary.level}</Label></View>
           <Pressable accessibilityRole="button" accessibilityLabel="Bank Accounts" onPress={onBank}
             style={({ pressed }) => [styles.bank, { backgroundColor: theme.menu, borderColor: theme.line, opacity: pressed ? 0.75 : 1 }]}>
             <View style={[styles.bankIcon, { backgroundColor: theme.accent }]}><Icon name="bank" color={theme.onAccent} size={14} /></View>

@@ -5,6 +5,11 @@ export interface Config {
   providerMode: 'mock';
   port: number;
   databaseUrl?: string;
+  webOrigin?: string;
+  otpPepper?: string;
+  emailMode: 'mock' | 'resend';
+  mockEmailCode?: string;
+  resend?: { apiKey: string; from: string; templateId: string; recipients: string[] };
 }
 
 export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
@@ -26,7 +31,26 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
 
   const databaseUrl = input.BRIDLE_DATABASE_URL;
   if (databaseUrl) validateDatabase(databaseUrl, environment);
-  return { environment, providerMode: 'mock', port, databaseUrl };
+  const webOrigin = input.BRIDLE_WEB_ORIGIN;
+  if (webOrigin && new URL(webOrigin).origin !== webOrigin) throw new Error('BRIDLE_WEB_ORIGIN must be an origin without a trailing slash.');
+  const otpPepper = input.BRIDLE_OTP_PEPPER;
+  if (otpPepper && otpPepper.length < 32) throw new Error('BRIDLE_OTP_PEPPER must have at least 32 characters.');
+  const emailMode = input.BRIDLE_EMAIL_MODE ?? 'mock';
+  if (emailMode !== 'mock' && emailMode !== 'resend') throw new Error('Invalid email mode.');
+  const mockEmailCode = input.BRIDLE_MOCK_EMAIL_CODE;
+  if (mockEmailCode && (environment !== 'mock' || emailMode !== 'mock' || !/^[0-9]{6}$/.test(mockEmailCode))) {
+    throw new Error('A fixed verification code is allowed only with mock email in the mock environment.');
+  }
+  let resend: Config['resend'];
+  if (emailMode === 'resend') {
+    const { RESEND_API_KEY:apiKey,BRIDLE_EMAIL_FROM:from,BRIDLE_RESEND_TEMPLATE_ID:templateId } = input;
+    const recipients = (input.BRIDLE_EMAIL_TEST_RECIPIENTS ?? '').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+    if (environment !== 'sandbox' || !apiKey || !from || !templateId || !recipients.length) {
+      throw new Error('Resend needs sandbox mode, sender, template, key and configured test recipients.');
+    }
+    resend = { apiKey,from,templateId,recipients };
+  }
+  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {
