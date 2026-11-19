@@ -13,11 +13,12 @@ import type { AuthChallenges } from './auth/challenges.js';
 import type { SocialAuthentication } from './auth/social.js';
 import type { VerificationService } from './kyc/service.js';
 import { verificationRoutes } from './kyc/routes.js';
+import type {HomeReader} from './db/home.js';
 
 export function createApp(
   config: Config,
   dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader; registration?: RegistrationService;
-    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication;verification?:VerificationService } = {},
+    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication;verification?:VerificationService;homeOverview?:HomeReader } = {},
 ) {
   const app = Fastify({ logger:false,bodyLimit:16384,ajv:{customOptions:{removeAdditional:false}} });
   const home = dependencies.home ?? createMockHomeProvider();
@@ -55,6 +56,15 @@ export function createApp(
     const session = await sessions.resolve(request);
     if (!session) return reply.code(401).send(error('AUTHENTICATION_REQUIRED', 'Sign in to continue.', request.id));
     return { userId:session.userId,fullName:session.fullName,emailVerified:session.emailVerified,kycStatus:session.kycStatus };
+  });
+  app.get('/v1/home',{schema:{querystring:{type:'object',additionalProperties:false,properties:{}}}},async(request,reply)=>{
+    reply.header('Cache-Control','no-store');
+    const session=await sessions.resolve(request);
+    if(!session)return reply.code(401).send(error('AUTHENTICATION_REQUIRED','Sign in to continue.',request.id));
+    if(!dependencies.homeOverview)return reply.code(503).send(error('INTERNAL_ERROR','Your Home summary is currently unavailable.',request.id));
+    const overview=await dependencies.homeOverview.forOwner(config.environment,session.userId);
+    if(overview.userId!==session.userId||overview.dataMode!=='account')throw Error('Invalid Home owner or data mode');
+    return overview;
   });
   app.get<{ Params: { orderId: string } }>('/v1/orders/:orderId', async (request, reply) => {
     reply.header('Cache-Control', 'no-store');

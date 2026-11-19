@@ -1,0 +1,42 @@
+{
+  "fixture": true,
+  "checks": [
+    "server-supplied populated summary, without Live Rates/history",
+    "exact 272×314 menu geometry and Figma row order",
+    "keyboard focus stays within the menu",
+    "Escape dismissal restores opener focus",
+    "backdrop dismissal",
+    "close-button dismissal",
+    "Profile menu route and return to Home with focus",
+    "Bank Accounts menu route and return to Home with focus",
+    "Transactions menu route and return to Home with focus",
+    "Rewards menu route and return to Home with focus",
+    "avatar route",
+    "bank shortcut",
+    "honest notification entry",
+    "Buy approved route behind trade gate",
+    "Sell approved route behind trade gate",
+    "light theme survives navigation and reload",
+    "after-Buy fixture read refresh",
+    "after-Sell fixture read refresh",
+    "refresh error retains labelled stale totals",
+    "new account uses server zero, unavailable rewards and KYC route",
+    "unverified trade remains gated",
+    "unknown totals are not fabricated",
+    "initial error and retry",
+    "other-owner summary is rejected",
+    "loading state without sample fallback",
+    "320px layout and complete menu"
+  ],
+  "errors": [],
+  "consoleErrors": [
+    "Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead. false accessible accessible false accessible accessible accessible",
+    "Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead. false accessible accessible false accessible accessible accessible",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead. false accessible accessible false accessible accessible accessible",
+    "Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead. false accessible accessible false accessible accessible accessible",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead. false accessible accessible false accessible accessible accessible",
+    "Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead. false accessible accessible false accessible accessible accessible"
+  ]
+}

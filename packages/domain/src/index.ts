@@ -2,6 +2,7 @@ export type Environment = 'mock' | 'sandbox' | 'production';
 export type * from './trade.js';
 export type * from './registration.js';
 export type * from './kyc.js';
+export type * from './home.js';
 import type { VerificationState,VerificationMode,TradeEligibility,VerificationStartRestriction } from './kyc.js';
 export type PreviewTheme = 'dark' | 'light';
 export type PreviewState = 'active' | 'loading' | 'empty' | 'error' | 'disabled';

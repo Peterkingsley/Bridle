@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, BackHandler, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, BackHandler, Platform, Pressable, ScrollView,StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Inter_400Regular, Inter_500Medium, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { StatusBar } from 'expo-status-bar';
-import type { PreviewTheme, AccountProfile } from '@bridle/domain';
+import type { PreviewTheme, AccountProfile,HomeFixtureVariant } from '@bridle/domain';
 import { ComponentPreview } from './ComponentPreview';
-import { destinations, Home, type Destination } from './Home';
+import { destinations, Home, type Destination,type HomeFocusTarget } from './Home';
 import { palettes, ThemeContext } from './theme';
 import { Button, IconButton, Label, Surface } from './ui/core';
 import { Launch } from './onboarding/Launch';
@@ -26,9 +26,16 @@ import { TradeGate } from './kyc/TradeGate';
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
 const preview = process.env.EXPO_PUBLIC_BRIDLE_PREVIEW;
+const requestedFixture=process.env.EXPO_PUBLIC_BRIDLE_HOME_FIXTURE;
+const homeFixtureVariant:HomeFixtureVariant=requestedFixture==='after_buy'||requestedFixture==='after_sell'||requestedFixture==='new_account'?requestedFixture:'populated';
+const featureAvailability:Record<Destination,string>={profile:'Some profile features are currently unavailable.',banks:'Bank accounts are currently unavailable.',
+  transactions:'Transaction history is currently unavailable.',rewards:'Rewards and missions are currently unavailable.',buy:'Buying crypto is currently unavailable.',sell:'Selling crypto is currently unavailable.',
+  notifications:'Your notification inbox is currently unavailable.'};
 
 export default function App({ restoreSession = restoreAccountSession }: { restoreSession?: RestoreSession }) {
   const [route, setRoute] = useState<Route>('launch');
+  const [homeFocus,setHomeFocus]=useState<HomeFocusTarget>();
+  const navigateFeature=useCallback((next:Destination,origin?:HomeFocusTarget)=>{setHomeFocus(origin);setRoute(next);},[]);
   const openIdentity=useCallback(()=>setRoute('identity'),[]);
   const [slide, setSlide] = useState(0);
   const [theme, setTheme] = useState<PreviewTheme>('dark');
@@ -67,7 +74,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     return () => controller.abort();
   }, [attempt, restoreSession]);
 
-  useEffect(()=>onSessionExpired(()=>{setAccount(undefined);setIdentityPrompt(false);setOffline(false);setRoute('logIn');}),[]);
+  useEffect(()=>onSessionExpired(()=>{setAccount(undefined);setIdentityPrompt(false);setOffline(false);setHomeFocus(undefined);setRoute('logIn');}),[]);
   useEffect(()=>{
     if(!account)return;
     const controller=new AbortController();let checking=false;
@@ -130,7 +137,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   const logout=async()=>{
     if(completing.current)return;completing.current=true;setBusy(true);setLogoutError('');
     try{
-      const confirmed=await signOut();setAccount(undefined);setIdentityPrompt(false);setOffline(false);setRoute('logIn');
+      const confirmed=await signOut();setAccount(undefined);setIdentityPrompt(false);setOffline(false);setHomeFocus(undefined);setRoute('logIn');
       if(!confirmed)setLogoutError('You’re signed out on this device. Reconnect to manage your other sessions.');
     }catch{setLogoutError('Couldn’t log out. Check your connection and try again.');}
     finally{completing.current=false;setBusy(false);}
@@ -170,7 +177,8 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     </View>;
   } else if (route === 'home') {
     screen = <>
-      <Home mode={theme} onTheme={switchTheme} navigate={setRoute} account={account} onIdentity={()=>setRoute('identity')} />
+      <Home mode={theme} onTheme={switchTheme} navigate={navigateFeature} account={account} onIdentity={()=>setRoute('identity')}
+        fixtureVariant={preview==='home'?homeFixtureVariant:undefined} focusOnReturn={homeFocus}/>
       <Overlay visible={identityPrompt} title="Verify your identity" onClose={()=>setIdentityPrompt(false)} hideHeaderTitle
         headerLeading={<View style={{width:54,height:54,borderRadius:15,backgroundColor:palettes[theme].soft,alignItems:'center',justifyContent:'center'}}>
           <Image source={theme==='dark'?shieldDark:shieldLight} style={{width:28,height:28}} />
@@ -188,18 +196,19 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     screen = <VerificationFlow back={()=>setRoute('home')} onTheme={switchTheme}
       onSummary={value=>setAccount(current=>current?{...current,kycStatus:value.state}:current)}/>;
   } else {
-    screen = <View style={styles.destination}>
+    screen = <ScrollView contentContainerStyle={styles.destination}>
       <View style={styles.header}>
         <IconButton label="Back to Home" icon="back" onPress={() => setRoute('home')} />
         <Label accessibilityRole="header" size="title" weight="bold">{destinations[route]}</Label>
       </View>
-      <Surface><Label tone="muted">This screen will be connected in a later module.</Label></Surface>
+      <Surface><Label tone="muted">{featureAvailability[route]}</Label></Surface>
       {route==='profile'&&account&&<>
         {!!logoutError&&<Label tone="error" accessibilityRole="alert">{logoutError}</Label>}
         {account.kycStatus!=='verified'&&<Button label="Verify your identity" onPress={()=>setRoute('identity')}/>}
+        <Button label="Rewards" secondary onPress={()=>navigateFeature('rewards','menu')}/>
         <Button label="Log out" loading={busy} onPress={()=>void logout()}/>
       </>}
-    </View>;
+    </ScrollView>;
     if(route==='buy'||route==='sell')screen=<TradeGate key={route} back={()=>setRoute('home')} verify={openIdentity}>{screen}</TradeGate>;
   }
   return <SafeAreaProvider>

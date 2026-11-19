@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { Pool } from 'pg';
 import { parseMoney, type JournalPosting } from '@bridle/domain';
 import { createOrderReader } from '../src/db/orders.js';
+import { createHomeReader } from '../src/db/home.js';
 
 const connectionString = process.env.BRIDLE_TEST_DATABASE_URL;
 
@@ -55,6 +56,9 @@ test('PostgreSQL enforces quote ownership, order transitions and immutable balan
     await rejectWrite(() => createOrder('other', 'draft'), '23503');
     await rejectWrite(() => createOrder(owner, 'completed'));
     await createOrder(owner, 'draft');
+    const home=createHomeReader(db);
+    assert.equal((await home.forOwner(environment,owner)).state,'empty');
+    assert.equal((await home.forOwner(environment,owner)).summary.volume,'$0.00');
     await rejectWrite(() => createOrder(owner, 'draft', randomUUID()), '23505');
     const transition = (status: string, expectedRevision: number) => db.query(
       'UPDATE bridle.orders SET status=$1,revision=revision+1,cause=$2 WHERE environment=$3 AND id=$4 AND revision=$5',
@@ -76,6 +80,10 @@ test('PostgreSQL enforces quote ownership, order transitions and immutable balan
     assert.equal(status?.status, 'completed');
     assert.equal(status?.revision, 5);
     assert.ok(status?.updatedAt.endsWith('Z'));
+    const totals=await home.forOwner(environment,owner);
+    assert.equal(totals.state,'unavailable');assert.equal(totals.summary.volume,null);assert.equal(totals.summary.experience,null);
+    assert.equal((await home.forOwner(environment,'other-owner')).state,'empty');
+    assert.equal((await home.forOwner(environment==='mock'?'sandbox':'mock',owner)).state,'empty');
 
     const debit = { accountId: 'cash', direction: 'debit', amount: parseMoney(fiat, '104850') } as const;
     const credit = { ...debit, accountId: 'payout', direction: 'credit' } as const;

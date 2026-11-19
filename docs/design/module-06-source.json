@@ -1,0 +1,3445 @@
+{
+  "source": "work/module-05/Bridle-KYC-approved-2026-11-19.fig",
+  "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020",
+  "frames": [
+    {
+      "id": "2:4",
+      "name": "Home",
+      "texts": [
+        {
+          "name": "Initials",
+          "text": "MO",
+          "fontSize": 13
+        },
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "320 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$3,519.03",
+          "fontSize": 34
+        },
+        {
+          "name": "Change",
+          "text": "↗ +12.4%",
+          "fontSize": 12
+        },
+        {
+          "name": "Period",
+          "text": "this week",
+          "fontSize": 10
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 2",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "2:233",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2650",
+              "target": "Home · Light"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "16:110211",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110183",
+              "target": "Home menu"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "16:110217",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:621",
+              "target": "Profile"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110274",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32431",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:812",
+              "target": "Buy · Token, network and amount"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32436",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:1467",
+              "target": "Sell · Token, network and amount"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "2:2650",
+      "name": "Home · Light",
+      "texts": [
+        {
+          "name": "Initials",
+          "text": "MO",
+          "fontSize": 13
+        },
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "320 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$3,519.03",
+          "fontSize": 34
+        },
+        {
+          "name": "Change",
+          "text": "↗ +12.4%",
+          "fontSize": 12
+        },
+        {
+          "name": "Period",
+          "text": "this week",
+          "fontSize": 10
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 2",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "2:2863",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:4",
+              "target": "Home"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "16:110691",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110663",
+              "target": "Home menu · Light"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "16:110697",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:3175",
+              "target": "Profile · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110754",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32369",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:43301",
+              "target": "Buy · Token, network and amount · Light"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32374",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:45573",
+              "target": "Sell · Token, network and amount · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": []
+    },
+    {
+      "id": "5:36266",
+      "name": "Home · After purchase",
+      "texts": [
+        {
+          "name": "Initials",
+          "text": "MO",
+          "fontSize": 13
+        },
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "370 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$3,519.03",
+          "fontSize": 34
+        },
+        {
+          "name": "Change",
+          "text": "↗ +12.4%",
+          "fontSize": 12
+        },
+        {
+          "name": "Period",
+          "text": "this week",
+          "fontSize": 10
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 2",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "5:36488",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:38732",
+              "target": "Home · After purchase · Light"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "16:110371",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110343",
+              "target": "Home menu · After purchase"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "16:110377",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:36657",
+              "target": "Profile · After purchase"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110434",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32245",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:812",
+              "target": "Buy · Token, network and amount"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32250",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:1467",
+              "target": "Sell · Token, network and amount"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "5:37062",
+      "name": "Home · After sale",
+      "texts": [
+        {
+          "name": "Initials",
+          "text": "MO",
+          "fontSize": 13
+        },
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "370 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$3,519.03",
+          "fontSize": 34
+        },
+        {
+          "name": "Change",
+          "text": "↗ +12.4%",
+          "fontSize": 12
+        },
+        {
+          "name": "Period",
+          "text": "this week",
+          "fontSize": 10
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 2",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "5:37258",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39311",
+              "target": "Home · After sale · Light"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "16:110531",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110503",
+              "target": "Home menu · After sale"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "16:110537",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:37401",
+              "target": "Profile · After sale"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110594",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32307",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:812",
+              "target": "Buy · Token, network and amount"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32312",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:1467",
+              "target": "Sell · Token, network and amount"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "5:38732",
+      "name": "Home · After purchase · Light",
+      "texts": [
+        {
+          "name": "Initials",
+          "text": "MO",
+          "fontSize": 13
+        },
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "370 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$3,519.03",
+          "fontSize": 34
+        },
+        {
+          "name": "Change",
+          "text": "↗ +12.4%",
+          "fontSize": 12
+        },
+        {
+          "name": "Period",
+          "text": "this week",
+          "fontSize": 10
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 2",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "5:38946",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:36266",
+              "target": "Home · After purchase"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "16:110851",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110823",
+              "target": "Home menu · After purchase · Light"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "16:110857",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39107",
+              "target": "Profile · After purchase · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110914",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32121",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:43301",
+              "target": "Buy · Token, network and amount · Light"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32126",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:45573",
+              "target": "Sell · Token, network and amount · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "5:39311",
+      "name": "Home · After sale · Light",
+      "texts": [
+        {
+          "name": "Initials",
+          "text": "MO",
+          "fontSize": 13
+        },
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "370 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$3,519.03",
+          "fontSize": 34
+        },
+        {
+          "name": "Change",
+          "text": "↗ +12.4%",
+          "fontSize": 12
+        },
+        {
+          "name": "Period",
+          "text": "this week",
+          "fontSize": 10
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 2",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "5:39499",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:37062",
+              "target": "Home · After sale"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "16:111011",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110983",
+              "target": "Home menu · After sale · Light"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "16:111017",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39811",
+              "target": "Profile · After sale · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:111074",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32183",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:43301",
+              "target": "Buy · Token, network and amount · Light"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32188",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:45573",
+              "target": "Sell · Token, network and amount · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "16:110183",
+      "name": "Home menu",
+      "texts": [
+        {
+          "name": "Bridle",
+          "text": "Bridle",
+          "fontSize": 20
+        },
+        {
+          "name": "Profile",
+          "text": "Profile",
+          "fontSize": 14
+        },
+        {
+          "name": "Bank Accounts",
+          "text": "Bank Accounts",
+          "fontSize": 14
+        },
+        {
+          "name": "Light Mode",
+          "text": "Light Mode",
+          "fontSize": 14
+        },
+        {
+          "name": "Transactions",
+          "text": "Transactions",
+          "fontSize": 14
+        },
+        {
+          "name": "Rewards",
+          "text": "Rewards",
+          "fontSize": 14
+        }
+      ],
+      "menu": [
+        {
+          "size": {
+            "x": 272,
+            "y": 314
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 24,
+            "m10": 0,
+            "m11": 1,
+            "m12": 106
+          },
+          "children": [
+            {
+              "name": "Menu title",
+              "size": {
+                "x": 244,
+                "y": 36
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 14
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 53
+              }
+            },
+            {
+              "name": "Profile",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 57
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 103
+              }
+            },
+            {
+              "name": "Bank Accounts",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 107
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 253
+              }
+            },
+            {
+              "name": "Light Mode",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 257
+              }
+            },
+            {
+              "name": "Transactions",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 157
+              }
+            },
+            {
+              "name": "Transactions divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 153
+              }
+            },
+            {
+              "name": "Rewards divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 203
+              }
+            },
+            {
+              "name": "Rewards",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 207
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tap outside to close",
+          "id": "16:110184",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Close menu",
+          "id": "16:110188",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "id": "16:110192",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:621",
+              "target": "Profile"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110198",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Light Mode",
+          "id": "16:110203",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2650",
+              "target": "Home · Light"
+            }
+          ]
+        },
+        {
+          "name": "Transactions",
+          "id": "74:32853",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:234",
+              "target": "Transactions"
+            }
+          ]
+        },
+        {
+          "name": "Rewards",
+          "id": "102:114845",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:444",
+              "target": "Rewards · Missions"
+            }
+          ]
+        }
+      ],
+      "liveRates": []
+    },
+    {
+      "id": "16:110343",
+      "name": "Home menu · After purchase",
+      "texts": [
+        {
+          "name": "Bridle",
+          "text": "Bridle",
+          "fontSize": 20
+        },
+        {
+          "name": "Profile",
+          "text": "Profile",
+          "fontSize": 14
+        },
+        {
+          "name": "Bank Accounts",
+          "text": "Bank Accounts",
+          "fontSize": 14
+        },
+        {
+          "name": "Light Mode",
+          "text": "Light Mode",
+          "fontSize": 14
+        },
+        {
+          "name": "Transactions",
+          "text": "Transactions",
+          "fontSize": 14
+        },
+        {
+          "name": "Rewards",
+          "text": "Rewards",
+          "fontSize": 14
+        }
+      ],
+      "menu": [
+        {
+          "size": {
+            "x": 272,
+            "y": 314
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 24,
+            "m10": 0,
+            "m11": 1,
+            "m12": 106
+          },
+          "children": [
+            {
+              "name": "Menu title",
+              "size": {
+                "x": 244,
+                "y": 36
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 14
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 53
+              }
+            },
+            {
+              "name": "Profile",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 57
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 103
+              }
+            },
+            {
+              "name": "Bank Accounts",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 107
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 253
+              }
+            },
+            {
+              "name": "Light Mode",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 257
+              }
+            },
+            {
+              "name": "Transactions",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 157
+              }
+            },
+            {
+              "name": "Transactions divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 153
+              }
+            },
+            {
+              "name": "Rewards divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 203
+              }
+            },
+            {
+              "name": "Rewards",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 207
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tap outside to close",
+          "id": "16:110344",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Close menu",
+          "id": "16:110348",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "id": "16:110352",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:36657",
+              "target": "Profile · After purchase"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110358",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Light Mode",
+          "id": "16:110363",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:38732",
+              "target": "Home · After purchase · Light"
+            }
+          ]
+        },
+        {
+          "name": "Transactions",
+          "id": "74:32838",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:36055",
+              "target": "Transactions · After purchase"
+            }
+          ]
+        },
+        {
+          "name": "Rewards",
+          "id": "102:114853",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:36489",
+              "target": "Rewards · Missions · After purchase"
+            }
+          ]
+        }
+      ],
+      "liveRates": []
+    },
+    {
+      "id": "16:110503",
+      "name": "Home menu · After sale",
+      "texts": [
+        {
+          "name": "Bridle",
+          "text": "Bridle",
+          "fontSize": 20
+        },
+        {
+          "name": "Profile",
+          "text": "Profile",
+          "fontSize": 14
+        },
+        {
+          "name": "Bank Accounts",
+          "text": "Bank Accounts",
+          "fontSize": 14
+        },
+        {
+          "name": "Light Mode",
+          "text": "Light Mode",
+          "fontSize": 14
+        },
+        {
+          "name": "Transactions",
+          "text": "Transactions",
+          "fontSize": 14
+        },
+        {
+          "name": "Rewards",
+          "text": "Rewards",
+          "fontSize": 14
+        }
+      ],
+      "menu": [
+        {
+          "size": {
+            "x": 272,
+            "y": 314
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 24,
+            "m10": 0,
+            "m11": 1,
+            "m12": 106
+          },
+          "children": [
+            {
+              "name": "Menu title",
+              "size": {
+                "x": 244,
+                "y": 36
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 14
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 53
+              }
+            },
+            {
+              "name": "Profile",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 57
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 103
+              }
+            },
+            {
+              "name": "Bank Accounts",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 107
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 253
+              }
+            },
+            {
+              "name": "Light Mode",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 257
+              }
+            },
+            {
+              "name": "Transactions",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 157
+              }
+            },
+            {
+              "name": "Transactions divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 153
+              }
+            },
+            {
+              "name": "Rewards divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 203
+              }
+            },
+            {
+              "name": "Rewards",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 207
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tap outside to close",
+          "id": "16:110504",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Close menu",
+          "id": "16:110508",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "id": "16:110512",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:37401",
+              "target": "Profile · After sale"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110518",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Light Mode",
+          "id": "16:110523",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39311",
+              "target": "Home · After sale · Light"
+            }
+          ]
+        },
+        {
+          "name": "Transactions",
+          "id": "74:32843",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:36877",
+              "target": "Transactions · After sale"
+            }
+          ]
+        },
+        {
+          "name": "Rewards",
+          "id": "102:114861",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:37259",
+              "target": "Rewards · Missions · After sale"
+            }
+          ]
+        }
+      ],
+      "liveRates": []
+    },
+    {
+      "id": "16:110663",
+      "name": "Home menu · Light",
+      "texts": [
+        {
+          "name": "Bridle",
+          "text": "Bridle",
+          "fontSize": 20
+        },
+        {
+          "name": "Profile",
+          "text": "Profile",
+          "fontSize": 14
+        },
+        {
+          "name": "Bank Accounts",
+          "text": "Bank Accounts",
+          "fontSize": 14
+        },
+        {
+          "name": "Dark Mode",
+          "text": "Dark Mode",
+          "fontSize": 14
+        },
+        {
+          "name": "Transactions",
+          "text": "Transactions",
+          "fontSize": 14
+        },
+        {
+          "name": "Rewards",
+          "text": "Rewards",
+          "fontSize": 14
+        }
+      ],
+      "menu": [
+        {
+          "size": {
+            "x": 272,
+            "y": 314
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 24,
+            "m10": 0,
+            "m11": 1,
+            "m12": 106
+          },
+          "children": [
+            {
+              "name": "Menu title",
+              "size": {
+                "x": 244,
+                "y": 36
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 14
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 53
+              }
+            },
+            {
+              "name": "Profile",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 57
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 103
+              }
+            },
+            {
+              "name": "Bank Accounts",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 107
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 253
+              }
+            },
+            {
+              "name": "Dark Mode",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 257
+              }
+            },
+            {
+              "name": "Transactions",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 157
+              }
+            },
+            {
+              "name": "Transactions divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 153
+              }
+            },
+            {
+              "name": "Rewards divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 203
+              }
+            },
+            {
+              "name": "Rewards",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 207
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tap outside to close",
+          "id": "16:110664",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Close menu",
+          "id": "16:110668",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "id": "16:110672",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:3175",
+              "target": "Profile · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110678",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Dark Mode",
+          "id": "16:110683",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:4",
+              "target": "Home"
+            }
+          ]
+        },
+        {
+          "name": "Transactions",
+          "id": "74:32848",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2864",
+              "target": "Transactions · Light"
+            }
+          ]
+        },
+        {
+          "name": "Rewards",
+          "id": "102:114869",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:3036",
+              "target": "Rewards · Missions · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": []
+    },
+    {
+      "id": "16:110823",
+      "name": "Home menu · After purchase · Light",
+      "texts": [
+        {
+          "name": "Bridle",
+          "text": "Bridle",
+          "fontSize": 20
+        },
+        {
+          "name": "Profile",
+          "text": "Profile",
+          "fontSize": 14
+        },
+        {
+          "name": "Bank Accounts",
+          "text": "Bank Accounts",
+          "fontSize": 14
+        },
+        {
+          "name": "Dark Mode",
+          "text": "Dark Mode",
+          "fontSize": 14
+        },
+        {
+          "name": "Transactions",
+          "text": "Transactions",
+          "fontSize": 14
+        },
+        {
+          "name": "Rewards",
+          "text": "Rewards",
+          "fontSize": 14
+        }
+      ],
+      "menu": [
+        {
+          "size": {
+            "x": 272,
+            "y": 314
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 24,
+            "m10": 0,
+            "m11": 1,
+            "m12": 106
+          },
+          "children": [
+            {
+              "name": "Menu title",
+              "size": {
+                "x": 244,
+                "y": 36
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 14
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 53
+              }
+            },
+            {
+              "name": "Profile",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 57
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 103
+              }
+            },
+            {
+              "name": "Bank Accounts",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 107
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 253
+              }
+            },
+            {
+              "name": "Dark Mode",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 257
+              }
+            },
+            {
+              "name": "Transactions",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 157
+              }
+            },
+            {
+              "name": "Transactions divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 153
+              }
+            },
+            {
+              "name": "Rewards divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 203
+              }
+            },
+            {
+              "name": "Rewards",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 207
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tap outside to close",
+          "id": "16:110824",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Close menu",
+          "id": "16:110828",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "id": "16:110832",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39107",
+              "target": "Profile · After purchase · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110838",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Dark Mode",
+          "id": "16:110843",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:36266",
+              "target": "Home · After purchase"
+            }
+          ]
+        },
+        {
+          "name": "Transactions",
+          "id": "74:32828",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:38529",
+              "target": "Transactions · After purchase · Light"
+            }
+          ]
+        },
+        {
+          "name": "Rewards",
+          "id": "102:114877",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:38947",
+              "target": "Rewards · Missions · After purchase · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": []
+    },
+    {
+      "id": "16:110983",
+      "name": "Home menu · After sale · Light",
+      "texts": [
+        {
+          "name": "Bridle",
+          "text": "Bridle",
+          "fontSize": 20
+        },
+        {
+          "name": "Profile",
+          "text": "Profile",
+          "fontSize": 14
+        },
+        {
+          "name": "Bank Accounts",
+          "text": "Bank Accounts",
+          "fontSize": 14
+        },
+        {
+          "name": "Dark Mode",
+          "text": "Dark Mode",
+          "fontSize": 14
+        },
+        {
+          "name": "Transactions",
+          "text": "Transactions",
+          "fontSize": 14
+        },
+        {
+          "name": "Rewards",
+          "text": "Rewards",
+          "fontSize": 14
+        }
+      ],
+      "menu": [
+        {
+          "size": {
+            "x": 272,
+            "y": 314
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 24,
+            "m10": 0,
+            "m11": 1,
+            "m12": 106
+          },
+          "children": [
+            {
+              "name": "Menu title",
+              "size": {
+                "x": 244,
+                "y": 36
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 14
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 53
+              }
+            },
+            {
+              "name": "Profile",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 57
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 103
+              }
+            },
+            {
+              "name": "Bank Accounts",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 107
+              }
+            },
+            {
+              "name": "Row divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 253
+              }
+            },
+            {
+              "name": "Dark Mode",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 257
+              }
+            },
+            {
+              "name": "Transactions",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 157
+              }
+            },
+            {
+              "name": "Transactions divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 153
+              }
+            },
+            {
+              "name": "Rewards divider",
+              "size": {
+                "x": 244,
+                "y": 1
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 203
+              }
+            },
+            {
+              "name": "Rewards",
+              "size": {
+                "x": 244,
+                "y": 43
+              },
+              "transform": {
+                "m00": 1,
+                "m01": 0,
+                "m02": 15,
+                "m10": 0,
+                "m11": 1,
+                "m12": 207
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tap outside to close",
+          "id": "16:110984",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Close menu",
+          "id": "16:110988",
+          "destinations": [
+            {
+              "target": "CLOSE"
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "id": "16:110992",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39811",
+              "target": "Profile · After sale · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "16:110998",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Dark Mode",
+          "id": "16:111003",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:37062",
+              "target": "Home · After sale"
+            }
+          ]
+        },
+        {
+          "name": "Transactions",
+          "id": "74:32833",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39500",
+              "target": "Transactions · After sale · Light"
+            }
+          ]
+        },
+        {
+          "name": "Rewards",
+          "id": "102:114885",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:39677",
+              "target": "Rewards · Missions · After sale · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": []
+    },
+    {
+      "id": "47:57754",
+      "name": "Home · New account",
+      "texts": [
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Initials",
+          "text": "B",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "0 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$0.00",
+          "fontSize": 34
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 1",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Verify your identity",
+          "text": "Verify your identity",
+          "fontSize": 14
+        },
+        {
+          "name": "Complete verification to start trading.",
+          "text": "Complete verification to start trading.",
+          "fontSize": 12
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "47:57756",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58227",
+              "target": "Home · New account · Light"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "47:57760",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110183",
+              "target": "Home menu"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "47:57767",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "22:113931",
+              "target": "Profile · Unverified"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "47:57832",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Identity verification reminder",
+          "id": "47:58860",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57904",
+              "target": "Home · Verify your identity prompt"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32493",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57904",
+              "target": "Home · Verify your identity prompt"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32498",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57904",
+              "target": "Home · Verify your identity prompt"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "47:57904",
+      "name": "Home · Verify your identity prompt",
+      "texts": [
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Initials",
+          "text": "B",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "0 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$0.00",
+          "fontSize": 34
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 1",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Verify your identity",
+          "text": "Verify your identity",
+          "fontSize": 14
+        },
+        {
+          "name": "Complete verification to start trading.",
+          "text": "Complete verification to start trading.",
+          "fontSize": 12
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Verify your identity",
+          "text": "Verify your identity",
+          "fontSize": 35
+        },
+        {
+          "name": "Complete identity verification before you buy or sell crypto.",
+          "text": "Complete identity verification before you buy or sell crypto.",
+          "fontSize": 15
+        },
+        {
+          "name": "Verify now",
+          "text": "Verify now",
+          "fontSize": 15
+        },
+        {
+          "name": "Maybe later",
+          "text": "Maybe later",
+          "fontSize": 14
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "47:57906",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58377",
+              "target": "Home · Verify your identity prompt · Light"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "47:57910",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110183",
+              "target": "Home menu"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "47:57917",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:621",
+              "target": "Profile"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "47:57982",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:2516",
+              "target": "Bank Accounts"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32555",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:812",
+              "target": "Buy · Token, network and amount"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32560",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:1467",
+              "target": "Sell · Token, network and amount"
+            }
+          ]
+        },
+        {
+          "name": "Modal backdrop",
+          "id": "47:58897",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57754",
+              "target": "Home · New account"
+            }
+          ]
+        },
+        {
+          "name": "Close prompt",
+          "id": "47:58903",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57754",
+              "target": "Home · New account"
+            }
+          ]
+        },
+        {
+          "name": "Verify now",
+          "id": "47:58911",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58054",
+              "target": "Verify your identity"
+            }
+          ]
+        },
+        {
+          "name": "Maybe later",
+          "id": "47:58913",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57754",
+              "target": "Home · New account"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "47:58227",
+      "name": "Home · New account · Light",
+      "texts": [
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Initials",
+          "text": "B",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "0 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$0.00",
+          "fontSize": 34
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 1",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Verify your identity",
+          "text": "Verify your identity",
+          "fontSize": 14
+        },
+        {
+          "name": "Complete verification to start trading.",
+          "text": "Complete verification to start trading.",
+          "fontSize": 12
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "47:58229",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57754",
+              "target": "Home · New account"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "47:58233",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110663",
+              "target": "Home menu · Light"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "47:58240",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "22:114066",
+              "target": "Profile · Unverified · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "47:58305",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Identity verification reminder",
+          "id": "47:59244",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58377",
+              "target": "Home · Verify your identity prompt · Light"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32617",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58377",
+              "target": "Home · Verify your identity prompt · Light"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32622",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58377",
+              "target": "Home · Verify your identity prompt · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "47:58377",
+      "name": "Home · Verify your identity prompt · Light",
+      "texts": [
+        {
+          "name": "Home greeting",
+          "text": "Hi Bridle",
+          "fontSize": 18
+        },
+        {
+          "name": "Initials",
+          "text": "B",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader tier",
+          "text": "Bronze Trader",
+          "fontSize": 13
+        },
+        {
+          "name": "Trader XP",
+          "text": "0 / 1,000 XP",
+          "fontSize": 11
+        },
+        {
+          "name": "Total Volume",
+          "text": "Total Volume",
+          "fontSize": 13
+        },
+        {
+          "name": "Total Volume amount",
+          "text": "$0.00",
+          "fontSize": 34
+        },
+        {
+          "name": "Trader level label",
+          "text": "Level 1",
+          "fontSize": 11
+        },
+        {
+          "name": "Bank Accounts label",
+          "text": "Bank Accounts",
+          "fontSize": 9.399999618530273
+        },
+        {
+          "name": "Verify your identity",
+          "text": "Verify your identity",
+          "fontSize": 14
+        },
+        {
+          "name": "Complete verification to start trading.",
+          "text": "Complete verification to start trading.",
+          "fontSize": 12
+        },
+        {
+          "name": "Buy Crypto",
+          "text": "Buy Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Sell Crypto",
+          "text": "Sell Crypto",
+          "fontSize": 13
+        },
+        {
+          "name": "Verify your identity",
+          "text": "Verify your identity",
+          "fontSize": 35
+        },
+        {
+          "name": "Complete identity verification before you buy or sell crypto.",
+          "text": "Complete identity verification before you buy or sell crypto.",
+          "fontSize": 15
+        },
+        {
+          "name": "Verify now",
+          "text": "Verify now",
+          "fontSize": 15
+        },
+        {
+          "name": "Maybe later",
+          "text": "Maybe later",
+          "fontSize": 14
+        }
+      ],
+      "menu": [],
+      "actions": [
+        {
+          "name": "Theme switch · Prototype link",
+          "id": "47:58379",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:57904",
+              "target": "Home · Verify your identity prompt"
+            }
+          ]
+        },
+        {
+          "name": "Open menu",
+          "id": "47:58383",
+          "destinations": [
+            {
+              "navigation": "OVERLAY",
+              "targetId": "16:110663",
+              "target": "Home menu · Light"
+            }
+          ]
+        },
+        {
+          "name": "Profile avatar",
+          "id": "47:58390",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "2:3175",
+              "target": "Profile · Light"
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts",
+          "id": "47:58455",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:83874",
+              "target": "Bank Accounts · Light"
+            }
+          ]
+        },
+        {
+          "name": "Buy Crypto",
+          "id": "74:32679",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:43301",
+              "target": "Buy · Token, network and amount · Light"
+            }
+          ]
+        },
+        {
+          "name": "Sell Crypto",
+          "id": "74:32684",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "5:45573",
+              "target": "Sell · Token, network and amount · Light"
+            }
+          ]
+        },
+        {
+          "name": "Modal backdrop",
+          "id": "47:59273",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58227",
+              "target": "Home · New account · Light"
+            }
+          ]
+        },
+        {
+          "name": "Close prompt",
+          "id": "47:59279",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58227",
+              "target": "Home · New account · Light"
+            }
+          ]
+        },
+        {
+          "name": "Verify now",
+          "id": "47:59287",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58527",
+              "target": "Verify your identity · Light"
+            }
+          ]
+        },
+        {
+          "name": "Maybe later",
+          "id": "47:59289",
+          "destinations": [
+            {
+              "navigation": "NAVIGATE",
+              "targetId": "47:58227",
+              "target": "Home · New account · Light"
+            }
+          ]
+        }
+      ],
+      "liveRates": [
+        {
+          "name": "Live Rates",
+          "visible": false
+        },
+        {
+          "name": "Live Rates · Swipe horizontally",
+          "visible": false
+        },
+        {
+          "name": "Live Rates rail",
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "55:20211",
+      "name": "Notifications · Trades on · Rewards on"
+    },
+    {
+      "id": "55:20265",
+      "name": "Notifications · Trades off · Rewards on"
+    },
+    {
+      "id": "55:20319",
+      "name": "Notifications · Trades on · Rewards off"
+    },
+    {
+      "id": "55:20373",
+      "name": "Notifications · Trades off · Rewards off"
+    },
+    {
+      "id": "55:20427",
+      "name": "Notification preferences saved"
+    },
+    {
+      "id": "55:20703",
+      "name": "Notifications · Trades on · Rewards on · Light"
+    },
+    {
+      "id": "55:20749",
+      "name": "Notifications · Trades off · Rewards on · Light"
+    },
+    {
+      "id": "55:20795",
+      "name": "Notifications · Trades on · Rewards off · Light"
+    },
+    {
+      "id": "55:20841",
+      "name": "Notifications · Trades off · Rewards off · Light"
+    },
+    {
+      "id": "55:20887",
+      "name": "Notification preferences saved · Light"
+    }
+  ]
+}

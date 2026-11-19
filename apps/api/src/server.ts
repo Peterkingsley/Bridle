@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createApp } from './app.js';
 import { readConfig } from './config.js';
 import { createOrderReader } from './db/orders.js';
+import { createHomeReader } from './db/home.js';
 import { createRegistration } from './auth/registration.js';
 import { createStoredSessions } from './auth/stored-session.js';
 import { createMockEmail, createResendEmail,createResendHtmlEmail } from './providers/email.js';
@@ -42,6 +43,7 @@ try {
     adapter:config.kyc.mode==='mock'?createMockVerification(config.kyc.mockSecret!):unavailableVerification}):undefined;
   const server = createApp(config, {
     orders:pool ? createOrderReader(pool) : undefined,
+    homeOverview:pool ? createHomeReader(pool) : undefined,
     sessions:pool ? createStoredSessions(pool,config.environment) : undefined,
     registration,
     challenges,auth,social,verification,

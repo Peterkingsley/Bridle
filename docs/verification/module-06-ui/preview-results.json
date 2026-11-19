@@ -1,0 +1,10 @@
+{
+  "fixture": true,
+  "variant": "after_buy",
+  "checks": [
+    "explicit fixture preview is labelled Sample",
+    "after-buy XP matches Figma",
+    "ready fixture preserves original content order"
+  ],
+  "errors": []
+}

@@ -17,7 +17,7 @@ test('concurrent expired requests share one renewal and store both rotated crede
     if(String(url).endsWith('/refresh')){renewals++;await gate;return json({sessionToken:'new-access',refreshToken:'new-refresh'});}
     return (request?.headers as Record<string,string>).Authorization==='Bearer new-access'?json({userId:'verified-user'}):denied();
   }});
-  const first=client.request('/v1/session'),second=client.request('/v1/session');
+  const first=client.request('/v1/session'),second=client.request('/v1/home');
   await new Promise(resolve=>setTimeout(resolve,10));release();
   assert.deepEqual(await Promise.all([first,second]),[{userId:'verified-user'},{userId:'verified-user'}]);
   assert.equal(renewals,1);assert.equal(expired,0);

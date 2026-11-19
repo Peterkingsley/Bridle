@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-19",
+  "apiTestsPerEnvironment": 36,
+  "mobileTestsPerEnvironment": 18,
+  "environments": ["mock", "sandbox"],
+  "failures": 0,
+  "skips": 0,
+  "browserChecks": {"homeAndNavigation": 26, "explicitAfterBuyPreview": 3, "calculatorPickers": 2, "uncaughtErrors": 0},
+  "lint": "passed",
+  "workspaceTypecheck": "passed; final mobile check also passed",
+  "apiBuild": "passed",
+  "exports": {"android": "passed", "ios": "passed", "web": "passed", "maxWorkers": 1, "log": "work/module-06/export-final.log"},
+  "runtime": {"api": "normal sandbox restarted on 3000", "metro": "normal non-preview server restored on 8081", "temporaryPreview": "8086 stopped", "health": 200, "unauthenticatedHome": 401, "homeCacheControl": "no-store", "migrationAdded": false},
+  "source": {"path": "work/module-05/Bridle-KYC-approved-2026-11-19.fig", "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020", "homeVariants": 10, "menus": 6, "access": "local editable backup parsed/rendered; no Figma MCP/API"},
+  "limitations": ["Emulator disconnected; native hardware-back and screen-reader acceptance not rerun", "Exports are JavaScript/Hermes bundles, not a newly signed native binary", "Populated/post-trade visual checks use intercepted fixtures", "USD reporting valuation and rewards read model remain unavailable", "Notification inbox and feature details belong to later modules", "Pre-existing shared Icon accessible DOM-prop warning remains; intentional 503 fixtures also log resource errors"],
+  "evidence": {"databaseLog": "work/module-06/database-check.log", "screenshots": "docs/verification/module-06-ui", "sourceInspection": "docs/design/module-06-source.json"}
+}

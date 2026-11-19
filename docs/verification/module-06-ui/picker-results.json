@@ -1,0 +1,8 @@
+{
+  "fixture": true,
+  "checks": [
+    "cryptocurrency selection in dark theme",
+    "fiat selection and buy mode in light theme"
+  ],
+  "errors": []
+}

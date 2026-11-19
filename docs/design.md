@@ -1,5 +1,11 @@
 # Bridle design map
 
+## Module 06 Home/menu implementation — 19 November 2026
+
+The latest saved editable desktop source was read and rendered locally without Figma MCP/API. The bounded [source inspection](design/module-06-source.json) records ten Home variants, six menu overlays, their current prototype destinations and notification preference frame names. Desktop inspection shortcuts were unresponsive during this module, so no new cloud synchronization or desktop design edit is claimed. The source hash matches the approved KYC backup below.
+
+The app preserves Home's existing assets and Live Rates removal. Its menu now matches the 272 × 314 source geometry, 20-pixel Bridle title, 14-pixel rows, 30-pixel close circle and row order. Rewards routes to Missions in the current theme; avatar, bank, transactions, trade and notification entries are connected to their module boundaries. Populated account totals are server data when available; explicit design previews label samples and preserve the original 320/370/0 XP fixtures. Runtime account reads never substitute those samples. New loading/empty/error/unavailable/status views are runtime extensions; the notification inbox is a documented design gap, while preference screens already exist. See [Home/navigation](home-navigation.md) and [actual UI evidence](verification/module-06-ui/README.md).
+
 ## Module 05 verification entry — 19 November 2026
 
 The current dark/light verification entry (`47:58054`, `47:58527`) was inspected in the open desktop file through the existing read-only local plugin. Its title, introduction, preparation card and Back to Home action are implemented in `kyc/VerificationFlow.tsx`. The ID artwork uses the original `auth-onboarding.js` path and colors from the actual entry layers. No Figma MCP or generated artwork was used. The signup identity popup remains in place.
