@@ -2,7 +2,9 @@
 
 ## Checkpoint — 19 November 2026
 
-Smile ID is the selected KYC provider. Peter confirmed that no account is set up: the founder is still working through KYB requirements. Country/document coverage, consent wording, retention and the manual-review owner are also pending. Module 05A's entry/status UI and server trade gate, and 05B's adapter interface and deterministic lifecycle are implemented. No actual Smile ID connection, approved KYC policy or real identity check is claimed.
+Smile ID is the selected KYC provider. Peter confirmed that no account is set up: the founder is still working through KYB requirements. Module 05A's entry/status UI and server trade gate, and 05B's adapter interface and deterministic lifecycle are implemented. No actual Smile ID connection, approved KYC policy or real identity check is claimed.
+
+Latest policy checkpoint: Peter confirmed target coverage across all African countries and planned registrations in Nigeria, Ghana, New York (US) and the UK. These are business intentions, not verified registrations, country/product approvals or licenses. The [policy and decision review](kyc-policy-review.md) proposes eligibility/retry rules, consent and retention handling, a reviewer-role structure and bounded implementation prompts 05C–05F. The [17 actual UI review examples](verification/module-05-ui/README.md) cover all seven states in both themes plus loading, network error and verified-but-blocked. A [native Google Doc](https://docs.google.com/document/d/1tFvEaYJwvP4oNRL-V4T69qNcXuhCwoCrfQlCKrJWTk8) is saved in the Bridle build-guide folder. All recommendations and new status panels still await approval; named staff, controller details, statutory retention schedules, country/document permissions and provider terms remain open. No app/runtime behavior changed during this policy review.
 
 The normal API uses `BRIDLE_KYC_MODE=unavailable`. It reports verification as temporarily unavailable, does not start a provider session or collect identity artifacts, and keeps trading blocked. Existing email/password and Android Google authentication remain available. Apple enrollment/testing is separately deferred as recorded in [its checkpoint](apple-sign-in.md).
 
@@ -58,9 +60,9 @@ Local evidence is in `work/module-05` in the parent task workspace: reference re
 | --- | --- |
 | Smile ID business account and KYB approval | Founder; pending |
 | Enabled product and sandbox access/test identities | Founder and integration owner; pending |
-| Approved countries, document types, eligibility and retry rules | Accountable product/compliance owner; pending |
-| Consent wording/version, privacy notice, retention/deletion | Accountable policy owner; pending |
-| Manual-review roles, escalation and audit process | Named review owner; pending |
+| Approved countries, document types, eligibility and retry rules | All-Africa target confirmed; proposed rules drafted, country/product/document approvals pending |
+| Consent wording/version, privacy notice, retention/deletion | Draft review pack prepared; controller details, legal/provider validation and approval pending |
+| Manual-review roles, escalation and audit process | Role structure proposed; named owners/backups and approval pending |
 | iOS/Android SDK version and Expo 56 / RN 0.85.3 compatibility | Integration owner; unverified |
 | Documented callback verification, outcomes and approved HTTPS URL | Integration owner; pending |
 | Partner ID/environment and backend secret-manager references | Secret owner; not supplied |

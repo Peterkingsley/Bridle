@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "unavailable-dark",
+    "unavailable-light",
+    "unverified-dark",
+    "unverified-light",
+    "started-dark",
+    "started-light",
+    "pending-dark",
+    "pending-light",
+    "needs_action-dark",
+    "needs_action-light",
+    "rejected-dark",
+    "rejected-light",
+    "verified-dark",
+    "verified-light",
+    "verified-blocked-light",
+    "network-error-light",
+    "loading-light",
+    "320px layout without horizontal overflow"
+  ],
+  "errors": []
+}

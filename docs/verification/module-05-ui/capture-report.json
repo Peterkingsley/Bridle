@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-11-19T11:40:01.023Z",
+  "source": "Working Expo web app, 127.0.0.1:8081",
+  "viewport": {
+    "width": 400,
+    "height": 1100
+  },
+  "fixture": true,
+  "providerIntegration": false,
+  "files": [
+    "unavailable-dark",
+    "unverified-dark",
+    "started-dark",
+    "pending-dark",
+    "needs_action-dark",
+    "rejected-dark",
+    "verified-dark",
+    "unavailable-light",
+    "unverified-light",
+    "started-light",
+    "pending-light",
+    "needs_action-light",
+    "rejected-light",
+    "verified-light",
+    "verified-blocked-light",
+    "network-error-light",
+    "loading-light"
+  ],
+  "errors": []
+}

@@ -6,6 +6,8 @@ iOS and Android app foundation for the Bridle crypto–fiat exchange. The first 
 
 Module 05's verification UI, explicit lifecycle fixtures and backend trade-eligibility guard are implemented. Smile ID is selected, but the founder's account/KYB and country, consent, retention and review policies are pending. Normal runtime keeps verification unavailable and trading blocked; no real IDs are collected. Apply migration `0004_identity_verification.sql` before running the updated API. See the [KYC checkpoint and provider handoff](docs/kyc.md).
 
+Latest Module 05 review: target coverage is all African countries, with planned registrations in Nigeria, Ghana, New York and the UK. The [policy review and prompts 05C–05F](docs/kyc-policy-review.md) and [actual screen review](docs/verification/module-05-ui/README.md) are ready for feedback. Recommendations remain drafts; this documentation does not enable verification or trading.
+
 Use Node.js 22.13 or newer and npm. The app and API run with deterministic sample data.
 
 ```sh
