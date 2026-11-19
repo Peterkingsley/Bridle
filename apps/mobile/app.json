@@ -20,7 +20,8 @@
       "expo-secure-store",
       ["react-native-nitro-google-signin",{
         "iosUrlScheme":"com.googleusercontent.apps.710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl"
-      }]
+      }],
+      "./plugins/withWindowsCmakePaths.cjs"
     ]
   }
 }

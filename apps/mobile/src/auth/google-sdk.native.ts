@@ -17,6 +17,6 @@ export async function nativeGoogleToken(nonce:string):Promise<string|null>{
     const code=typeof error==='object'&&error!==null&&'code' in error?String(error.code):'';
     if(code==='SIGN_IN_CANCELLED'||code==='ERR_CANCELED')return null;
     if(code==='PLAY_SERVICES_NOT_AVAILABLE')throw new AccountError('PROVIDER_UNAVAILABLE','Google Play Services needs an update before you can sign in.');
-    throw new AccountError('PROVIDER_UNAVAILABLE','Google sign-in couldn’t open. Check your connection and use the latest Bridle development build, then try again.');
+    throw new AccountError('PROVIDER_UNAVAILABLE','Google sign-in couldn’t open. Check your connection and try again, or use your email and password.');
   }
 }
