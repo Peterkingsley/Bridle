@@ -198,6 +198,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       <Surface><Label tone="muted">This screen will be connected in a later module.</Label></Surface>
       {route==='profile'&&account&&<>
         {!!logoutError&&<Label tone="error" accessibilityRole="alert">{logoutError}</Label>}
+        {account.kycStatus!=='verified'&&<Button label="Verify your identity" onPress={()=>setRoute('identity')}/>}
         <Button label="Log out" loading={busy} onPress={()=>void logout()}/>
       </>}
     </View>;

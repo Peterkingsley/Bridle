@@ -1,172 +1,128 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import Svg, { Defs, Path, RadialGradient, Stop } from 'react-native-svg';
+import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Image } from 'expo-image';
 import { previewHome, type PreviewTheme, type AccountProfile } from '@bridle/domain';
-import { spacing, useTheme } from './theme';
-import { Badge, Button, IconButton, Label, Row, Surface } from './ui/core';
+import { useTheme } from './theme';
+import { Row } from './ui/core';
 import { Icon, type IconName } from './ui/Icon';
 import { CoinMark } from './ui/CoinMark';
 import { Overlay } from './ui/overlay';
 import { CalculatorPreview } from './CalculatorPreview';
+import { HomeLabel, HomeScale, HomeStroke, homeBox, homeDesign, useHomeScale } from './home-design';
+import volumeDark from '../assets/home/volume-dark.png';
+import volumeLight from '../assets/home/volume-light.png';
+import tierDark from '../assets/home/tier-dark.png';
+import tierLight from '../assets/home/tier-light.png';
 
 export const destinations = {
-  profile: 'Profile',
-  banks: 'Bank Accounts',
-  transactions: 'Transactions',
-  rewards: 'Rewards',
-  buy: 'Buy Crypto',
-  sell: 'Sell Crypto',
+  profile:'Profile',banks:'Bank Accounts',transactions:'Transactions',rewards:'Rewards',buy:'Buy Crypto',sell:'Sell Crypto',
 } as const;
 export type Destination = keyof typeof destinations;
+const menuItems = [['profile','profile'],['banks','bank'],['transactions','transactions'],['rewards','rewards']] as const satisfies ReadonlyArray<readonly [Destination,IconName]>;
+type HomeSummary = Record<'initials'|'tier'|'experience'|'volume'|'growth'|'level',string>;
 
-const menuItems = [
-  ['profile', 'profile'], ['banks', 'bank'], ['transactions', 'transactions'], ['rewards', 'rewards'],
-] as const satisfies ReadonlyArray<readonly [Destination, IconName]>;
-
-type HomeSummary = Record<'initials'|'tier'|'experience'|'volume'|'growth'|'level',string> & { rates:typeof previewHome.rates };
-
-export function Home({ mode, onTheme, navigate, account, onIdentity }: {
-  mode: PreviewTheme; onTheme: () => void; navigate: (route: Destination) => void;
-  account?: AccountProfile; onIdentity?:()=>void;
+export function Home({mode,onTheme,navigate,account,onIdentity}:{
+  mode:PreviewTheme;onTheme:()=>void;navigate:(route:Destination)=>void;account?:AccountProfile;onIdentity?:()=>void;
 }) {
-  const theme = useTheme();
-  const [menu, setMenu] = useState(false);
-  const { width, fontScale } = useWindowDimensions();
-  const stackActions = width < 345 || fontScale > 1.35;
-  const summary: HomeSummary = account ? {
-    ...previewHome, initials:account.fullName.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase(),
-    experience:'0 / 1,000 XP',volume:'$0.00',growth:'+0.0%',level:'Level 1',
-  } : previewHome;
-  return (
-    <>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, { paddingHorizontal: width < 360 ? 16 : 24 }]}>
-        <View style={styles.header}>
-          <IconButton label="Open menu" icon="menu" onPress={() => setMenu(true)} />
-          <Label size="title" weight="bold" style={styles.greeting}>Hi Bridle</Label>
-          <View style={[styles.circle, { backgroundColor: theme.menu }]} accessible={false}><Icon name="bell" color={theme.ink} size={19} /></View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Profile" onPress={() => navigate('profile')} style={[styles.circle, { backgroundColor: theme.avatar }]}>
-            <Label tone="onAccent" weight="bold" size="small">{summary.initials}</Label>
-          </Pressable>
+  const theme=useTheme();
+  const [menu,setMenu]=useState(false);
+  const {width}=useWindowDimensions();
+  const insets=useSafeAreaInsets();
+  const scale=Math.min(width,homeDesign.frameWidth)/homeDesign.frameWidth;
+  const bodyWidth=homeDesign.contentWidth*scale;
+  const summary:HomeSummary=account?{
+    initials:account.fullName.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase(),
+    tier:previewHome.tier,experience:'0 / 1,000 XP',volume:'$0.00',growth:'+0.0%',level:'Level 1',
+  }:previewHome;
+  return <HomeScale.Provider value={scale}>
+    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+      contentContainerStyle={{alignItems:'center',paddingTop:Math.max(16*scale,homeDesign.contentTop*scale-insets.top),paddingBottom:24*scale,gap:homeDesign.gap*scale}}>
+      <View style={{width:bodyWidth,height:42*scale}}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Open menu" hitSlop={6} onPress={()=>setMenu(true)}
+          style={[homeBox(scale,0,0,41,41),{backgroundColor:theme.menu,borderRadius:21*scale,alignItems:'center',justifyContent:'center'}]}>
+          <Icon name="menu" color={theme.ink} size={20*scale}/>
+        </Pressable>
+        <HomeLabel fontSize={18} weight="bold" style={homeBox(scale,53,9.5,185,22)}>Hi Bridle</HomeLabel>
+        <View accessible={false} style={[homeBox(scale,253,0,41,41),{backgroundColor:theme.menu,borderRadius:21*scale,alignItems:'center',justifyContent:'center'}]}>
+          <Icon name="bell" color={theme.ink} size={19*scale}/>
         </View>
-        <VolumeCard onBank={() => navigate('banks')} roomy={stackActions} summary={summary} />
-        {account && account.kycStatus !== 'verified' && <Surface>
-          <Label weight="bold">Verify your identity</Label>
-          <Label tone="muted">Complete verification to start trading.</Label>
-          <Button label="Verify now" onPress={onIdentity} />
-        </Surface>}
-        <View style={[styles.actions, stackActions && styles.stackActions]}>
-          <Shortcut destination="buy" onPress={() => navigate('buy')} />
-          <Shortcut destination="sell" onPress={() => navigate('sell')} />
-        </View>
-        <CalculatorPreview />
-      </ScrollView>
-      <Overlay visible={menu} title="Bridle" placement="menu" onClose={() => setMenu(false)}>
-        {menuItems.map(([key, icon]) => (
-          <Row key={key} label={destinations[key]} icon={icon} onPress={() => { setMenu(false); navigate(key); }} />
-        ))}
-        <Row label={mode === 'dark' ? 'Light Mode' : 'Dark Mode'} icon={mode === 'dark' ? 'sun' : 'moon'} onPress={() => { setMenu(false); onTheme(); }} />
-      </Overlay>
-    </>
-  );
+        <Pressable accessibilityRole="button" accessibilityLabel="Profile" hitSlop={6} onPress={()=>navigate('profile')}
+          style={[homeBox(scale,305,0,42,42),{backgroundColor:theme.avatar,borderRadius:21*scale,alignItems:'center',justifyContent:'center'}]}>
+          <HomeLabel weight="bold" tone="onAccent">{summary.initials}</HomeLabel>
+        </Pressable>
+      </View>
+      <VolumeCard summary={summary} mode={mode} onBank={()=>navigate('banks')}
+        onIdentity={account&&account.kycStatus!=='verified'?onIdentity:undefined}/>
+      <View style={{width:bodyWidth,height:80*scale,flexDirection:'row',gap:11*scale}}>
+        <Shortcut destination="buy" onPress={()=>navigate('buy')}/>
+        <Shortcut destination="sell" onPress={()=>navigate('sell')}/>
+      </View>
+      <CalculatorPreview/>
+    </ScrollView>
+    <Overlay visible={menu} title="Bridle" placement="menu" onClose={()=>setMenu(false)}>
+      {menuItems.map(([key,icon])=><Row key={key} label={destinations[key]} icon={icon} onPress={()=>{setMenu(false);navigate(key);}}/>)}
+      <Row label={mode==='dark'?'Light Mode':'Dark Mode'} icon={mode==='dark'?'sun':'moon'} onPress={()=>{setMenu(false);onTheme();}}/>
+    </Overlay>
+  </HomeScale.Provider>;
 }
 
-function VolumeCard({ onBank, roomy, summary }: { onBank: () => void; roomy: boolean; summary:HomeSummary }) {
-  const theme = useTheme();
-  return (
-    <View>
-      <LinearGradient colors={[theme.accent, theme.accentEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0.25 }} style={styles.tier}>
-        <Label tone="onAccent" weight="bold" size="small" style={styles.shrink}>{summary.tier}</Label>
-        <Label tone="onAccent" weight="bold" size="caption">{summary.experience}</Label>
-      </LinearGradient>
-      <View style={styles.volumeWrap}>
-        {roomy ? (
-          <LinearGradient colors={[theme.volume, theme.volumeGlow]} style={[StyleSheet.absoluteFill, styles.roomyVolume]} />
-        ) : (
-          <Svg width="100%" height="100%" viewBox="0 0 347 198" preserveAspectRatio="none" style={StyleSheet.absoluteFill} accessible={false}>
-            <Defs>
-              <RadialGradient id="volume-glow" cx="80%" cy="30%" rx="70%" ry="90%">
-                <Stop offset="0%" stopColor={theme.volumeGlow} />
-                <Stop offset="72%" stopColor={theme.volume} />
-              </RadialGradient>
-            </Defs>
-            <Path fill="url(#volume-glow)" d="M24 0H323Q347 0 347 24V126Q347 148 327 148H251Q225 148 225 173V177Q225 198 204 198H24Q0 198 0 174V24Q0 0 24 0Z" />
-          </Svg>
-        )}
-        <View style={styles.volume}>
-          <Label tone="muted" size="small" weight="bold">Total Volume</Label>
-          <View style={styles.amountRow}>
-            <Label size="amount" weight="bold" style={styles.shrink}>{summary.volume}</Label>
-            <View style={[styles.growth, { backgroundColor: theme.growth }]}>
-              <Label tone="tintInk" size="caption" weight="bold">↗ {summary.growth}</Label>
-              <Label tone="muted" size="caption">this week</Label>
-            </View>
-          </View>
-          <View style={styles.rateHeading}>
-            <Label size="caption" weight="bold">Live Rates</Label>
-            <Badge label="Sample" />
-          </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rateRail}>
-            {previewHome.rates.map(item => (
-              <View key={item.symbol} style={[styles.rateItem, { backgroundColor: theme.quiet }]}>
-                <CoinMark coin={item.symbol} size={19} />
-                <View>
-                  <Label size="caption" weight="bold" tone="muted">{item.symbol}</Label>
-                  <Label size="caption" weight="bold">{item.price}</Label>
-                </View>
-                <Label size="caption" tone="tintInk" weight="bold">{item.change}</Label>
-              </View>
-            ))}
-          </ScrollView>
-        </View>
-        <View style={styles.cardFooter}>
-          <View style={styles.level}><Label size="small" weight="bold">{summary.level}</Label></View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Bank Accounts" onPress={onBank}
-            style={({ pressed }) => [styles.bank, { backgroundColor: theme.menu, borderColor: theme.line, opacity: pressed ? 0.75 : 1 }]}>
-            <View style={[styles.bankIcon, { backgroundColor: theme.accent }]}><Icon name="bank" color={theme.onAccent} size={14} /></View>
-            <Label size="caption" weight="bold" style={styles.shrink}>Bank Accounts</Label>
-          </Pressable>
-        </View>
-      </View>
+function VolumeCard({summary,mode,onBank,onIdentity}:{summary:HomeSummary;mode:PreviewTheme;onBank:()=>void;onIdentity?:()=>void}) {
+  const theme=useTheme(),s=useHomeScale();
+  return <View style={{width:347*s,height:242*s}}>
+    <View style={homeBox(s,0,0,347,110)}>
+      <Image accessible={false} source={mode==='dark'?tierDark:tierLight} contentFit="fill" style={homeBox(s,0,0,347,110)}/>
+      <HomeLabel weight="bold" tone="onAccent" style={homeBox(s,15,14,160,16)}>{summary.tier}</HomeLabel>
+      <HomeLabel weight="bold" fontSize={11} style={[homeBox(s,187,17,145,13),{color:'#222B0D',textAlign:'right'}]}>{summary.experience}</HomeLabel>
     </View>
-  );
-}
-
-function Shortcut({ destination, onPress }: { destination: 'buy' | 'sell'; onPress: () => void }) {
-  const theme = useTheme();
-  const buy = destination === 'buy';
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={destinations[destination]} onPress={onPress}
-      style={({ pressed }) => [styles.shortcut, { backgroundColor: theme.panel, borderColor: theme.line, opacity: pressed ? 0.8 : 1 }]}>
-      <View style={[styles.shortcutIcon, { backgroundColor: buy ? theme.accent : theme.control }]}>
-        <Icon name={destination} color={buy ? theme.onAccent : theme.ink} />
+    <View style={homeBox(s,0,44,347,198)}>
+      <Image accessible={false} source={mode==='dark'?volumeDark:volumeLight} contentFit="fill" style={homeBox(s,0,0,347,198)}/>
+      <HomeLabel weight="bold" tone="muted" style={homeBox(s,15,20,190,16)}>Total Volume</HomeLabel>
+      <HomeLabel fontSize={34} lineHeight={41} weight="bold" adjustsFontSizeToFit minimumFontScale={0.65}
+        style={homeBox(s,13,40,223,41)}>{summary.volume}</HomeLabel>
+      <View style={[homeBox(s,242,47,90,39),{backgroundColor:theme.growth,borderRadius:9*s,paddingHorizontal:9*s,paddingVertical:5*s,alignItems:'flex-end',gap:2*s}]}>
+        <HomeLabel fontSize={12} lineHeight={15} weight="bold" tone="tintInk">↗ {summary.growth}</HomeLabel>
+        <HomeLabel fontSize={10} lineHeight={12} tone="muted">this week</HomeLabel>
       </View>
-      <Label size="small" weight="bold" style={styles.shrink}>{destinations[destination]}</Label>
+      <HomeLabel fontSize={11} lineHeight={13} weight="bold" style={homeBox(s,14,91,180,13)}>Live Rates</HomeLabel>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Indicative sample cryptocurrency rates"
+        style={homeBox(s,14,111,319,33)} contentContainerStyle={{gap:7*s,paddingTop:s}}>
+        {previewHome.rates.map(item=><View key={item.symbol} style={{width:128*s,height:31*s,borderRadius:9*s,backgroundColor:mode==='dark'?'#24281E':theme.quiet}}>
+          <View style={[homeBox(s,5,6,19,19),{borderRadius:10*s,alignItems:'center',justifyContent:'center',backgroundColor:
+            ({BTC:'transparent',ETH:'#EBEDFA',BNB:'#0B0E11',SOL:'#111118',XRP:'#222632'} as Record<string,string>)[item.symbol]}]}>
+            <CoinMark coin={item.symbol} size={(({BTC:19,ETH:18.05,BNB:15.01,SOL:13.3,XRP:12.35} as Record<string,number>)[item.symbol]??19)*s}/>
+          </View>
+          <View style={homeBox(s,29,4.5,52,22)}>
+            <HomeLabel fontSize={8} lineHeight={10} weight="bold" tone="muted">{item.symbol}</HomeLabel>
+            <HomeLabel fontSize={10} lineHeight={12} weight="bold">{item.price}</HomeLabel>
+          </View>
+          <HomeLabel fontSize={8.5} lineHeight={10} tone="tintInk" weight="bold" style={[homeBox(s,86,10.5,38,10),{textAlign:'right'}]}>{item.change}</HomeLabel>
+        </View>)}
+      </ScrollView>
+      <HomeLabel fontSize={11} lineHeight={13} weight="bold" style={homeBox(s,15,170,150,13)}>{summary.level}</HomeLabel>
+      {onIdentity&&<Pressable accessibilityRole="button" accessibilityLabel="Complete KYC" hitSlop={9} onPress={onIdentity}
+        style={({pressed})=>[homeBox(s,78,161,128,30),{backgroundColor:theme.accent,borderRadius:15*s,alignItems:'center',justifyContent:'center',opacity:pressed?0.8:1}]}>
+        <HomeLabel fontSize={10.5} lineHeight={13} weight="bold" tone="onAccent">Complete KYC</HomeLabel>
+      </Pressable>}
+    </View>
+    <Pressable accessibilityRole="button" accessibilityLabel="Bank Accounts" hitSlop={6} onPress={onBank}
+      style={({pressed})=>[homeBox(s,230,198,117,43),{backgroundColor:mode==='dark'?'#25271F':'#171A13',borderRadius:22*s,opacity:pressed?0.75:1}]}>
+      <View style={[homeBox(s,8,9,25,25),{backgroundColor:theme.accent,borderRadius:13*s,alignItems:'center',justifyContent:'center'}]}>
+        <Icon name="bank" color={theme.onAccent} size={14*s}/>
+      </View>
+      <HomeLabel fontSize={9.4} lineHeight={11} weight="bold" style={[homeBox(s,38,16,72,12),{color:'#F5F7EF'}]}>Bank Accounts</HomeLabel>
     </Pressable>
-  );
+  </View>;
 }
 
-const styles = StyleSheet.create({
-  scroll: { width: '100%', maxWidth: 500, alignSelf: 'center', paddingTop: 16, paddingBottom: 24, gap: 18 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  greeting: { flex: 1 },
-  circle: { width: 44, height: 44, borderRadius: 22, justifyContent: 'center', alignItems: 'center' },
-  tier: { paddingHorizontal: 14, paddingTop: 14, paddingBottom: 24, borderTopLeftRadius: 23, borderTopRightRadius: 23, flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'space-between' },
-  volumeWrap: { marginTop: -10 },
-  roomyVolume: { borderRadius: 23 },
-  volume: { padding: 14, gap: 7, overflow: 'hidden' },
-  amountRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, justifyContent: 'space-between' },
-  growth: { borderRadius: 10, padding: 8, alignItems: 'flex-end', gap: 2 },
-  rateHeading: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  rateRail: { gap: 7 },
-  rateItem: { flexDirection: 'row', alignItems: 'center', borderRadius: 9, gap: 5, padding: 6 },
-  cardFooter: { flexDirection: 'row', alignItems: 'stretch', gap: 5, marginTop: -1 },
-  level: { flex: 1, justifyContent: 'center', padding: 14, minHeight: 48 },
-  bank: { flexDirection: 'row', alignItems: 'center', gap: 5, maxWidth: '36%', borderWidth: 1, borderRadius: 23, padding: 8, alignSelf: 'flex-end', minHeight: 44 },
-  bankIcon: { width: 25, height: 25, borderRadius: 13, backgroundColor: '#D4FF1E', alignItems: 'center', justifyContent: 'center' },
-  actions: { flexDirection: 'row', gap: 10 },
-  stackActions: { flexDirection: 'column' },
-  shortcut: { flex: 1, minHeight: 79, borderWidth: 1, borderRadius: 19, paddingHorizontal: 10, paddingVertical: 12, flexDirection: 'row', gap: 7, alignItems: 'center' },
-  shortcutIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  shrink: { flexShrink: 1 },
-});
+function Shortcut({destination,onPress}:{destination:'buy'|'sell';onPress:()=>void}) {
+  const theme=useTheme(),s=useHomeScale(),buy=destination==='buy';
+  return <Pressable accessibilityRole="button" accessibilityLabel={destinations[destination]} onPress={onPress}
+    style={({pressed})=>({width:168*s,height:80*s,backgroundColor:theme.panel,borderRadius:18*s,opacity:pressed?0.8:1})}>
+    <HomeStroke radius={18} color={theme.line}/>
+    <View style={[homeBox(s,12,20,40,40),{borderRadius:20*s,backgroundColor:buy?theme.accent:theme.control,alignItems:'center',justifyContent:'center'}]}>
+      <Icon name={destination} color={buy?theme.onAccent:theme.ink} size={18.1*s}/>
+    </View>
+    <HomeLabel weight="bold" lineHeight={16} style={homeBox(s,60,32,103,16)}>{destinations[destination]}</HomeLabel>
+  </Pressable>;
+}
