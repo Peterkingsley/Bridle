@@ -1,6 +1,6 @@
 # Bridle
 
-iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03, 04A/04C and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally. Module 04B includes registered Google clients, a native SDK flow and server token verification. Real Google signup and session restoration passed on the Android emulator; returning-user login and cancellation still need native acceptance. Apple registration/integration and native iOS testing remain pending. Resend signup and recovery inbox delivery are verified.
+iOS and Android app foundation for the Bridle crypto–fiat exchange. The first milestone is sandbox. Modules 01, 02, 03, 04A/04C and prompt 18A of the [Build Guide](https://docs.google.com/document/d/1A9lSWHkzrb-2It5S3h_u9lKCVhRriqIKMM5LuGdAXD4) are implemented locally. Module 04B includes registered Google clients, a native SDK flow and server token verification. Real Google signup, session restoration, cancellation and returning-user login passed on the Android emulator. Returning login opens Home without repeating the signup identity popup. Apple registration/integration and native iOS testing remain pending. Resend signup and recovery inbox delivery are verified.
 
 ## Start locally
 
