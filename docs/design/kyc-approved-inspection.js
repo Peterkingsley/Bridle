@@ -10,4 +10,3 @@
  const encoded=JSON.stringify(report,null,2);
  figma.showUI('<style>body{font:12px Arial;background:#242424;color:white;margin:12px}main{display:flex;gap:16px}h4{max-width:300px}pre{white-space:pre-wrap}</style><h3>Validated 14 editable KYC screens</h3><p>Pending wording matches approval. Inter fonts, component variants and button instances verified.</p><main>'+previews.join('')+'</main><details><summary>Screen report</summary><pre>'+encoded+'</pre></details>',{width:680,height:730,title:'Bridle KYC · Approved design verified'}); setTimeout(()=>figma.closePlugin(),20000);
 })().catch(e=>figma.showUI('<p>'+e.message+'</p>',{width:600,height:180,title:'KYC design validation'}));
-
