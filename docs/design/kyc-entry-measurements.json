@@ -1,0 +1,916 @@
+{
+  "source": "Figma desktop local copy, 19 November 2026",
+  "sourceSha256": "f4c81c4129cd613a6ca879f13b41380b050fd73999c7ad4307104e5f5d8ad238",
+  "frames": [
+    "47:58054",
+    "47:58527"
+  ],
+  "layers": [
+    {
+      "id": "47:58054",
+      "parent": "47:57520",
+      "name": "Verify your identity",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 400,
+        "y": 820
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 914,
+        "m10": 0,
+        "m11": 1,
+        "m12": 104
+      }
+    },
+    {
+      "id": "47:58055",
+      "parent": "47:58054",
+      "name": "Status bar",
+      "type": "INSTANCE",
+      "visible": true,
+      "size": {
+        "x": 388.79998779296875,
+        "y": 32
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 5.599999904632568,
+        "m10": 0,
+        "m11": 1,
+        "m12": 5.599999904632568
+      }
+    },
+    {
+      "id": "47:58076",
+      "parent": "47:58054",
+      "name": "Theme switch \u00b7 Prototype link",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 28,
+        "y": 28
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 344.3999938964844,
+        "m10": 0,
+        "m11": 1,
+        "m12": 7.599999904632568
+      }
+    },
+    {
+      "id": "47:58527",
+      "parent": "47:57520",
+      "name": "Verify your identity \u00b7 Light",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 400,
+        "y": 820
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 914,
+        "m10": 0,
+        "m11": 1,
+        "m12": 988
+      }
+    },
+    {
+      "id": "47:58528",
+      "parent": "47:58527",
+      "name": "Status bar",
+      "type": "INSTANCE",
+      "visible": true,
+      "size": {
+        "x": 388.79998779296875,
+        "y": 32
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 5.599999904632568,
+        "m10": 0,
+        "m11": 1,
+        "m12": 5.599999904632568
+      }
+    },
+    {
+      "id": "47:58541",
+      "parent": "47:58527",
+      "name": "Theme switch \u00b7 Prototype link",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 28,
+        "y": 28
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 344.3999938964844,
+        "m10": 0,
+        "m11": 1,
+        "m12": 7.599999904632568
+      }
+    },
+    {
+      "id": "47:58915",
+      "parent": "47:58054",
+      "name": "Back",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 44,
+        "y": 44
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 24,
+        "m10": 0,
+        "m11": 1,
+        "m12": 54
+      }
+    },
+    {
+      "id": "47:58916",
+      "parent": "47:58915",
+      "name": "back icon",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 22,
+        "y": 22
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 11,
+        "m10": 0,
+        "m11": 1,
+        "m12": 11
+      }
+    },
+    {
+      "id": "47:58917",
+      "parent": "47:58916",
+      "name": "Vector",
+      "type": "VECTOR",
+      "visible": true,
+      "size": {
+        "x": 13.75,
+        "y": 9.166666984558105
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 3.6666667461395264,
+        "m10": 0,
+        "m11": 1,
+        "m12": 6.416666507720947
+      }
+    },
+    {
+      "id": "47:58918",
+      "parent": "47:58054",
+      "name": "shield tile",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 60,
+        "y": 60
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 24,
+        "m10": 0,
+        "m11": 1,
+        "m12": 121
+      }
+    },
+    {
+      "id": "47:58919",
+      "parent": "47:58918",
+      "name": "shield icon",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 31,
+        "y": 31
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 14.5,
+        "m10": 0,
+        "m11": 1,
+        "m12": 14.5
+      }
+    },
+    {
+      "id": "47:58920",
+      "parent": "47:58919",
+      "name": "Vector",
+      "type": "VECTOR",
+      "visible": true,
+      "size": {
+        "x": 20.66666603088379,
+        "y": 25.83333396911621
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 5.166666507720947,
+        "m10": 0,
+        "m11": 1,
+        "m12": 2.5833332538604736
+      }
+    },
+    {
+      "id": "47:58921",
+      "parent": "47:58054",
+      "name": "Screen content",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 283
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 24,
+        "m10": 0,
+        "m11": 1,
+        "m12": 202
+      }
+    },
+    {
+      "id": "47:58922",
+      "parent": "47:58921",
+      "name": "Heading and introduction",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 93
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 0
+      }
+    },
+    {
+      "id": "47:58923",
+      "parent": "47:58922",
+      "name": "Verify your identity",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 40
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 0
+      },
+      "fontSize": 35,
+      "fontName": {
+        "family": "Inter",
+        "style": "Bold",
+        "postscript": ""
+      },
+      "text": "Verify your identity"
+    },
+    {
+      "id": "47:58924",
+      "parent": "47:58922",
+      "name": "Get ready to verify your account so you can buy and sell crypto.",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 44
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 49
+      },
+      "fontSize": 15,
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular",
+        "postscript": ""
+      },
+      "text": "Get ready to verify your account so you can buy and sell crypto."
+    },
+    {
+      "id": "47:58925",
+      "parent": "47:58921",
+      "name": "Verification preparation",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 94
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 116
+      }
+    },
+    {
+      "id": "47:58926",
+      "parent": "47:58925",
+      "name": "Identity document",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 320,
+        "y": 60
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 17,
+        "m10": 0,
+        "m11": 1,
+        "m12": 17
+      }
+    },
+    {
+      "id": "47:58927",
+      "parent": "47:58926",
+      "name": "id tile",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 40,
+        "y": 40
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 10
+      }
+    },
+    {
+      "id": "47:58928",
+      "parent": "47:58927",
+      "name": "id icon",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 21,
+        "y": 21
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 9.5,
+        "m10": 0,
+        "m11": 1,
+        "m12": 9.5
+      }
+    },
+    {
+      "id": "47:58929",
+      "parent": "47:58928",
+      "name": "Vector",
+      "type": "VECTOR",
+      "visible": true,
+      "size": {
+        "x": 15.75,
+        "y": 12.25
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 2.625,
+        "m10": 0,
+        "m11": 1,
+        "m12": 4.375
+      }
+    },
+    {
+      "id": "47:58930",
+      "parent": "47:58926",
+      "name": "Have your ID ready",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 138,
+        "y": 18
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 52,
+        "m10": 0,
+        "m11": 1,
+        "m12": 7
+      },
+      "fontSize": 15,
+      "fontName": {
+        "family": "Inter",
+        "style": "Bold",
+        "postscript": ""
+      },
+      "text": "Have your ID ready"
+    },
+    {
+      "id": "47:58931",
+      "parent": "47:58926",
+      "name": "You\u2019ll use it in the identity check.",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 265,
+        "y": 16
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 52,
+        "m10": 0,
+        "m11": 1,
+        "m12": 31
+      },
+      "fontSize": 13,
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular",
+        "postscript": ""
+      },
+      "text": "You\u2019ll use it in the identity check."
+    },
+    {
+      "id": "47:58932",
+      "parent": "47:58921",
+      "name": "Back to Home",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 50
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 233
+      }
+    },
+    {
+      "id": "47:58933",
+      "parent": "47:58932",
+      "name": "Back to Home",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 102,
+        "y": 18
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 125,
+        "m10": 0,
+        "m11": 1,
+        "m12": 16
+      },
+      "fontSize": 15,
+      "fontName": {
+        "family": "Inter",
+        "style": "Bold",
+        "postscript": ""
+      },
+      "text": "Back to Home"
+    },
+    {
+      "id": "47:59291",
+      "parent": "47:58527",
+      "name": "Back",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 44,
+        "y": 44
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 24,
+        "m10": 0,
+        "m11": 1,
+        "m12": 54
+      }
+    },
+    {
+      "id": "47:59292",
+      "parent": "47:59291",
+      "name": "back icon",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 22,
+        "y": 22
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 11,
+        "m10": 0,
+        "m11": 1,
+        "m12": 11
+      }
+    },
+    {
+      "id": "47:59293",
+      "parent": "47:59292",
+      "name": "Vector",
+      "type": "VECTOR",
+      "visible": true,
+      "size": {
+        "x": 13.75,
+        "y": 9.166666984558105
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 3.6666667461395264,
+        "m10": 0,
+        "m11": 1,
+        "m12": 6.416666507720947
+      }
+    },
+    {
+      "id": "47:59294",
+      "parent": "47:58527",
+      "name": "shield tile",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 60,
+        "y": 60
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 24,
+        "m10": 0,
+        "m11": 1,
+        "m12": 121
+      }
+    },
+    {
+      "id": "47:59295",
+      "parent": "47:59294",
+      "name": "shield icon",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 31,
+        "y": 31
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 14.5,
+        "m10": 0,
+        "m11": 1,
+        "m12": 14.5
+      }
+    },
+    {
+      "id": "47:59296",
+      "parent": "47:59295",
+      "name": "Vector",
+      "type": "VECTOR",
+      "visible": true,
+      "size": {
+        "x": 20.66666603088379,
+        "y": 25.83333396911621
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 5.166666507720947,
+        "m10": 0,
+        "m11": 1,
+        "m12": 2.5833332538604736
+      }
+    },
+    {
+      "id": "47:59297",
+      "parent": "47:58527",
+      "name": "Screen content",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 283
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 24,
+        "m10": 0,
+        "m11": 1,
+        "m12": 202
+      }
+    },
+    {
+      "id": "47:59298",
+      "parent": "47:59297",
+      "name": "Heading and introduction",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 93
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 0
+      }
+    },
+    {
+      "id": "47:59299",
+      "parent": "47:59298",
+      "name": "Verify your identity",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 40
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 0
+      },
+      "fontSize": 35,
+      "fontName": {
+        "family": "Inter",
+        "style": "Bold",
+        "postscript": ""
+      },
+      "text": "Verify your identity"
+    },
+    {
+      "id": "47:59300",
+      "parent": "47:59298",
+      "name": "Get ready to verify your account so you can buy and sell crypto.",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 44
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 49
+      },
+      "fontSize": 15,
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular",
+        "postscript": ""
+      },
+      "text": "Get ready to verify your account so you can buy and sell crypto."
+    },
+    {
+      "id": "47:59301",
+      "parent": "47:59297",
+      "name": "Verification preparation",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 94
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 116
+      }
+    },
+    {
+      "id": "47:59302",
+      "parent": "47:59301",
+      "name": "Identity document",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 320,
+        "y": 60
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 17,
+        "m10": 0,
+        "m11": 1,
+        "m12": 17
+      }
+    },
+    {
+      "id": "47:59303",
+      "parent": "47:59302",
+      "name": "id tile",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 40,
+        "y": 40
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 10
+      }
+    },
+    {
+      "id": "47:59304",
+      "parent": "47:59303",
+      "name": "id icon",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 21,
+        "y": 21
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 9.5,
+        "m10": 0,
+        "m11": 1,
+        "m12": 9.5
+      }
+    },
+    {
+      "id": "47:59305",
+      "parent": "47:59304",
+      "name": "Vector",
+      "type": "VECTOR",
+      "visible": true,
+      "size": {
+        "x": 15.75,
+        "y": 12.25
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 2.625,
+        "m10": 0,
+        "m11": 1,
+        "m12": 4.375
+      }
+    },
+    {
+      "id": "47:59306",
+      "parent": "47:59302",
+      "name": "Have your ID ready",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 138,
+        "y": 18
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 52,
+        "m10": 0,
+        "m11": 1,
+        "m12": 7
+      },
+      "fontSize": 15,
+      "fontName": {
+        "family": "Inter",
+        "style": "Bold",
+        "postscript": ""
+      },
+      "text": "Have your ID ready"
+    },
+    {
+      "id": "47:59307",
+      "parent": "47:59302",
+      "name": "You\u2019ll use it in the identity check.",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 265,
+        "y": 16
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 52,
+        "m10": 0,
+        "m11": 1,
+        "m12": 31
+      },
+      "fontSize": 13,
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular",
+        "postscript": ""
+      },
+      "text": "You\u2019ll use it in the identity check."
+    },
+    {
+      "id": "47:59308",
+      "parent": "47:59297",
+      "name": "Back to Home",
+      "type": "FRAME",
+      "visible": true,
+      "size": {
+        "x": 352,
+        "y": 50
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 233
+      }
+    },
+    {
+      "id": "47:59309",
+      "parent": "47:59308",
+      "name": "Back to Home",
+      "type": "TEXT",
+      "visible": true,
+      "size": {
+        "x": 102,
+        "y": 18
+      },
+      "transform": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 125,
+        "m10": 0,
+        "m11": 1,
+        "m12": 16
+      },
+      "fontSize": 15,
+      "fontName": {
+        "family": "Inter",
+        "style": "Bold",
+        "postscript": ""
+      },
+      "text": "Back to Home"
+    }
+  ]
+}

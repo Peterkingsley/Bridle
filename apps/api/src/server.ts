@@ -11,6 +11,8 @@ import { createAuthentication } from './auth/login.js';
 import { createSocialAuthentication } from './auth/social.js';
 import { createGoogleIdentity } from './providers/google.js';
 import { createAppleIdentity } from './providers/apple.js';
+import { createMockVerification,unavailableVerification } from './providers/kyc.js';
+import { createVerification } from './kyc/service.js';
 
 try {
   const config = readConfig();
@@ -36,11 +38,13 @@ try {
   const apple=config.apple?await createAppleIdentity({...config.apple,privateKey:await readFile(config.apple.privateKeyPath,'utf8')}):undefined;
   const social=pool&&config.otpPepper&&challenges?createSocialAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges,
     adapters:{...(google?{google}:{}),...(apple?{apple}:{})}}):undefined;
+  const verification=pool?createVerification(pool,{environment:config.environment,testTradePolicy:config.kyc.testTradePolicy,
+    adapter:config.kyc.mode==='mock'?createMockVerification(config.kyc.mockSecret!):unavailableVerification}):undefined;
   const server = createApp(config, {
     orders:pool ? createOrderReader(pool) : undefined,
     sessions:pool ? createStoredSessions(pool,config.environment) : undefined,
     registration,
-    challenges,auth,social,
+    challenges,auth,social,verification,
   });
   if (pool) server.addHook('onClose', () => pool.end());
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {

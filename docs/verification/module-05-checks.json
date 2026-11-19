@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-19",
+  "provider": "Smile ID",
+  "providerStatus": "unavailable; account/KYB and policies pending",
+  "databaseTests": {
+    "environments": [
+      "isolated mock",
+      "isolated sandbox"
+    ],
+    "apiPassedPerEnvironment": 30,
+    "mobilePassedPerEnvironment": 16,
+    "skipped": 0
+  },
+  "browser": {
+    "fixtures": true,
+    "checks": [
+      "Figma entry and honest unavailable state",
+      "light theme",
+      "Buy routes blocked accounts to verification",
+      "Sell routes blocked accounts to verification",
+      "unrelated navigation remains usable",
+      "start and resume explicit test session",
+      "cancel leaves account unverified",
+      "submission waits for a server outcome",
+      "pending session restores on reentry",
+      "needs action can restart",
+      "rejected status remains blocked",
+      "server-eligible fixture reaches Buy",
+      "server-eligible fixture reaches Sell",
+      "loading state",
+      "offline error and retry",
+      "small phone and back navigation"
+    ],
+    "uncaughtErrors": [],
+    "knownWarnings": [
+      "Existing accessible DOM-prop warning",
+      "Deliberately aborted request in offline test"
+    ]
+  },
+  "nativeSmileIDAcceptance": "not tested; no Smile ID SDK installed"
+}

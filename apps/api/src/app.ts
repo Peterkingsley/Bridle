@@ -11,11 +11,13 @@ import { socialRoutes } from './auth/social-routes.js';
 import type { Authentication } from './auth/login.js';
 import type { AuthChallenges } from './auth/challenges.js';
 import type { SocialAuthentication } from './auth/social.js';
+import type { VerificationService } from './kyc/service.js';
+import { verificationRoutes } from './kyc/routes.js';
 
 export function createApp(
   config: Config,
   dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader; registration?: RegistrationService;
-    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication } = {},
+    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication;verification?:VerificationService } = {},
 ) {
   const app = Fastify({ logger:false,bodyLimit:16384,ajv:{customOptions:{removeAdditional:false}} });
   const home = dependencies.home ?? createMockHomeProvider();
@@ -41,6 +43,7 @@ export function createApp(
   registrationRoutes(app,dependencies.registration,config.webOrigin);
   accessRoutes(app,{auth:dependencies.auth,challenges:dependencies.challenges,sessions,webOrigin:config.webOrigin});
   socialRoutes(app,dependencies.social,config.webOrigin,dependencies.auth);
+  verificationRoutes(app,{service:dependencies.verification,sessions,webOrigin:config.webOrigin});
 
   app.get('/health', () => ({ status: 'ok', environment: config.environment, providerMode: home.mode }));
   app.get('/v1/preview/home', async (_request, reply) => {

@@ -1,6 +1,8 @@
 export type Environment = 'mock' | 'sandbox' | 'production';
 export type * from './trade.js';
 export type * from './registration.js';
+export type * from './kyc.js';
+import type { VerificationState,VerificationMode,TradeEligibility } from './kyc.js';
 export type PreviewTheme = 'dark' | 'light';
 export type PreviewState = 'active' | 'loading' | 'empty' | 'error' | 'disabled';
 export type ErrorCode = 'AUTHENTICATION_REQUIRED' | 'NOT_FOUND' | 'INVALID_REQUEST' | 'INTERNAL_ERROR';
@@ -13,7 +15,7 @@ export interface SessionContext {
   sessionId: string;
   fullName?: string;
   emailVerified?: boolean;
-  kycStatus?: 'unverified' | 'pending' | 'verified' | 'rejected';
+  kycStatus?: import('./kyc.js').VerificationState;
 }
 
 export function signupValidation(input: { fullName: string; email: string; password: string }): Partial<Record<'fullName' | 'email' | 'password', string>> {
@@ -97,4 +99,17 @@ export function resetPasswordValidation(password:string,confirmation:string) {
   else if(password.length>128)errors.password='Use no more than 128 characters.';
   if(password!==confirmation)errors.confirmation='Your passwords don’t match.';
   return errors;
+}
+
+export const tradeActions=['quote_acceptance','funding','deposit','payout'] as const;
+// Keep runtime domain exports in this entry point, matching the existing Metro
+// workspace contract; .js cross-file references here are type-only.
+export function verificationEligibility(state:VerificationState,mode:VerificationMode,testPolicy:boolean):TradeEligibility {
+  const reason=state==='verified'?(mode==='mock'&&testPolicy?'eligible':'policy_pending'):
+    state==='pending'||state==='started'?'verification_pending':state==='needs_action'?'needs_action':
+      state==='rejected'?'rejected':state==='unavailable'?'provider_unavailable':'verification_required';
+  return {allowed:reason==='eligible',reason,mode};
+}
+export function canApplyVerificationEvent(current:VerificationState,next:VerificationState):boolean {
+  return (current==='started'||current==='pending')&&['pending','verified','needs_action','rejected'].includes(next);
 }

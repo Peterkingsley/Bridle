@@ -1,6 +1,6 @@
 import type { Environment, MonetaryUnit, Money, SessionContext } from './index.js';
 
-export type KycStatus = 'unverified' | 'pending' | 'verified' | 'rejected';
+export type KycStatus = import('./kyc.js').VerificationState;
 
 interface RecordIdentity {
   readonly id: string;

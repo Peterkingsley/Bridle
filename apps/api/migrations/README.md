@@ -5,3 +5,5 @@ The migration runner creates the `bridle` schema and binds the database to its e
 Migration `0002_registration.sql` adds verified email accounts, signup challenges, sessions and durable auth rate counters. Pending challenges retain only adaptive password hashes and protected code verifiers.
 
 Migration `0003_login_recovery.sql` revokes legacy access-only sessions and adds rotating refresh history, password-reset and login-code challenges, optional email two-step, and provider identity records. Stop the prior API, apply the migration, then start the updated API. New sessions use the Module 04 policy. Future migrations start at `0004_name.sql`.
+
+Migration `0004_identity_verification.sql` expands verification states and adds owned fixture verification sessions plus immutable callback-event metadata. It preserves existing authentication sessions and stores no identity artifacts. Apply it before starting the Module 05 API. Smile ID remains unavailable by default, and fixture mode cannot be enabled in runtime sandbox. See [the KYC contract](../../../docs/kyc.md). Future migrations start at `0005_name.sql`.

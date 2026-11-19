@@ -1,7 +1,7 @@
-import type { AuthErrorCode,SessionCredentials } from '@bridle/domain';
+import type { AuthErrorCode,SessionCredentials,VerificationErrorCode } from '@bridle/domain';
 
 export class AccountError extends Error {
-  constructor(public code:AuthErrorCode,message:string,public retryAfter?:number,public status?:number){super(message);}
+  constructor(public code:AuthErrorCode|VerificationErrorCode,message:string,public retryAfter?:number,public status?:number){super(message);}
 }
 export function createAccountClient(options:{baseUrl:()=>string|undefined;fetcher?:typeof fetch;
   storage:{read:()=>Promise<SessionCredentials|null>;write:(value:SessionCredentials)=>Promise<void>;clear:()=>Promise<void>;requiresTokens:boolean};onExpired:()=>void}) {

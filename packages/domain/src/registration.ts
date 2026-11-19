@@ -22,7 +22,7 @@ export interface AccountProfile {
   userId: string;
   fullName: string;
   emailVerified: true;
-  kycStatus: 'unverified' | 'pending' | 'verified' | 'rejected';
+  kycStatus: import('./kyc.js').VerificationState;
 }
 
 export interface VerifiedSignup extends AccountProfile {

@@ -20,6 +20,8 @@ import { loadPendingAccess,loadPendingSignup } from './auth/vault';
 import { Overlay } from './ui/overlay';
 import shieldDark from '../assets/auth/shield-dark.svg';
 import shieldLight from '../assets/auth/shield-light.svg';
+import { VerificationFlow } from './kyc/VerificationFlow';
+import { TradeGate } from './kyc/TradeGate';
 
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
@@ -27,6 +29,7 @@ const preview = process.env.EXPO_PUBLIC_BRIDLE_PREVIEW;
 
 export default function App({ restoreSession = restoreAccountSession }: { restoreSession?: RestoreSession }) {
   const [route, setRoute] = useState<Route>('launch');
+  const openIdentity=useCallback(()=>setRoute('identity'),[]);
   const [slide, setSlide] = useState(0);
   const [theme, setTheme] = useState<PreviewTheme>('dark');
   const [ready, setReady] = useState(false);
@@ -182,13 +185,8 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       </Overlay>
     </>;
   } else if (route === 'identity') {
-    screen = <View style={styles.destination}>
-      <IconButton label="Back to Home" icon="back" onPress={()=>setRoute('home')} />
-      <Label accessibilityRole="header" weight="bold" style={{ fontSize:35 }}>Verify your identity</Label>
-      <Label tone="muted">Get ready to verify your account so you can buy or sell crypto.</Label>
-      <Surface><Label weight="bold">Have your ID ready</Label><Label tone="muted">You’ll use it in the identity check.</Label></Surface>
-      <Button label="Back to Home" secondary onPress={()=>setRoute('home')} />
-    </View>;
+    screen = <VerificationFlow back={()=>setRoute('home')} onTheme={switchTheme}
+      onSummary={value=>setAccount(current=>current?{...current,kycStatus:value.state}:current)}/>;
   } else {
     screen = <View style={styles.destination}>
       <View style={styles.header}>
@@ -202,6 +200,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
         <Button label="Log out" loading={busy} onPress={()=>void logout()}/>
       </>}
     </View>;
+    if(route==='buy'||route==='sell')screen=<TradeGate key={route} back={()=>setRoute('home')} verify={openIdentity}>{screen}</TradeGate>;
   }
   return <SafeAreaProvider>
     <ThemeContext.Provider value={theme}>

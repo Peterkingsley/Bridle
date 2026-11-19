@@ -11,6 +11,7 @@ export interface Config {
   mockEmailCode?: string;
   google?:{webClientId:string;nativeClientIds:string[];testEmails:string[]};
   apple?:{clientId:string;teamId:string;keyId:string;privateKeyPath:string;testEmails:string[]};
+  kyc:{mode:'unavailable'|'mock';mockSecret?:string;testTradePolicy:boolean};
   resend?: { apiKey: string; from: string; templateId: string; recipients: string[];resetTemplateId?:string;secondFactorTemplateId?:string };
 }
 
@@ -75,7 +76,14 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
       !testEmails.every(value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))throw new Error('Apple sandbox sign-in needs a database, pepper, client/team/key IDs, private key path and test-email allowlist.');
     apple={clientId,teamId,keyId,privateKeyPath,testEmails};
   }
-  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple };
+  const kycMode=input.BRIDLE_KYC_MODE??'unavailable';
+  if(kycMode!=='unavailable'&&kycMode!=='mock')throw new Error('Smile ID integration is pending; KYC mode must be unavailable or explicit mock.');
+  if(input.BRIDLE_KYC_TEST_TRADE_POLICY!==undefined&&!['true','false'].includes(input.BRIDLE_KYC_TEST_TRADE_POLICY))throw new Error('Invalid KYC test policy setting.');
+  const testTradePolicy=input.BRIDLE_KYC_TEST_TRADE_POLICY==='true',mockSecret=input.BRIDLE_KYC_MOCK_CALLBACK_SECRET;
+  if(kycMode==='mock'&&(environment!=='mock'||!databaseUrl||!otpPepper||!mockSecret||mockSecret.length<32))throw new Error('Mock KYC requires a mock database, pepper and private fixture callback secret.');
+  if(testTradePolicy&&kycMode!=='mock')throw new Error('Test trade policy is available only with mock KYC.');
+  const kyc:Config['kyc']={mode:kycMode,mockSecret:kycMode==='mock'?mockSecret:undefined,testTradePolicy};
+  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {

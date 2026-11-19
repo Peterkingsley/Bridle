@@ -1,5 +1,11 @@
 # Bridle design map
 
+## Module 05 verification entry — 19 November 2026
+
+The current dark/light verification entry (`47:58054`, `47:58527`) was inspected in the open desktop file through the existing read-only local plugin. Its title, introduction, preparation card and Back to Home action are implemented in `kyc/VerificationFlow.tsx`. The ID artwork uses the original `auth-onboarding.js` path and colors from the actual entry layers. No Figma MCP or generated artwork was used. The signup identity popup remains in place.
+
+Lifecycle status panels are proposed extensions for review: the current Figma prototype contains only the popup and preparation entry, not a complete provider capture/status flow. Smile ID's account and policies are pending, so no country/document choices, consent text or capture screens were invented. Normal runtime shows unavailable; explicit fixture previews cover the remaining states. Both themes and a 320-pixel viewport were visually checked. See [the KYC handoff](kyc.md) for evidence and integration boundaries.
+
 ## Home without Live Rates — 19 November 2026
 
 Peter requested removing all Live Rates from Home to give the volume card more space. The open Figma desktop file was updated first, using the local development plugin on his PC, without Figma MCP or a remote Figma API. All ten Home variants now have no visible Live Rates heading or coin rail, including dark/light, after purchase/sale, new account and identity-prompt variants. The former rate layers remain hidden and editable in the source.
