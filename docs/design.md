@@ -1,5 +1,19 @@
 # Bridle design map
 
+## Home without Live Rates — 19 November 2026
+
+Peter requested removing all Live Rates from Home to give the volume card more space. The open Figma desktop file was updated first, using the local development plugin on his PC, without Figma MCP or a remote Figma API. All ten Home variants now have no visible Live Rates heading or coin rail, including dark/light, after purchase/sale, new account and identity-prompt variants. The former rate layers remain hidden and editable in the source.
+
+The volume stack is now 198 units high, with a 154-unit front surface, retaining its original notched geometry and gradients. The bank button and level label move up 44 units. The six standard Home variants have 703-unit content, an 80-unit Buy/Sell row at y=276 and the calculator at y=374 within the content container. The four new-account/identity-prompt variants retain their existing verification content and calculator at y=456. The Light Home weekly-growth badge was also aligned to the dark design at x=242, y=47 within the front surface.
+
+The app mirrors this shorter card in both themes. Complete KYC remains in the footer for unverified accounts and opens the identity entry screen. The calculator still supports both cryptocurrency and fiat selectors, plus buy/sell modes. Account values remain dynamic. The original front-surface layers were re-exported at approximately 3×; no generated artwork was introduced.
+
+The updated desktop file is saved at `work/home-no-live-rates/Bridle-no-live-rates-2026-11-19.fig` in the parent task workspace. Figma displayed a reconnect notice, so cloud synchronization is not verified. Source SHA-256: `f4c81c4129cd613a6ca879f13b41380b050fd73999c7ad4307104e5f5d8ad238`. The [ten-screen verification](design/home-no-live-rates-verification.json) records the new measurements and zero visible rate layers; [Home measurements](design/home-measurements.json) now use this source.
+
+Validation: lint, mobile TypeScript and diff whitespace checks passed. Eleven browser checks passed for rate removal, desktop shortcut geometry, calculator controls, navigation, themes and the 320-pixel viewport, with no uncaught page errors. A separate intercepted unverified-account fixture checks the retained KYC button and identity navigation; these browser fixtures do not establish provider readiness. The native emulator was not rerun for this change. Evidence is saved under `work/home-no-live-rates`. The existing shared Icon DOM-prop warning and unavailable preview session endpoint are outside this visual change.
+
+The desktop reference checkpoint below records the earlier layout before rate removal.
+
 ## Desktop reference checkpoint — 19 November 2026
 
 At Peter's request, the current open Bridle Figma desktop file was inspected on his PC and saved through Figma's **Save local copy** command. No Figma MCP connector or remote Figma API was used for this checkpoint. The exported source is `work/design-fidelity/Bridle-desktop-2026-11-19.fig` in the parent task workspace. Its 84,493 layer records were indexed locally, including 1,250 top-level frames and states across authentication, security, settings, support, trading, banks, rewards and calculators. This is a complete structural index, not a claim that every frame has received a manual visual review.
@@ -36,7 +50,7 @@ Inter is shared by both themes. Theme tokens keep the design’s lime accent and
 
 Module 02 uses the latest local backup's welcome layers and source construction scripts. The welcome artwork is composed as native UI using the original coin files, with a single accessible description for each preview. The launch player adapts the existing seven-scene promotional sequence to a phone layout and supports Play, Pause, Replay and Open App. Its timing is 3.5 seconds per scene. Google and Apple entry marks are the same original files used in the Figma account-access screens.
 
-Coin artwork is stored locally under `apps/mobile/assets/coins` and mounted by `CoinMark.tsx` in the rate rail and crypto selectors.
+Coin artwork is stored locally under `apps/mobile/assets/coins` and mounted by `CoinMark.tsx` in onboarding artwork and crypto selectors.
 
 | Coin | Original source |
 | --- | --- |

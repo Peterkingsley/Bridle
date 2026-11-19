@@ -6,7 +6,6 @@ import { previewHome, type PreviewTheme, type AccountProfile } from '@bridle/dom
 import { useTheme } from './theme';
 import { Row } from './ui/core';
 import { Icon, type IconName } from './ui/Icon';
-import { CoinMark } from './ui/CoinMark';
 import { Overlay } from './ui/overlay';
 import { CalculatorPreview } from './CalculatorPreview';
 import { HomeLabel, HomeScale, HomeStroke, homeBox, homeDesign, useHomeScale } from './home-design';
@@ -69,14 +68,14 @@ export function Home({mode,onTheme,navigate,account,onIdentity}:{
 
 function VolumeCard({summary,mode,onBank,onIdentity}:{summary:HomeSummary;mode:PreviewTheme;onBank:()=>void;onIdentity?:()=>void}) {
   const theme=useTheme(),s=useHomeScale();
-  return <View style={{width:347*s,height:242*s}}>
+  return <View style={{width:347*s,height:198*s}}>
     <View style={homeBox(s,0,0,347,110)}>
       <Image accessible={false} source={mode==='dark'?tierDark:tierLight} contentFit="fill" style={homeBox(s,0,0,347,110)}/>
       <HomeLabel weight="bold" tone="onAccent" style={homeBox(s,15,14,160,16)}>{summary.tier}</HomeLabel>
       <HomeLabel weight="bold" fontSize={11} style={[homeBox(s,187,17,145,13),{color:'#222B0D',textAlign:'right'}]}>{summary.experience}</HomeLabel>
     </View>
-    <View style={homeBox(s,0,44,347,198)}>
-      <Image accessible={false} source={mode==='dark'?volumeDark:volumeLight} contentFit="fill" style={homeBox(s,0,0,347,198)}/>
+    <View style={homeBox(s,0,44,347,154)}>
+      <Image accessible={false} source={mode==='dark'?volumeDark:volumeLight} contentFit="fill" style={homeBox(s,0,0,347,154)}/>
       <HomeLabel weight="bold" tone="muted" style={homeBox(s,15,20,190,16)}>Total Volume</HomeLabel>
       <HomeLabel fontSize={34} lineHeight={41} weight="bold" adjustsFontSizeToFit minimumFontScale={0.65}
         style={homeBox(s,13,40,223,41)}>{summary.volume}</HomeLabel>
@@ -84,29 +83,14 @@ function VolumeCard({summary,mode,onBank,onIdentity}:{summary:HomeSummary;mode:P
         <HomeLabel fontSize={12} lineHeight={15} weight="bold" tone="tintInk">↗ {summary.growth}</HomeLabel>
         <HomeLabel fontSize={10} lineHeight={12} tone="muted">this week</HomeLabel>
       </View>
-      <HomeLabel fontSize={11} lineHeight={13} weight="bold" style={homeBox(s,14,91,180,13)}>Live Rates</HomeLabel>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Indicative sample cryptocurrency rates"
-        style={homeBox(s,14,111,319,33)} contentContainerStyle={{gap:7*s,paddingTop:s}}>
-        {previewHome.rates.map(item=><View key={item.symbol} style={{width:128*s,height:31*s,borderRadius:9*s,backgroundColor:mode==='dark'?'#24281E':theme.quiet}}>
-          <View style={[homeBox(s,5,6,19,19),{borderRadius:10*s,alignItems:'center',justifyContent:'center',backgroundColor:
-            ({BTC:'transparent',ETH:'#EBEDFA',BNB:'#0B0E11',SOL:'#111118',XRP:'#222632'} as Record<string,string>)[item.symbol]}]}>
-            <CoinMark coin={item.symbol} size={(({BTC:19,ETH:18.05,BNB:15.01,SOL:13.3,XRP:12.35} as Record<string,number>)[item.symbol]??19)*s}/>
-          </View>
-          <View style={homeBox(s,29,4.5,52,22)}>
-            <HomeLabel fontSize={8} lineHeight={10} weight="bold" tone="muted">{item.symbol}</HomeLabel>
-            <HomeLabel fontSize={10} lineHeight={12} weight="bold">{item.price}</HomeLabel>
-          </View>
-          <HomeLabel fontSize={8.5} lineHeight={10} tone="tintInk" weight="bold" style={[homeBox(s,86,10.5,38,10),{textAlign:'right'}]}>{item.change}</HomeLabel>
-        </View>)}
-      </ScrollView>
-      <HomeLabel fontSize={11} lineHeight={13} weight="bold" style={homeBox(s,15,170,150,13)}>{summary.level}</HomeLabel>
+      <HomeLabel fontSize={11} lineHeight={13} weight="bold" style={homeBox(s,15,126,150,13)}>{summary.level}</HomeLabel>
       {onIdentity&&<Pressable accessibilityRole="button" accessibilityLabel="Complete KYC" hitSlop={9} onPress={onIdentity}
-        style={({pressed})=>[homeBox(s,78,161,128,30),{backgroundColor:theme.accent,borderRadius:15*s,alignItems:'center',justifyContent:'center',opacity:pressed?0.8:1}]}>
+        style={({pressed})=>[homeBox(s,78,117,128,30),{backgroundColor:theme.accent,borderRadius:15*s,alignItems:'center',justifyContent:'center',opacity:pressed?0.8:1}]}>
         <HomeLabel fontSize={10.5} lineHeight={13} weight="bold" tone="onAccent">Complete KYC</HomeLabel>
       </Pressable>}
     </View>
     <Pressable accessibilityRole="button" accessibilityLabel="Bank Accounts" hitSlop={6} onPress={onBank}
-      style={({pressed})=>[homeBox(s,230,198,117,43),{backgroundColor:mode==='dark'?'#25271F':'#171A13',borderRadius:22*s,opacity:pressed?0.75:1}]}>
+      style={({pressed})=>[homeBox(s,230,154,117,43),{backgroundColor:mode==='dark'?'#25271F':'#171A13',borderRadius:22*s,opacity:pressed?0.75:1}]}>
       <View style={[homeBox(s,8,9,25,25),{backgroundColor:theme.accent,borderRadius:13*s,alignItems:'center',justifyContent:'center'}]}>
         <Icon name="bank" color={theme.onAccent} size={14*s}/>
       </View>

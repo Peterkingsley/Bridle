@@ -34,6 +34,8 @@ Copy `apps/mobile/.env.example` to `apps/mobile/.env` and uncomment the preview 
 
 See the [component map](docs/design.md) for the approved Figma references and coin artwork sources. The Home menu and shortcuts navigate to bounded route placeholders for the next modules.
 
+Latest visual checkpoint (19 November 2026): Live Rates were removed from all ten desktop Figma Home variants and the app. The volume card is 44 units shorter; the calculator, Buy/Sell actions and unverified-account Complete KYC entry remain available. The [design notes](docs/design.md) record the local Figma backup, verification evidence and remaining native/provider limitations.
+
 ## Checks and database
 
 ```sh

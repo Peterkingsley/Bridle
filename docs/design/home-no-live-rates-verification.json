@@ -1,0 +1,145 @@
+{
+  "sha256": "f4c81c4129cd613a6ca879f13b41380b050fd73999c7ad4307104e5f5d8ad238",
+  "homes": [
+    {
+      "id": "2:4",
+      "name": "Home",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 703,
+      "calculatorY": 374,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "2:2650",
+      "name": "Home · Light",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 703,
+      "calculatorY": 374,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "5:36266",
+      "name": "Home · After purchase",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 703,
+      "calculatorY": 374,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "5:37062",
+      "name": "Home · After sale",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 703,
+      "calculatorY": 374,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "5:38732",
+      "name": "Home · After purchase · Light",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 703,
+      "calculatorY": 374,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "5:39311",
+      "name": "Home · After sale · Light",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 703,
+      "calculatorY": 374,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "47:57754",
+      "name": "Home · New account",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 785,
+      "calculatorY": 456,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "47:57904",
+      "name": "Home · Verify your identity prompt",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 785,
+      "calculatorY": 456,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "47:58227",
+      "name": "Home · New account · Light",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 785,
+      "calculatorY": 456,
+      "growthXY": [
+        242,
+        47
+      ]
+    },
+    {
+      "id": "47:58377",
+      "name": "Home · Verify your identity prompt · Light",
+      "visibleRateLayers": 0,
+      "stackHeight": 198,
+      "frontHeight": 154,
+      "bankY": 154,
+      "bodyHeight": 785,
+      "calculatorY": 456,
+      "growthXY": [
+        242,
+        47
+      ]
+    }
+  ]
+}
