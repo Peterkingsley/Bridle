@@ -10,6 +10,7 @@ export interface Config {
   emailMode: 'mock' | 'resend';
   mockEmailCode?: string;
   google?:{webClientId:string;nativeClientIds:string[];testEmails:string[]};
+  apple?:{clientId:string;teamId:string;keyId:string;privateKeyPath:string;testEmails:string[]};
   resend?: { apiKey: string; from: string; templateId: string; recipients: string[];resetTemplateId?:string;secondFactorTemplateId?:string };
 }
 
@@ -63,7 +64,18 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
       !testEmails.every(value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))throw new Error('Google sandbox sign-in needs a database, pepper, client IDs and test-email allowlist.');
     google={webClientId,nativeClientIds,testEmails};
   }
-  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google };
+  let apple:Config['apple'];
+  if(input.BRIDLE_APPLE_ENABLED!==undefined&&!['true','false'].includes(input.BRIDLE_APPLE_ENABLED))throw new Error('Invalid Apple enabled setting.');
+  if(input.BRIDLE_APPLE_ENABLED==='true'){
+    const clientId=input.BRIDLE_APPLE_CLIENT_ID??'',teamId=input.BRIDLE_APPLE_TEAM_ID??'',keyId=input.BRIDLE_APPLE_KEY_ID??'';
+    const privateKeyPath=input.BRIDLE_APPLE_PRIVATE_KEY_PATH??'';
+    const testEmails=(input.BRIDLE_APPLE_TEST_EMAILS??'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+    if(environment!=='sandbox'||!databaseUrl||!otpPepper||!/^([A-Za-z0-9-]+\.)+[A-Za-z0-9-]+$/.test(clientId)||
+      !/^[A-Z0-9]{10}$/.test(teamId)||!/^[A-Z0-9]{10}$/.test(keyId)||!privateKeyPath||!testEmails.length||
+      !testEmails.every(value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))throw new Error('Apple sandbox sign-in needs a database, pepper, client/team/key IDs, private key path and test-email allowlist.');
+    apple={clientId,teamId,keyId,privateKeyPath,testEmails};
+  }
+  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {

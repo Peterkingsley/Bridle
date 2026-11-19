@@ -7,7 +7,8 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.bridle.app.sandbox"
+      "bundleIdentifier": "com.bridle.app.sandbox",
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.bridle.app.sandbox",
@@ -18,6 +19,7 @@
     },
     "plugins": [
       "expo-secure-store",
+      "expo-apple-authentication",
       ["react-native-nitro-google-signin",{
         "iosUrlScheme":"com.googleusercontent.apps.710288897217-f3jl83m8b50bnrkk9aits8q19lfjgfjl"
       }],

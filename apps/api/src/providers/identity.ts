@@ -5,8 +5,8 @@ export interface VerifiedIdentity {
   provider:IdentityProvider;subject:string;email:string;emailVerified:boolean;fullName?:string;privateRelay?:boolean;
 }
 export interface IdentityAdapter {
-  authorization(input:{state:string;nonce:string;codeChallenge:string}):{authorizationUrl:string;redirectUri:string;credentialType?:'id_token'|'authorization_code'};
-  exchange(input:{code?:string;idToken?:string;nonce:string;codeVerifier:string}):Promise<VerifiedIdentity>;
+  authorization(input:{state:string;nonce:string;codeChallenge:string}):{authorizationUrl:string;redirectUri:string;credentialType?:'id_token'|'authorization_code'|'apple_native'};
+  exchange(input:{code?:string;idToken?:string;nonce:string;codeVerifier:string;fullName?:string}):Promise<VerifiedIdentity>;
 }
 
 // Explicitly injected by tests. This adapter is never enabled by sandbox config.

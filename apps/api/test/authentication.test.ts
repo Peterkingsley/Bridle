@@ -13,8 +13,9 @@ import { createSocialAuthentication } from '../src/auth/social.js';
 import { createMockEmail } from '../src/providers/email.js';
 import { createMockIdentity } from '../src/providers/identity.js';
 import type { Result } from '../src/auth/shared.js';
-import { createLocalJWKSet,exportJWK,generateKeyPair,SignJWT } from 'jose';
+import { createLocalJWKSet,exportJWK,exportPKCS8,generateKeyPair,SignJWT } from 'jose';
 import { createGoogleIdentity } from '../src/providers/google.js';
+import { createAppleIdentity } from '../src/providers/apple.js';
 
 const connectionString=process.env.BRIDLE_TEST_DATABASE_URL;
 const database={skip:!connectionString&&'Set BRIDLE_TEST_DATABASE_URL to a migrated test database.'};
@@ -262,5 +263,58 @@ test('signed Google ID tokens pass the bound native route, prevent replay and ho
     const swapped=await begin();
     const wrongNonce={...await payload(swapped),idToken:body.idToken};
     assert.equal((await app.inject({method:'POST',url:'/v1/auth/social/complete',payload:wrongNonce})).json().error.code,'INVALID_CALLBACK');
+  }finally{await app.close();await h.app.close();await h.pool.end();}
+});
+
+test('signed Apple credentials bind the native route, preserve returning names, reject linking and enforce second steps',database,async()=>{
+  const h=await harness(),appleKey=await generateKeyPair('RS256'),clientKey=await generateKeyPair('ES256',{extractable:true});
+  const jwk=await exportJWK(appleKey.publicKey),email=h.person().email,existing=await h.account();
+  const clientId='com.bridle.app.sandbox';let exchangeToken='';
+  const adapter=await createAppleIdentity({clientId,teamId:'ABCDEFGHIJ',keyId:'1234567890',
+    privateKey:await exportPKCS8(clientKey.privateKey),testEmails:[email,existing.input.email],now:h.now,
+    keys:createLocalJWKSet({keys:[{...jwk,kid:'local-apple-fixture',alg:'RS256'}]}),
+    fetcher:async()=>new Response(JSON.stringify({id_token:exchangeToken}),{status:200})});
+  const social=createSocialAuthentication(h.pool,{environment:h.environment,pepper:h.pepper,challenges:h.challenges,now:h.now,adapters:{apple:adapter}});
+  const app=createApp(readConfig({BRIDLE_ENV:h.environment,BRIDLE_WEB_ORIGIN:'http://localhost:8083'}),
+    {social,auth:h.auth,sessions:createStoredSessions(h.pool,h.environment)});
+  const verifier=randomBytes(48).toString('base64url'),codeChallenge=createHash('sha256').update(verifier).digest('base64url');
+  async function begin(){
+    const response=await app.inject({method:'POST',url:'/v1/auth/social/start',payload:{provider:'apple',intent:'login',codeChallenge}});
+    assert.equal(response.statusCode,200);assert.equal(response.json().credentialType,'apple_native');
+    return response.json() as {challengeToken:string;state:string;nonce:string};
+  }
+  async function payload(pending:Awaited<ReturnType<typeof begin>>,address=email,subject='apple-'+email){
+    const iat=Math.floor(h.now()/1000);
+    const token=await new SignJWT({email:address,email_verified:'true',is_private_email:'true',nonce:pending.nonce})
+      .setIssuer('https://appleid.apple.com').setAudience(clientId).setSubject(subject).setIssuedAt(iat).setExpirationTime(iat+600)
+      .setProtectedHeader({alg:'RS256',kid:'local-apple-fixture'}).sign(appleKey.privateKey);
+    exchangeToken=token;
+    return {provider:'apple',challengeToken:pending.challengeToken,state:pending.state,idToken:token,code:'apple-code',codeVerifier:verifier};
+  }
+  try{
+    assert.deepEqual((await app.inject('/v1/auth/providers')).json(),{google:false,apple:true});
+    const first=await begin(),body={...await payload(first),fullName:'Apple First Name'};
+    const submit=(value:object)=>app.inject({method:'POST',url:'/v1/auth/social/complete',payload:value});
+    assert.equal((await submit({...body,codeVerifier:'x'.repeat(64)})).json().error.code,'INVALID_CALLBACK');
+    assert.equal((await submit({...body,state:'d'.repeat(64)})).json().error.code,'INVALID_CALLBACK');
+    const response=await submit(body);assert.equal(response.statusCode,200);const account=response.json().account;
+    assert.equal(account.newAccount,true);assert.equal(account.fullName,'Apple First Name');assert.ok(account.sessionToken);
+    assert.equal((await submit(body)).json().error.code,'INVALID_CALLBACK');
+    const stored=(await h.pool.query('SELECT private_relay,email FROM bridle.auth_identities WHERE environment=$1 AND user_id=$2',[h.environment,account.userId])).rows[0];
+    assert.equal(stored.private_relay,true);assert.equal(stored.email,email);
+    const returning=await begin(),restored=await submit(await payload(returning));
+    assert.equal(restored.statusCode,200);assert.equal(restored.json().account.userId,account.userId);
+    assert.equal(restored.json().account.fullName,'Apple First Name');assert.equal(restored.json().account.newAccount,false);
+    const collision=await begin();
+    assert.equal((await submit(await payload(collision,existing.input.email,'another-apple-subject'))).json().error.code,'ACCOUNT_LINK_REQUIRED');
+    const swapped=await begin();
+    assert.equal((await submit({...await payload(swapped),idToken:body.idToken})).json().error.code,'INVALID_CALLBACK');
+    const canceled=await begin();await social.cancel(canceled.challengeToken);
+    assert.equal((await submit(await payload(canceled))).json().error.code,'INVALID_CALLBACK');
+    await h.pool.query('UPDATE bridle.auth_users SET second_factor_enabled=true WHERE environment=$1 AND id=$2',[h.environment,account.userId]);
+    const second=await begin(),gated=await submit(await payload(second));
+    assert.equal(gated.json().kind,'email_code');assert.equal(gated.json().account,undefined);
+    const verified=ok(await h.challenges.verify('login_second_factor',gated.json().pending.challengeToken,'123456'));
+    assert.ok('account' in verified);assert.equal(verified.account.userId,account.userId);
   }finally{await app.close();await h.app.close();await h.pool.end();}
 });

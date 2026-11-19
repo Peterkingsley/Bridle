@@ -23,10 +23,10 @@ export function createSocialAuthentication(pool:Pool,options:{environment:Enviro
       await pool.query('UPDATE bridle.auth_identity_requests SET consumed_at=$1 WHERE environment=$2 AND token_hash=$3 AND consumed_at IS NULL',
         [new Date(now()),environment,tokenHash(handle)]);
     },
-    async complete(input:{provider:IdentityProvider;challengeToken:string;state:string;code?:string;idToken?:string;codeVerifier:string;deviceLabel?:string},ip:string):Promise<Result<LoginResult>> {
+    async complete(input:{provider:IdentityProvider;challengeToken:string;state:string;code?:string;idToken?:string;codeVerifier:string;deviceLabel?:string;fullName?:string},ip:string):Promise<Result<LoginResult>> {
       const adapter=adapters[input.provider];
       if(!adapter)return fail('PROVIDER_UNAVAILABLE');
-      if(!!input.code===!!input.idToken)return fail('INVALID_CALLBACK');
+      if(input.provider==='apple'?(!input.code&&!input.idToken):(!!input.code===!!input.idToken))return fail('INVALID_CALLBACK');
       if(!await rateLimit(pool,environment,pepper,'identity:complete',ip,30,now()))return fail('RATE_LIMITED',3600);
       const request=await transaction(pool,async db=>{
         const row=(await db.query<{nonce:string;state:string;code_challenge:string;expires_at:Date;consumed_at:Date|null}>(
@@ -39,7 +39,8 @@ export function createSocialAuthentication(pool:Pool,options:{environment:Enviro
       });
       if(!request)return fail('INVALID_CALLBACK');
       let identity;
-      try{identity=await adapter.exchange({code:input.code,idToken:input.idToken,nonce:request.nonce,codeVerifier:input.codeVerifier});}
+      try{identity=await adapter.exchange({code:input.code,idToken:input.idToken,nonce:request.nonce,codeVerifier:input.codeVerifier,
+        fullName:input.provider==='apple'?input.fullName:undefined});}
       catch{return fail('INVALID_CALLBACK');}
       if(identity.provider!==input.provider||!identity.subject||identity.subject.length>255||identity.subject.includes('\0')||identity.emailVerified!==true||
         identity.email.length>254||identity.email.includes('\0')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identity.email))return fail('INVALID_CALLBACK');

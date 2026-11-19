@@ -19,9 +19,10 @@ export function socialRoutes(app:FastifyInstance,service?:SocialAuthentication,w
     if(!service)return sendAuth(request,reply,fail('PROVIDER_UNAVAILABLE'));
     await service.cancel(request.body.challengeToken);return reply.code(204).send();
   });
-  app.post<{Body:{provider:IdentityProvider;challengeToken:string;state:string;code?:string;idToken?:string;codeVerifier:string;deviceLabel?:string}}>('/v1/auth/social/complete',{schema:{body:{type:'object',additionalProperties:false,
-    required:['provider','challengeToken','state','codeVerifier'],oneOf:[{required:['code']},{required:['idToken']}],properties:{provider:providerSchema,challengeToken:tokenSchema,state:tokenSchema,
-      code:{type:'string',minLength:1,maxLength:4096},idToken:{type:'string',minLength:1,maxLength:8192},codeVerifier:{type:'string',pattern:'^[A-Za-z0-9._~-]{43,128}$'},deviceLabel:{type:'string',maxLength:80}}}}},async(request,reply)=>{
+  app.post<{Body:{provider:IdentityProvider;challengeToken:string;state:string;code?:string;idToken?:string;codeVerifier:string;deviceLabel?:string;fullName?:string}}>('/v1/auth/social/complete',{schema:{body:{type:'object',additionalProperties:false,
+    required:['provider','challengeToken','state','codeVerifier'],anyOf:[{required:['code']},{required:['idToken']}],properties:{provider:providerSchema,challengeToken:tokenSchema,state:tokenSchema,
+      code:{type:'string',minLength:1,maxLength:4096},idToken:{type:'string',minLength:1,maxLength:8192},codeVerifier:{type:'string',pattern:'^[A-Za-z0-9._~-]{43,128}$'},deviceLabel:{type:'string',maxLength:80},
+      fullName:{type:'string',minLength:1,maxLength:100}}}}},async(request,reply)=>{
     if(!service)return sendAuth(request,reply,fail('PROVIDER_UNAVAILABLE'));
     const result=await service.complete(request.body,request.ip);
     if(result.ok){

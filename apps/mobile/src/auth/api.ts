@@ -6,6 +6,8 @@ import { AccountError,createAccountClient } from './session-client';
 import * as Crypto from 'expo-crypto';
 import { nativeGoogleToken } from './google-sdk';
 import { runGoogleSignIn } from './google-flow';
+import { nativeAppleCredential } from './apple-sdk';
+import { runAppleSignIn } from './apple-flow';
 export {AccountError} from './session-client';
 
 const expiredListeners=new Set<()=>void>();
@@ -75,13 +77,15 @@ export async function signOut() {
 export async function signInWithProvider(provider:IdentityProvider,intent:'signup'|'login'='login'):Promise<LoginResult|null> {
   const enabled=await accountRequest<Record<IdentityProvider,boolean>>('/v1/auth/providers');
   if(!enabled[provider])throw new AccountError('PROVIDER_UNAVAILABLE',(provider==='google'?'Google':'Apple')+' sign-in isn’t set up yet. Use your email and password.');
-  if(provider!=='google')throw new AccountError('PROVIDER_UNAVAILABLE','This sign-in option is awaiting its app registration. Use your email and password.');
-  if(Platform.OS==='web'){await nativeGoogleToken('');return null;}
-  const result=await runGoogleSignIn({intent,deviceLabel:'Bridle '+Platform.OS,
+  if(provider==='apple'&&Platform.OS!=='ios'){await nativeAppleCredential({nonce:'',state:''});return null;}
+  if(provider==='google'&&Platform.OS==='web'){await nativeGoogleToken('');return null;}
+  const options={intent,deviceLabel:'Bridle '+Platform.OS,
     verifier:()=>Array.from(Crypto.getRandomBytes(48),value=>value.toString(16).padStart(2,'0')).join(''),
-    challenge:async verifier=>(await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256,verifier,{encoding:Crypto.CryptoEncoding.BASE64}))
+    challenge:async (verifier:string)=>(await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256,verifier,{encoding:Crypto.CryptoEncoding.BASE64}))
       .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,''),
-    token:nativeGoogleToken,request:accountRequest});
+    request:accountRequest};
+  const result=provider==='apple'?await runAppleSignIn({...options,credential:nativeAppleCredential})
+    :await runGoogleSignIn({...options,token:nativeGoogleToken});
   if(!result)return null;
   if(result.kind==='authenticated')return {kind:'authenticated',account:await acceptAccount(result.account)};
   await clearCredentials();

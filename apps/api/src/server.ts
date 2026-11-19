@@ -10,6 +10,7 @@ import { createAuthChallenges } from './auth/challenges.js';
 import { createAuthentication } from './auth/login.js';
 import { createSocialAuthentication } from './auth/social.js';
 import { createGoogleIdentity } from './providers/google.js';
+import { createAppleIdentity } from './providers/apple.js';
 
 try {
   const config = readConfig();
@@ -32,8 +33,9 @@ try {
   }):undefined;
   const auth=pool&&config.otpPepper&&challenges?createAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges}):undefined;
   const google=config.google?createGoogleIdentity(config.google):undefined;
+  const apple=config.apple?await createAppleIdentity({...config.apple,privateKey:await readFile(config.apple.privateKeyPath,'utf8')}):undefined;
   const social=pool&&config.otpPepper&&challenges?createSocialAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges,
-    adapters:google?{google}:{}}):undefined;
+    adapters:{...(google?{google}:{}),...(apple?{apple}:{})}}):undefined;
   const server = createApp(config, {
     orders:pool ? createOrderReader(pool) : undefined,
     sessions:pool ? createStoredSessions(pool,config.environment) : undefined,
