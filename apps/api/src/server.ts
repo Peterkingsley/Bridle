@@ -14,6 +14,8 @@ import { createGoogleIdentity } from './providers/google.js';
 import { createAppleIdentity } from './providers/apple.js';
 import { createMockVerification,unavailableVerification } from './providers/kyc.js';
 import { createVerification } from './kyc/service.js';
+import {createRates} from './rates/service.js';
+import {createReferenceReader} from './providers/reference-rates.js';
 
 try {
   const config = readConfig();
@@ -42,6 +44,7 @@ try {
   const verification=pool?createVerification(pool,{environment:config.environment,testTradePolicy:config.kyc.testTradePolicy,
     adapter:config.kyc.mode==='mock'?createMockVerification(config.kyc.mockSecret!):unavailableVerification}):undefined;
   const server = createApp(config, {
+    rates:createRates({...config.rates,reader:config.rates.mode==='reference'?createReferenceReader({assets:[...new Set(config.rates.pairs.map(p=>p.asset))],fiats:[...new Set(config.rates.pairs.map(p=>p.fiat))],apiKey:config.rates.apiKey}):undefined}),
     orders:pool ? createOrderReader(pool) : undefined,
     homeOverview:pool ? createHomeReader(pool) : undefined,
     sessions:pool ? createStoredSessions(pool,config.environment) : undefined,

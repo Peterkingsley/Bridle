@@ -1,5 +1,9 @@
 # Bridle design map
 
+## Module 07 calculator — 20 November 2026
+
+The saved editable source was parsed/rendered locally without Figma MCP/API. The current calculator sets have 720 variants per theme; eight representative views are recorded in [the bounded source summary](design/module-07-source.json). The fixed 347 × 329 calculator and its inline crypto/fiat/amount picker layouts reuse current Inter typography, theme tokens and official coin artwork. Buy/Sell moves the crypto picker between You get and You send while preserving supported pairs. Editable amount input supplements the prototype preset view. Source attribution, refresh/examples utilities and runtime loading/error/stale/expired messages are additions below the fixed card; they are not described as existing Figma states. See [rates implementation](rates-calculator.md) and [app evidence](verification/module-07-ui/README.md).
+
 ## Module 06 Home/menu implementation — 19 November 2026
 
 The latest saved editable desktop source was read and rendered locally without Figma MCP/API. The bounded [source inspection](design/module-06-source.json) records ten Home variants, six menu overlays, their current prototype destinations and notification preference frame names. Desktop inspection shortcuts were unresponsive during this module, so no new cloud synchronization or desktop design edit is claimed. The source hash matches the approved KYC backup below.

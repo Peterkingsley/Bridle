@@ -1,0 +1,1034 @@
+{
+  "source": "work/module-05/Bridle-KYC-approved-2026-11-19.fig",
+  "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020",
+  "sets": [
+    {
+      "id": "74:28818",
+      "name": "Rate calculator · Dark",
+      "count": 90
+    },
+    {
+      "id": "74:32119",
+      "name": "Rate calculator · Light",
+      "count": 90
+    },
+    {
+      "id": "95:73722",
+      "name": "Rate calculator · Dark",
+      "count": 720
+    },
+    {
+      "id": "97:110633",
+      "name": "Rate calculator · Light",
+      "count": 720
+    }
+  ],
+  "selected": [
+    {
+      "name": "dark-calculator",
+      "id": "95:41652",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable calculator artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Edit example amount",
+          "type": "FRAME",
+          "size": {
+            "x": 211,
+            "y": 48
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 181
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Amount"
+          ]
+        },
+        {
+          "name": "Choose cryptocurrency · USDT",
+          "type": "FRAME",
+          "size": {
+            "x": 106,
+            "y": 48
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 226,
+            "m10": 0,
+            "m11": 1,
+            "m12": 181
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Crypto"
+          ]
+        },
+        {
+          "name": "Choose local currency · NGN",
+          "type": "FRAME",
+          "size": {
+            "x": 106,
+            "y": 48
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 226,
+            "m10": 0,
+            "m11": 1,
+            "m12": 276
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Currency"
+          ]
+        },
+        {
+          "name": "Buy rate",
+          "type": "FRAME",
+          "size": {
+            "x": 75,
+            "y": 30
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 255,
+            "m10": 0,
+            "m11": 1,
+            "m12": 126
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Buy, Preset=2, View=Calculator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dark-crypto",
+      "id": "95:41874",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable crypto artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Close picker",
+          "type": "FRAME",
+          "size": {
+            "x": 44,
+            "y": 44
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 290,
+            "m10": 0,
+            "m11": 1,
+            "m12": 8
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select USDT",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 69
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select BTC",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 110
+          },
+          "actions": [
+            "Currency=NGN, Crypto=BTC, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select ETH",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 151
+          },
+          "actions": [
+            "Currency=NGN, Crypto=ETH, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select BNB",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 192
+          },
+          "actions": [
+            "Currency=NGN, Crypto=BNB, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select SOL",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 233
+          },
+          "actions": [
+            "Currency=NGN, Crypto=SOL, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select XRP",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 274
+          },
+          "actions": [
+            "Currency=NGN, Crypto=XRP, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dark-currency",
+      "id": "95:41937",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable currency artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Close picker",
+          "type": "FRAME",
+          "size": {
+            "x": 44,
+            "y": 44
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 290,
+            "m10": 0,
+            "m11": 1,
+            "m12": 8
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select NGN",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 73
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select ZAR",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 121
+          },
+          "actions": [
+            "Currency=ZAR, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select KES",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 169
+          },
+          "actions": [
+            "Currency=KES, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select GHS",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 217
+          },
+          "actions": [
+            "Currency=GHS, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select UGX",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 265
+          },
+          "actions": [
+            "Currency=UGX, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dark-amount",
+      "id": "95:41985",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable amount artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Close picker",
+          "type": "FRAME",
+          "size": {
+            "x": 44,
+            "y": 44
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 290,
+            "m10": 0,
+            "m11": 1,
+            "m12": 8
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select example 1",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 51
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 79
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=1, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select example 2",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 51
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 138
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select example 3",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 51
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 197
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=3, View=Calculator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light-calculator",
+      "id": "95:78563",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable calculator artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Edit example amount",
+          "type": "FRAME",
+          "size": {
+            "x": 211,
+            "y": 48
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 181
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Amount"
+          ]
+        },
+        {
+          "name": "Choose cryptocurrency · USDT",
+          "type": "FRAME",
+          "size": {
+            "x": 106,
+            "y": 48
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 226,
+            "m10": 0,
+            "m11": 1,
+            "m12": 181
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Crypto"
+          ]
+        },
+        {
+          "name": "Choose local currency · NGN",
+          "type": "FRAME",
+          "size": {
+            "x": 106,
+            "y": 48
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 226,
+            "m10": 0,
+            "m11": 1,
+            "m12": 276
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Currency"
+          ]
+        },
+        {
+          "name": "Buy rate",
+          "type": "FRAME",
+          "size": {
+            "x": 75,
+            "y": 30
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 255,
+            "m10": 0,
+            "m11": 1,
+            "m12": 126
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Buy, Preset=2, View=Calculator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light-crypto",
+      "id": "95:78785",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable crypto artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Close picker",
+          "type": "FRAME",
+          "size": {
+            "x": 44,
+            "y": 44
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 290,
+            "m10": 0,
+            "m11": 1,
+            "m12": 8
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select USDT",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 69
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select BTC",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 110
+          },
+          "actions": [
+            "Currency=NGN, Crypto=BTC, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select ETH",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 151
+          },
+          "actions": [
+            "Currency=NGN, Crypto=ETH, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select BNB",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 192
+          },
+          "actions": [
+            "Currency=NGN, Crypto=BNB, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select SOL",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 233
+          },
+          "actions": [
+            "Currency=NGN, Crypto=SOL, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select XRP",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 36
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 274
+          },
+          "actions": [
+            "Currency=NGN, Crypto=XRP, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light-currency",
+      "id": "95:78848",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable currency artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Close picker",
+          "type": "FRAME",
+          "size": {
+            "x": 44,
+            "y": 44
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 290,
+            "m10": 0,
+            "m11": 1,
+            "m12": 8
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select NGN",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 73
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select ZAR",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 121
+          },
+          "actions": [
+            "Currency=ZAR, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select KES",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 169
+          },
+          "actions": [
+            "Currency=KES, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select GHS",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 217
+          },
+          "actions": [
+            "Currency=GHS, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select UGX",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 43
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 265
+          },
+          "actions": [
+            "Currency=UGX, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light-amount",
+      "id": "95:78896",
+      "size": {
+        "x": 347,
+        "y": 329
+      },
+      "children": [
+        {
+          "name": "Editable amount artwork",
+          "type": "INSTANCE",
+          "size": {
+            "x": 347,
+            "y": 329
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        {
+          "name": "Close picker",
+          "type": "FRAME",
+          "size": {
+            "x": 44,
+            "y": 44
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 290,
+            "m10": 0,
+            "m11": 1,
+            "m12": 8
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select example 1",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 51
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 79
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=1, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select example 2",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 51
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 138
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=2, View=Calculator"
+          ]
+        },
+        {
+          "name": "Select example 3",
+          "type": "FRAME",
+          "size": {
+            "x": 317,
+            "y": 51
+          },
+          "transform": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 15,
+            "m10": 0,
+            "m11": 1,
+            "m12": 197
+          },
+          "actions": [
+            "Currency=NGN, Crypto=USDT, Mode=Sell, Preset=3, View=Calculator"
+          ]
+        }
+      ]
+    }
+  ]
+}

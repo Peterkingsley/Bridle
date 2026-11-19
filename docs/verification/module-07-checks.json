@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-20",
+  "apiTestsPerEnvironment": 43,
+  "mobileTestsPerEnvironment": 21,
+  "environments": ["mock", "sandbox"],
+  "failures": 0,
+  "skips": 0,
+  "browser": {"fixtureCheckGroups": 20, "pairSideCombinationsIncluded": 60, "uncaughtErrors": 0, "actualReferenceAppChecks": 4},
+  "actualReferenceHttp": {"pairs": 30, "sideChecks": 60, "tradable": false, "credentialsRequired": false},
+  "source": {"path": "work/module-05/Bridle-KYC-approved-2026-11-19.fig", "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020", "access": "local editable backup, no Figma MCP/API", "currentVariantsPerTheme": 720, "representativeViewsRendered": 8},
+  "checks": {"lint": "passed", "workspaceTypecheck": "passed", "apiBuild": "passed", "androidIosWebJavaScriptExports": "passed with max-workers 1", "newMigrations": 0, "newDependencies": 0},
+  "runtime": {"api": "sandbox on 3000 with reference calculator mode", "metro": "normal non-preview on 8081", "webReviewOrigin": "http://localhost:8081", "testDatabase55424": "stopped"},
+  "limitations": ["No signed native installation or fresh device keyboard/back/screen-reader acceptance", "UI evidence uses fixtures; real-source checks are separate and do not persist market prices", "Keyless sources are a development reference integration, not production licensing or a trading service", "Executable fee/spread, precision, limits, networks and provider approval remain pending", "Display/rounding/cache/staleness policies are provisional", "Pre-existing shared Icon web warning and intentional 503 resource errors remain separately recorded"],
+  "evidence": {"database": "work/module-07/database-check.log", "exports": "work/module-07/export-final.log", "screenshots": "docs/verification/module-07-ui", "source": "docs/design/module-07-source.json"}
+}

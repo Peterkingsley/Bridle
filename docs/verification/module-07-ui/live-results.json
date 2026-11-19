@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-19T23:34:36.268Z",
+  "mode": "reference",
+  "assets": [
+    "USDT",
+    "BTC",
+    "ETH",
+    "BNB",
+    "SOL",
+    "XRP"
+  ],
+  "currencies": [
+    "NGN",
+    "ZAR",
+    "KES",
+    "GHS",
+    "UGX"
+  ],
+  "pairs": 30,
+  "sideChecks": 60,
+  "tradable": false,
+  "origins": [
+    "api.coingecko.com",
+    "api.frankfurter.dev"
+  ],
+  "credentialsRequired": false,
+  "persistedMarketPrices": false
+}

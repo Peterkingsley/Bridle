@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-11-19T23:44:26.437Z",
+  "ratesIntercepted": false,
+  "accountIdentity": "test fixture",
+  "checks": [
+    "working app reads actual local reference API, with no rates interception",
+    "source attribution and dates appear without sample pricing",
+    "all six existing official SVG assets load in the measured 24×24 picker slots",
+    "actual reference API supports changing fiat to ZAR"
+  ],
+  "assets": [
+    {
+      "code": "USDT",
+      "bytes": 1147
+    },
+    {
+      "code": "BTC",
+      "bytes": 1812
+    },
+    {
+      "code": "ETH",
+      "bytes": 472
+    },
+    {
+      "code": "BNB",
+      "bytes": 1071
+    },
+    {
+      "code": "SOL",
+      "bytes": 1640
+    },
+    {
+      "code": "XRP",
+      "bytes": 544
+    }
+  ],
+  "images": [
+    {
+      "width": 24,
+      "height": 24
+    },
+    {
+      "width": 24,
+      "height": 24
+    },
+    {
+      "width": 24,
+      "height": 24
+    },
+    {
+      "width": 24,
+      "height": 24
+    },
+    {
+      "width": 24,
+      "height": 24
+    },
+    {
+      "width": 24,
+      "height": 24
+    }
+  ],
+  "errors": [],
+  "persistedMarketPrices": false
+}

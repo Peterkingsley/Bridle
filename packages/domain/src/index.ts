@@ -3,6 +3,7 @@ export type * from './trade.js';
 export type * from './registration.js';
 export type * from './kyc.js';
 export type * from './home.js';
+export type * from './rates.js';
 import type { VerificationState,VerificationMode,TradeEligibility,VerificationStartRestriction } from './kyc.js';
 export type PreviewTheme = 'dark' | 'light';
 export type PreviewState = 'active' | 'loading' | 'empty' | 'error' | 'disabled';
@@ -125,4 +126,30 @@ export function verificationEligibility(state:VerificationState,mode:Verificatio
 }
 export function canApplyVerificationEvent(current:VerificationState,next:VerificationState):boolean {
   return (current==='started'||current==='pending')&&['pending','verified','needs_action','rejected'].includes(next);
+}
+
+// Decimal string arithmetic: no binary floating point or early price rounding.
+// These bounds protect input size, not executable trade limits (still pending).
+export function decimalParts(value:string):{integer:bigint;scale:number} {
+  if(!/^(0|[1-9][0-9]{0,59})(?:\.[0-9]{1,36})?$/.test(value))throw RangeError('Enter a plain positive decimal.');
+  const [whole,fraction='']=value.split('.');return {integer:BigInt(whole!+fraction),scale:fraction.length};
+}
+export function decimalString(integer:bigint,scale:number):string {
+  const padded=integer.toString().padStart(scale+1,'0');
+  return scale?(padded.slice(0,-scale)+'.'+padded.slice(-scale)).replace(/\.?0+$/,''):padded;
+}
+export function multiplyDecimal(left:string,right:string):string {
+  const a=decimalParts(left),b=decimalParts(right);return decimalString(a.integer*b.integer,a.scale+b.scale);
+}
+export function estimateAmount(amount:string,price:string,side:'buy'|'sell',inputScale:number,outputScale:number):string {
+  if(!/^(0|[1-9][0-9]{0,29})(?:\.[0-9]{1,18})?$/.test(amount))throw RangeError('Enter a plain decimal with at most 30 whole digits.');
+  const a=decimalParts(amount),p=decimalParts(price);
+  if(a.scale>inputScale||p.integer===0n||!Number.isInteger(outputScale)||outputScale<0||outputScale>18)throw RangeError('Check the amount precision.');
+  // Provisional indicative policy: truncate the receive amount, never round up.
+  const value=side==='sell'?a.integer*p.integer*10n**BigInt(outputScale)/(10n**BigInt(a.scale+p.scale)):
+    a.integer*10n**BigInt(p.scale+outputScale)/(p.integer*10n**BigInt(a.scale));
+  return decimalString(value,outputScale);
+}
+export function formatDecimal(value:string):string {
+  const [whole,fraction]=value.split('.');return whole!.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(fraction?'.'+fraction:'');
 }

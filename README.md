@@ -4,13 +4,15 @@ iOS and Android app foundation for the Bridle crypto–fiat exchange. The first 
 
 ## Start locally
 
-Module 06 Home, Menu and Navigation is implemented: an owner-scoped Home read, honest loading/empty/unavailable states, the current menu, all gateway destinations, theme persistence and overlay/return focus. Live Rates remain removed. Unknown USD valuations and rewards totals are shown as unavailable; sample values exist only in explicit preview. See the [Home/navigation checkpoint](docs/home-navigation.md). The next module is 07, Rates and Calculator.
+Module 07's calculator and reference-data integration are implemented: precise decimal estimates, editable amounts and presets, compatible crypto/fiat selection, both modes and source-age/error states. Local development uses free keyless CoinGecko crypto data with Frankfurter fiat references; no payment or API key is required. These are non-executable references, with actual fees/spreads and production licensing still pending. See the [rates checkpoint](docs/rates-calculator.md). Next is Module 08, Bank Accounts and Account Verification.
 
-Module 05's verification UI, explicit lifecycle fixtures and backend trade-eligibility guard are implemented. Smile ID is selected, but the founder's account/KYB and country, consent, retention and review policies are pending. Normal runtime keeps verification unavailable and trading blocked; no real IDs are collected. Apply migration `0004_identity_verification.sql` before running the updated API. See the [KYC checkpoint and provider handoff](docs/kyc.md).
+Module 06 Home, Menu and Navigation is implemented: an owner-scoped Home read, honest loading/empty/unavailable states, the current menu, all gateway destinations, theme persistence and overlay/return focus. Live Rates remain removed. Unknown USD valuations and rewards totals are shown as unavailable; sample Home values exist only in explicit preview. See the [Home/navigation checkpoint](docs/home-navigation.md).
+
+Module 05's verification UI, explicit lifecycle fixtures and backend trade-eligibility guard are implemented. Smile ID is selected, but the founder's account/KYB, final country/product and privacy details, and named review staff remain pending. Normal runtime keeps verification unavailable and trading blocked; no real IDs are collected. Apply migration `0004_identity_verification.sql` before running the updated API. See the [KYC checkpoint and provider handoff](docs/kyc.md).
 
 Latest Module 05 checkpoint: Peter approved eligibility rules, reviewer role structure and the seven UI states with the pending wording change on 19 November 2026; privacy is approved for implementation planning only. The [policy and prompts 05C–05F](docs/kyc-policy-review.md) and [approval record](docs/verification/module-05-approvals.json) preserve the scope. The pending copy is applied in Figma and app; persisted fixture attempt limits are implemented. Apply migration `0005_kyc_attempt_limits.sql`. Real provider setup, legal/controller/country details, named staff and privacy/review services remain unfinished; verification and trading stay unavailable in normal runtime.
 
-Use Node.js 22.13 or newer and npm. The app and API run with deterministic sample data.
+Use Node.js 22.13 or newer and npm. Financial providers remain mock/disabled; calculator references are configured separately and samples stay labelled.
 
 ```sh
 npm ci

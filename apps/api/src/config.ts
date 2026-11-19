@@ -1,8 +1,11 @@
+import {configuredPairs} from './rates/catalog.js';
+import type {CalculatorPair,RateMode} from '@bridle/domain';
 type RuntimeEnvironment = 'mock' | 'sandbox';
 
 export interface Config {
   environment: RuntimeEnvironment;
   providerMode: 'mock';
+  rates:{mode:RateMode;pairs:CalculatorPair[];apiKey?:string};
   port: number;
   databaseUrl?: string;
   webOrigin?: string;
@@ -83,7 +86,11 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
   if(kycMode==='mock'&&(environment!=='mock'||!databaseUrl||!otpPepper||!mockSecret||mockSecret.length<32))throw new Error('Mock KYC requires a mock database, pepper and private fixture callback secret.');
   if(testTradePolicy&&kycMode!=='mock')throw new Error('Test trade policy is available only with mock KYC.');
   const kyc:Config['kyc']={mode:kycMode,mockSecret:kycMode==='mock'?mockSecret:undefined,testTradePolicy};
-  return { environment,providerMode:'mock',port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc };
+  const ratesMode=input.BRIDLE_RATES_MODE??'unavailable';
+  if(!['mock','reference','unavailable'].includes(ratesMode))throw Error('Invalid indicative rates mode.');
+  const rates:Config['rates']={mode:ratesMode as RateMode,pairs:configuredPairs(input.BRIDLE_RATE_PAIRS),apiKey:input.COINGECKO_DEMO_API_KEY||undefined};
+  if(rates.apiKey&&ratesMode!=='reference')throw Error('A market-data key needs reference rates mode.');
+  return { environment,providerMode:'mock',rates,port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {
