@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHmac,randomBytes,randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import { Pool } from 'pg';
-import { tradeActions,verificationEligibility,type VerificationSummary,type VerificationState } from '@bridle/domain';
+import { approvedKycPolicy,tradeActions,verificationEligibility,verificationStartRestriction,type VerificationSummary,type VerificationState } from '@bridle/domain';
 import { createVerification,VerificationError } from '../src/kyc/service.js';
 import { createMockVerification,unavailableVerification } from '../src/providers/kyc.js';
 import { createApp } from '../src/app.js';
@@ -103,11 +103,13 @@ test('expired, canceled and superseded sessions never grant access; review/rejec
     const first=(await h.request('/v1/kyc/sessions')).json<VerificationSummary>().session!.id;
     await h.request('/v1/kyc/sessions/'+first+'/cancel');
     assert.equal((await h.deliver(h.event(first,'verified',1))).json().applied,false);
+    h.advance(60000);
     const second=(await h.request('/v1/kyc/sessions')).json<VerificationSummary>().session!.id;
     h.advance(600001);assert.equal((await h.service.status(h.first.userId)).state,'needs_action');
     assert.equal((await h.deliver(h.event(second,'verified',1))).json().applied,false);
     const third=(await h.request('/v1/kyc/sessions')).json<VerificationSummary>().session!.id;
     await h.deliver(h.event(third,'needs_action',1));
+    h.advance(60000);
     const fourth=(await h.request('/v1/kyc/sessions')).json<VerificationSummary>().session!.id;
     assert.equal((await h.deliver(h.event(third,'verified',2))).json().applied,false);
     await h.deliver(h.event(fourth,'rejected',1));
@@ -115,6 +117,74 @@ test('expired, canceled and superseded sessions never grant access; review/rejec
     assert.equal((await h.request('/v1/kyc/sessions')).statusCode,409);
     assert.equal((await h.deliver(h.event(fourth,'verified',2))).json().applied,false);
     assert.equal((await h.service.status(h.first.userId)).eligibility.allowed,false);
+  }finally{await h.close();}
+});
+
+test('approved retry windows use exact rolling boundaries and the latest applicable restriction',()=>{
+  const at=2000000000000,p=approvedKycPolicy;
+  assert.equal(verificationStartRestriction([{issuedAt:at-p.sessionCooldownMs}],at),undefined);
+  assert.equal(verificationStartRestriction([{issuedAt:at-1000}],at)?.reason,'session_cooldown');
+  const attempts=[0,1,2].map(i=>({issuedAt:at-100000-i,submittedAt:at-100000-i}));
+  assert.equal(verificationStartRestriction(attempts,at)?.retryAt,new Date(at-100002+p.submissionWindowMs).toISOString());
+  assert.equal(verificationStartRestriction(attempts,at-100002+p.submissionWindowMs),undefined);
+});
+
+test('completed submissions persist once, reject a fourth attempt and reopen at the rolling boundary',database,async()=>{
+  const h=await harness();try{
+    let firstSubmitted=0;
+    for(let i=0;i<3;i++){
+      const started=await h.request('/v1/kyc/sessions');assert.equal(started.statusCode,200);
+      const id=started.json<VerificationSummary>().session!.id;
+      const responses=await Promise.all([h.request('/v1/kyc/sessions/'+id+'/submit'),h.request('/v1/kyc/sessions/'+id+'/submit')]);
+      assert.ok(responses.every(r=>r.statusCode===200));
+      const saved=(await h.pool.query('SELECT submitted_at FROM bridle.kyc_sessions WHERE environment=$1 AND id=$2',[h.environment,id])).rows[0].submitted_at as Date;
+      if(i===0)firstSubmitted=saved.getTime();
+      await h.deliver(h.event(id,'needs_action',1));
+      const again=(await h.pool.query('SELECT submitted_at FROM bridle.kyc_sessions WHERE environment=$1 AND id=$2',[h.environment,id])).rows[0].submitted_at as Date;
+      assert.equal(again.getTime(),saved.getTime());h.advance(60000);
+    }
+    const current=await h.service.status(h.first.userId);assert.equal(current.canStart,false);
+    assert.equal(current.startRestriction?.reason,'submission_limit');
+    assert.equal(current.startRestriction?.retryAt,new Date(firstSubmitted+86400000).toISOString());
+    const blocked=await h.request('/v1/kyc/sessions');assert.equal(blocked.statusCode,429);
+    assert.equal(blocked.json().error.retryAt,current.startRestriction?.retryAt);
+    // A new service instance observes persisted limits; another owner has its own quota.
+    const restarted=createVerification(h.pool,{environment:h.environment,adapter:h.adapter,testTradePolicy:true});
+    await assert.rejects(restarted.start(h.first.userId),{code:'ATTEMPT_LIMIT'});
+    assert.equal((await h.request('/v1/kyc/sessions',{},h.other)).statusCode,200);
+    h.advance(86400000-180000);
+    const resumed=await Promise.all([h.request('/v1/kyc/sessions'),h.request('/v1/kyc/sessions')]);
+    assert.ok(resumed.every(r=>r.statusCode===200));assert.equal(resumed[0]!.json().session.id,resumed[1]!.json().session.id);
+    const count=await h.pool.query('SELECT count(*) FROM bridle.kyc_sessions WHERE environment=$1 AND user_id=$2',[h.environment,h.first.userId]);assert.equal(count.rows[0].count,'4');
+  }finally{await h.close();}
+});
+
+test('canceled or expired captures do not count as submissions; issuance cooldown and hourly cap still apply',database,async()=>{
+  const h=await harness();try{
+    for(let i=0;i<5;i++){
+      const started=await h.request('/v1/kyc/sessions');assert.equal(started.statusCode,200);const id=started.json().session.id;
+      assert.equal((await h.request('/v1/kyc/sessions/'+id+'/resume')).statusCode,200);
+      await h.request('/v1/kyc/sessions/'+id+'/cancel');
+      assert.equal((await h.request('/v1/kyc/sessions')).statusCode,429);h.advance(60000);
+    }
+    const status=await h.service.status(h.first.userId);assert.equal(status.startRestriction?.reason,'session_limit');
+    const submissions=await h.pool.query('SELECT count(*) FROM bridle.kyc_sessions WHERE environment=$1 AND user_id=$2 AND submitted_at IS NOT NULL',[h.environment,h.first.userId]);assert.equal(submissions.rows[0].count,'0');
+    h.advance(3600000-300000);const fresh=(await h.request('/v1/kyc/sessions')).json().session.id;
+    h.advance(600000);assert.equal((await h.service.status(h.first.userId)).canStart,true);
+    const expired=await h.pool.query('SELECT submitted_at FROM bridle.kyc_sessions WHERE environment=$1 AND id=$2',[h.environment,fresh]);assert.equal(expired.rows[0].submitted_at,null);
+    await assert.rejects(h.pool.query('UPDATE bridle.kyc_sessions SET issued_at=now() WHERE environment=$1 AND id=$2',[h.environment,fresh]),{code:'23514'});
+  }finally{await h.close();}
+});
+
+test('issuance outages consume no persisted attempt, and pending checks remain pending beyond capture expiry',database,async()=>{
+  const h=await harness();try{
+    const outage=createVerification(h.pool,{environment:h.environment,adapter:{...h.adapter,async issueSession(){throw Error('test outage');}}});
+    await assert.rejects(outage.start(h.first.userId));
+    const count=await h.pool.query('SELECT count(*) FROM bridle.kyc_sessions WHERE environment=$1 AND user_id=$2',[h.environment,h.first.userId]);assert.equal(count.rows[0].count,'0');
+    const id=(await h.request('/v1/kyc/sessions')).json().session.id;await h.request('/v1/kyc/sessions/'+id+'/submit');
+    h.advance(86400000);assert.equal((await h.service.status(h.first.userId)).state,'pending');
+    assert.equal((await h.request('/v1/kyc/sessions')).statusCode,409);
+    assert.equal((await h.deliver(h.event(id,'verified',1))).json().applied,true);
   }finally{await h.close();}
 });
 

@@ -14,7 +14,7 @@ import idLight from '../../assets/auth/id-light.svg';
 const stateCopy={
   unverified:['Verification not started','Start your identity check when verification is available.'],
   started:['Continue verification','Your verification session is ready. Continue or return to Home.'],
-  pending:['Verification in review','We’re reviewing your verification. You can leave this screen and check back later.'],
+  pending:['Verification pending','Your identity check is pending. You can leave this screen and check back later.'],
   verified:['Identity verified','Your identity check is complete.'],
   needs_action:['Action needed','Your check needs another attempt. Start again when you’re ready.'],
   rejected:['Verification not approved','Your account needs a review before you can continue.'],
@@ -61,6 +61,7 @@ export function VerificationFlow({back,onTheme,onSummary}:{back:()=>void;onTheme
       {data.mode==='mock'&&<Label weight="bold" tone="tintInk" size="small">Test verification · No real IDs</Label>}
       <Label weight="bold" accessibilityRole="header">{stateCopy[data.state][0]}</Label>
       <Label tone="muted" style={{lineHeight:22}}>{stateCopy[data.state][1]}</Label>
+      {data.startRestriction&&<Label tone="muted" accessibilityLiveRegion="polite">{data.startRestriction.reason==='submission_limit'?'You’ve reached the verification submission limit.':'Please wait before starting another check.'} You can try again after {new Date(data.startRestriction.retryAt).toLocaleString()}. Refresh your status then.</Label>}
       {data.state==='verified'&&!data.eligibility.allowed&&<Label tone="muted">Trading is not available for this account yet.</Label>}
       {data.canStart&&<Button label={data.state==='needs_action'?'Restart test verification':'Start test verification'} loading={busy} onPress={()=>void act('start')}/>}
       {data.state==='started'&&data.mode==='mock'&&<>

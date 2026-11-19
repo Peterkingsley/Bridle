@@ -8,7 +8,7 @@ export function verificationRoutes(app:FastifyInstance,options:{service?:Verific
   const errors={KYC_REQUIRED:[403,'Verify your identity before trading.'],POLICY_PENDING:[403,'Trading is not available for this account yet.'],
     PROVIDER_UNAVAILABLE:[503,'Identity verification is temporarily unavailable. Please try again later.'],
     INVALID_CALLBACK:[400,'This verification update could not be verified.'],NOT_FOUND:[404,'This verification was not found.'],
-    CONFLICT:[409,'Refresh your verification status before continuing.']} as const;
+    CONFLICT:[409,'Refresh your verification status before continuing.'],ATTEMPT_LIMIT:[429,'Please wait before starting another identity check. Refresh your status for the next available time.']} as const;
   app.register(async scope=>{
     scope.decorateRequest('verificationOwner','');
     scope.addHook('onRequest',async(request,reply)=>{
@@ -19,7 +19,7 @@ export function verificationRoutes(app:FastifyInstance,options:{service?:Verific
       request.verificationOwner=session.userId;
     });
     scope.setErrorHandler((error,request,reply)=>{
-      if(error instanceof VerificationError){const [status,message]=errors[error.code];return reply.code(status).send({error:{code:error.code,message,requestId:request.id}});}
+      if(error instanceof VerificationError){const [status,message]=errors[error.code];return reply.code(status).send({error:{code:error.code,message,retryAt:error.retryAt,requestId:request.id}});}
       const status=error instanceof Error&&'validation' in error?400:500;
       return reply.code(status).send({error:{code:status===400?'INVALID_REQUEST':'INTERNAL_ERROR',message:status===400?'Check the request and try again.':'Couldn’t load verification. Please try again.',requestId:request.id}});
     });

@@ -1,0 +1,9 @@
+{
+  "fixture": true,
+  "checks": [
+    "submission cap displays retry time and no start",
+    "issuance cooldown displays retry time and no start",
+    "safe exit remains available"
+  ],
+  "errors": []
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-19",
+  "policyVersion": "0.1-approved-2026-11-19",
+  "apiTestsPerEnvironment": 34,
+  "mobileTestsPerEnvironment": 16,
+  "databaseEnvironments": ["mock", "sandbox"],
+  "databaseTestFailures": 0,
+  "databaseTestSkips": 0,
+  "browserLifecycleChecks": 16,
+  "quotaUiChecks": 3,
+  "uncaughtBrowserErrors": 0,
+  "lint": "passed",
+  "workspaceTypecheck": "passed",
+  "apiBuild": "passed",
+  "normalSandboxMigration": "0005_kyc_attempt_limits.sql applied; auth sessions preserved",
+  "normalApi": "restarted with verification unavailable",
+  "desktopFigma": {"screens": 14, "themes": ["dark", "light"], "editableComponentsAndInstances": true, "pendingCopy": "matches approval", "fonts": "Inter; body/title 15, badge/button 13", "access": "PC desktop through existing local plugin; no Figma MCP/API"},
+  "evidence": {"databaseLog": "work/module-05-approvals-v3/database-check.log", "browserLifecycle": "work/module-05/browser-results.json", "quotaUi": "docs/verification/module-05-ui/quota-ui-check.json"},
+  "limitations": ["Fixtures only; no Smile ID SDK/capture/callback acceptance", "Real age/country eligibility evidence and country policy entries remain unavailable", "No staff review/RBAC or consent/deletion services implemented", "Privacy approval is for implementation planning only", "No new native binary or iPhone acceptance claimed"]
+}

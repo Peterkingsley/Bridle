@@ -1,8 +1,8 @@
 # Module 05 — KYC policy and UI review
 
-Version 0.1 · 19 November 2026 · **Draft for Peter and the founder to review**
+Version 0.1 · **Approval scope recorded 19 November 2026**
 
-This document addresses pending items 3–6: eligibility, consent/privacy, manual review and the new status panels. Recommendations below are proposals, not approvals or a statement that Bridle is licensed. No runtime policy is activated by this document. Smile ID remains unavailable in the normal app; no real IDs are collected.
+This document addresses pending items 3–6: eligibility, consent/privacy, manual review and the new status panels. Peter approved E1–E4, the R1 role structure and U1 panels with the pending wording change. P1–P2 are approved for implementation planning only; final privacy wording and statutory/provider terms remain conditional. This is not a statement that Bridle is licensed. No runtime policy is activated by this document. Smile ID remains unavailable in the normal app; no real IDs are collected.
 
 ## Confirmed direction
 
@@ -14,14 +14,14 @@ The UK is the identified European jurisdiction. No EU/EEA establishment is assum
 
 | ID | Recommendation | Current decision |
 | --- | --- | --- |
-| E1 | Personal accounts, age 18+ or a higher locally required minimum; own-account use | Proposed |
-| E2 | Enable verification/trading country by country within the all-Africa target | Proposed; country/product/document approvals outstanding |
-| E3 | Three completed submissions per rolling 24 hours; separate session-issuance limits | Proposed |
-| E4 | No self-service retry after rejection; independent review and appeal | Proposed |
-| P1 | Publish a complete notice and use a separate lawful biometric condition | Draft; legal entity, provider product and legal review outstanding |
-| P2 | Minimise raw data; category-based retention and authenticated deletion workflow | Proposed; mandatory record periods and provider retention outstanding |
-| R1 | Compliance owner, assigned reviewer, independent approver and privacy owner | Proposed; real people and backups unassigned |
-| U1 | Review seven actual status panels in both themes, plus loading/error/trade-blocked examples | Awaiting Peter's UI review |
+| E1 | Personal accounts, age 18+ or a higher locally required minimum; own-account use | Approved by Peter, 19 November 2026 |
+| E2 | Enable verification/trading country by country within the all-Africa target | Product rule approved; country/product/document approvals outstanding |
+| E3 | Three completed submissions per rolling 24 hours; separate session-issuance limits | Approved by Peter, 19 November 2026 |
+| E4 | No self-service retry after rejection; independent review and appeal | Approved by Peter, 19 November 2026 |
+| P1 | Publish a complete notice and use a separate lawful biometric condition | Planning approach approved; legal entity, provider product and legal review outstanding |
+| P2 | Minimise raw data; category-based retention and authenticated deletion workflow | Planning approach approved; mandatory record periods and provider retention outstanding |
+| R1 | Compliance owner, assigned reviewer, independent approver and privacy owner | Role structure approved; real people and backups unassigned |
+| U1 | Review seven actual status panels in both themes, plus loading/error/trade-blocked examples | Approved with pending wording change |
 
 ### 3. Eligibility and retry rules
 
@@ -41,7 +41,7 @@ Company registration does not establish permission to conduct regulated exchange
 
 **E3 — Attempts.** Propose a maximum of three completed capture submissions per account in any rolling 24-hour window. Count an attempt once when the provider acknowledges a submitted capture, using an idempotency key; duplicate requests/callbacks never add attempts. After three, show when the oldest counted submission leaves the window and offer review/help. Apply any stricter confirmed provider limit. Also propose a 60-second gap and at most five newly issued sessions per rolling hour; resuming an existing session does not issue another. Enforce these on the server under concurrency control.
 
-Canceling, losing connectivity, a provider outage, or expiry before submission does not consume the completed-submission quota. Issuing those sessions still counts toward the separate issuance limit. Never prompt users to repeatedly submit an already pending check. These limits are not implemented yet; the existing ten-minute mock capture session is a fixture, not Smile ID's actual TTL.
+Canceling, losing connectivity, a provider outage, or expiry before submission does not consume the completed-submission quota. Issuing those sessions still counts toward the separate issuance limit. Never prompt users to repeatedly submit an already pending check. These limits are now implemented in the fixture service; the existing ten-minute mock capture session remains a fixture, not Smile ID's actual TTL.
 
 **E4 — Outcomes.**
 
@@ -121,9 +121,9 @@ The original Figma verification preparation entry is implemented. The lifecycle 
 
 Review all seven states in dark/light, verified-but-trade-blocked, loading and network retry. Check spacing, contrast, scroll behavior, wording, clear next action, safe exit, and whether rejected/pending screens avoid promising approval. Current screenshots show current code, not an invented approved redesign.
 
-Recommended copy change for approval: rename pending to **“Verification pending”**, with “Your identity check is pending. You can leave this screen and check back later.” This avoids implying a person is actively reviewing every pending check. Proposed later reason-specific text should distinguish an expired session, a correctable capture and a retry cooldown, with a real next-available time when relevant. A review/help action needs a working support route before release. Those changes are not silently applied or represented as current screenshots.
+Approved copy change, now applied to Figma and app: rename pending to **“Verification pending”**, with “Your identity check is pending. You can leave this screen and check back later.” This avoids implying a person is actively reviewing every pending check. Proposed later reason-specific text should distinguish an expired session, a correctable capture and a retry cooldown, with a real next-available time when relevant. A review/help action needs a working support route before release. The pending copy is applied; the other reason-specific actions remain subject to their backend/provider implementation.
 
-## After approval — bounded implementation prompts
+## Bounded implementation prompts
 
 **05C — Eligibility and attempts.** Read the approved version of this policy and existing KYC contracts. Implement only the approved E rules: versioned country/product entries, separate identity and trade decisions, atomic persisted submission/issuance limits and reason-specific retry times. Ask for missing country authority/product evidence; keep unapproved countries unavailable. Preserve callback ownership/idempotency and future financial transaction guards. Test concurrent quota requests, cross-account isolation, expiry, outages and stale callbacks. Do not enable Smile ID from policy approval alone.
 
@@ -133,8 +133,8 @@ Recommended copy change for approval: rename pending to **“Verification pendin
 
 **05F — Approved UI.** Use Peter's specific feedback on the screenshot states. Update the desktop Figma source first through the PC workflow, without Figma MCP/API, then match app copy/layout and wire only implemented actions. Capture updated actual screens in both themes and narrow layouts. Do not present unimplemented provider capture, review or help routes as working. Keep the fixture badge in test flows.
 
-## What is needed to finish sign-off
+## What is still needed before live capture
 
-Peter/founder: approve or edit E1–E4, P1–P2, R1 and U1 separately. Supply real owner/backup names, actual legal entity/controller details and privacy contact. Qualified compliance/privacy review must resolve each enabled country's operating route, statutory record schedule, provider/data-transfer terms and biometric lawful condition before real capture/trading. Smile ID account/KYB, product/document scope, SDK and verified callbacks remain separate integration dependencies.
+The approval scope is recorded in [the decision record](verification/module-05-approvals.json). Peter/founder: supply real owner/backup names, actual legal entity/controller details and privacy contact. Qualified compliance/privacy review must resolve each enabled country's operating route, statutory record schedule, provider/data-transfer terms and biometric lawful condition before real capture/trading. Smile ID account/KYB, product/document scope, SDK and verified callbacks remain separate integration dependencies.
 
 Approval of a proposal records a product decision; it does not certify legal compliance, create staffing, grant a license or enable production. Record approver, date, policy version, exact scope and exceptions when approval arrives.

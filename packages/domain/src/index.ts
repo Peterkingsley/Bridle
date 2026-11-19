@@ -2,7 +2,7 @@ export type Environment = 'mock' | 'sandbox' | 'production';
 export type * from './trade.js';
 export type * from './registration.js';
 export type * from './kyc.js';
-import type { VerificationState,VerificationMode,TradeEligibility } from './kyc.js';
+import type { VerificationState,VerificationMode,TradeEligibility,VerificationStartRestriction } from './kyc.js';
 export type PreviewTheme = 'dark' | 'light';
 export type PreviewState = 'active' | 'loading' | 'empty' | 'error' | 'disabled';
 export type ErrorCode = 'AUTHENTICATION_REQUIRED' | 'NOT_FOUND' | 'INVALID_REQUEST' | 'INTERNAL_ERROR';
@@ -102,6 +102,18 @@ export function resetPasswordValidation(password:string,confirmation:string) {
 }
 
 export const tradeActions=['quote_acceptance','funding','deposit','payout'] as const;
+export const approvedKycPolicy={version:'0.1-approved-2026-11-19',minimumAge:18,submissionLimit:3,submissionWindowMs:86400000,
+  sessionLimit:5,sessionWindowMs:3600000,sessionCooldownMs:60000} as const;
+export function verificationStartRestriction(attempts:ReadonlyArray<{issuedAt:number;submittedAt?:number}>,now:number):VerificationStartRestriction|undefined {
+  const policy=approvedKycPolicy,restrictions:Array<{reason:VerificationStartRestriction['reason'];at:number}>=[];
+  const issued=attempts.map(a=>a.issuedAt).filter(at=>at>now-policy.sessionWindowMs).sort((a,b)=>a-b);
+  const submitted=attempts.flatMap(a=>a.submittedAt===undefined?[]:[a.submittedAt]).filter(at=>at>now-policy.submissionWindowMs).sort((a,b)=>a-b);
+  if(submitted.length>=policy.submissionLimit)restrictions.push({reason:'submission_limit',at:submitted[submitted.length-policy.submissionLimit]!+policy.submissionWindowMs});
+  if(issued.length>=policy.sessionLimit)restrictions.push({reason:'session_limit',at:issued[issued.length-policy.sessionLimit]!+policy.sessionWindowMs});
+  const latest=issued.at(-1);if(latest!==undefined&&latest+policy.sessionCooldownMs>now)restrictions.push({reason:'session_cooldown',at:latest+policy.sessionCooldownMs});
+  const blocked=restrictions.sort((a,b)=>b.at-a.at)[0];
+  return blocked?{reason:blocked.reason,retryAt:new Date(blocked.at).toISOString()}:undefined;
+}
 // Keep runtime domain exports in this entry point, matching the existing Metro
 // workspace contract; .js cross-file references here are type-only.
 export function verificationEligibility(state:VerificationState,mode:VerificationMode,testPolicy:boolean):TradeEligibility {

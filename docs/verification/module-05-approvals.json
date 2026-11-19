@@ -1,0 +1,14 @@
+{
+  "policyVersion": "0.1-approved-2026-11-19",
+  "date": "2026-11-19",
+  "timezone": "Africa/Lagos",
+  "approver": "Peter, in this project conversation",
+  "eligibility": {"decision": "approved", "scope": ["E1", "E2", "E3", "E4"], "reply": "Approve the proposed eligibility rules"},
+  "privacy": {"decision": "approved_for_implementation_planning", "scope": ["P1", "P2"], "reply": "Approve for implementation planning"},
+  "roles": {"decision": "structure_approved", "scope": ["R1"], "reply": "Approve the role structure", "namedPeopleAssigned": false},
+  "ui": {"decision": "approved_with_pending_wording", "scope": ["U1"], "reply": "Approve panels with the proposed pending wording", "heading": "Verification pending", "message": "Your identity check is pending. You can leave this screen and check back later."},
+  "targetCoverage": "All African countries, with individually approved activation entries required",
+  "plannedRegistrations": ["Nigeria", "Ghana", "New York, US", "UK"],
+  "liveCaptureAuthorised": false,
+  "remainingDependencies": ["Smile ID account and KYB", "Enabled product and country/document coverage", "Actual legal entity/controller details and operating permissions", "Country-specific mandatory retention schedules", "Provider privacy, transfer and biometric processing terms", "Named staff and backups", "Native SDK and verified callback integration"]
+}
