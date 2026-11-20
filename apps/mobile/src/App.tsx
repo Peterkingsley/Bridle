@@ -22,6 +22,7 @@ import shieldDark from '../assets/auth/shield-dark.svg';
 import shieldLight from '../assets/auth/shield-light.svg';
 import { VerificationFlow } from './kyc/VerificationFlow';
 import { TradeGate } from './kyc/TradeGate';
+import { BankAccountFlow } from './banks/BankAccountFlow';
 
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
@@ -35,7 +36,8 @@ const featureAvailability:Record<Destination,string>={profile:'Some profile feat
 export default function App({ restoreSession = restoreAccountSession }: { restoreSession?: RestoreSession }) {
   const [route, setRoute] = useState<Route>('launch');
   const [homeFocus,setHomeFocus]=useState<HomeFocusTarget>();
-  const navigateFeature=useCallback((next:Destination,origin?:HomeFocusTarget)=>{setHomeFocus(origin);setRoute(next);},[]);
+  const [bankReturn,setBankReturn]=useState<'home'|'profile'>('home');
+  const navigateFeature=useCallback((next:Destination,origin?:HomeFocusTarget)=>{if(next==='banks')setBankReturn('home');setHomeFocus(origin);setRoute(next);},[]);
   const openIdentity=useCallback(()=>setRoute('identity'),[]);
   const [slide, setSlide] = useState(0);
   const [theme, setTheme] = useState<PreviewTheme>('dark');
@@ -48,6 +50,8 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   const completing = useRef(false);
   const signupBack = useRef<(()=>void)|null>(null);
   const bindSignupBack = useCallback((handler:(()=>void)|null)=>{ signupBack.current=handler; },[]);
+  const bankBack=useRef<(()=>void)|null>(null);
+  const bindBankBack=useCallback((handler:(()=>void)|null)=>{bankBack.current=handler;},[]);
   const [account,setAccount] = useState<AccountProfile>();
   const [identityPrompt,setIdentityPrompt] = useState(false);
   const [logoutError,setLogoutError] = useState('');
@@ -64,7 +68,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       const pending = entry.session === 'authenticated' ? null : await loadPendingSignup();
       const access = entry.session === 'authenticated' ? null : await loadPendingAccess();
       if (controller.signal.aborted) return;
-      setRoute(preview === 'home' ? 'home' : access ? access.purpose==='recovery'?'recovery':'logIn' : pending ? 'signUp' : entry.route);
+      setRoute(preview === 'home' ? 'home' : preview==='banks'?'banks' : access ? access.purpose==='recovery'?'recovery':'logIn' : pending ? 'signUp' : entry.route);
       setAccount(entry.account);
       setOffline(entry.session === 'unavailable');
       setReady(true);
@@ -95,6 +99,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   const back = () => {
     if (busy || !ready) return false;
     if (['signUp','logIn','recovery'].includes(route) && signupBack.current) { signupBack.current(); return true; }
+    if (route==='banks'&&bankBack.current){bankBack.current();return true;}
     if (route === 'identity') { setRoute('home'); return true; }
     if (route in destinations) { setRoute('home'); return true; }
     const previous = entryBack(route as EntryRoute, slide);
@@ -195,6 +200,10 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   } else if (route === 'identity') {
     screen = <VerificationFlow back={()=>setRoute('home')} onTheme={switchTheme}
       onSummary={value=>setAccount(current=>current?{...current,kycStatus:value.state}:current)}/>;
+  } else if (route==='banks') {
+    const bankPreviewOrigin=preview==='banks'&&(process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW==='buy'||process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW==='sell')?process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW:undefined;
+    screen=<BankAccountFlow key={account?.userId??'preview'} back={()=>setRoute(bankReturn)} onTheme={switchTheme} bindBack={bindBankBack}
+      origin={bankPreviewOrigin} scope={bankPreviewOrigin?{country:'NG',currency:'NGN'}:undefined} onSelected={bankPreviewOrigin?()=>setRoute('home'):undefined}/>;
   } else {
     screen = <ScrollView contentContainerStyle={styles.destination}>
       <View style={styles.header}>
@@ -205,6 +214,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       {route==='profile'&&account&&<>
         {!!logoutError&&<Label tone="error" accessibilityRole="alert">{logoutError}</Label>}
         {account.kycStatus!=='verified'&&<Button label="Verify your identity" onPress={()=>setRoute('identity')}/>}
+        <Button label="Bank Accounts" secondary onPress={()=>{setBankReturn('profile');setRoute('banks');}}/>
         <Button label="Rewards" secondary onPress={()=>navigateFeature('rewards','menu')}/>
         <Button label="Log out" loading={busy} onPress={()=>void logout()}/>
       </>}

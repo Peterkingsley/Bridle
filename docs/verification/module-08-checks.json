@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-20",
+  "module": "08",
+  "status": "Local implementation complete; external provider and native acceptance pending",
+  "prompts": [
+    "08A",
+    "08B"
+  ],
+  "apiTestsPerEnvironment": 51,
+  "mobileTestsPerEnvironment": 24,
+  "environments": [
+    "mock",
+    "sandbox"
+  ],
+  "failures": 0,
+  "skips": 0,
+  "browser": {
+    "checkGroups": 13,
+    "errors": [],
+    "bankApi": "actual Fastify routes/service and fixture adapter, no external bank API",
+    "authentication": "test session resolver",
+    "evidence": "module-08-ui/browser-results.json"
+  },
+  "migration": "0006_bank_accounts.sql",
+  "fixtureControls": {
+    "confirmationWindowMs": 300000,
+    "lookupLimit": 5,
+    "lookupWindowMs": 3600000,
+    "approvalScope": "provisional fixture-only controls"
+  },
+  "security": [
+    "session-owned reads and writes",
+    "closed schemas and origin check",
+    "no raw numbers in persisted tables, responses or app logs",
+    "owner-bound expiring lookup and explicit confirmation",
+    "concurrent duplicate/default serialization",
+    "wrong-country/currency selection rejected",
+    "no name-review override",
+    "fixture-only schema/config/service isolation"
+  ],
+  "design": "../design/module-08-source.json",
+  "checks": {
+    "lint": "passed",
+    "workspaceTypes": "passed",
+    "apiBuild": "passed",
+    "androidIosWebJsExports": "passed for all three platforms, max-workers 1; no signed native build or native acceptance implied"
+  },
+  "provider": {
+    "selected": "Greenstreet",
+    "account": "not ready",
+    "mode": "unavailable in normal sandbox; fixture adapter only in isolated mock",
+    "realCallsMade": false
+  },
+  "native": {
+    "android": "not tested in this module; emulator instability from prior module remains",
+    "ios": "not tested; compatible signed build required"
+  },
+  "tradeDraftWiring": "Shared typed account-selection component and preservation tests for both sides; parent draft wiring belongs to Modules 09 and 11",
+  "next": "09",
+  "runtime": {
+    "api": "normal sandbox restored on port 3000; health 200 and anonymous bank request 401",
+    "database": "migration applied; authentication sessions preserved",
+    "mobile": "normal Metro remains on port 8081",
+    "preview": "temporary bank-preview Metro stopped after browser checks",
+    "testClusters": "all isolated test clusters stopped"
+  }
+}

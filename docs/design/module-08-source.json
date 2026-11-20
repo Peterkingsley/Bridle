@@ -1,0 +1,121 @@
+{
+  "source": "work/module-05/Bridle-KYC-approved-2026-11-19.fig",
+  "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020",
+  "method": "Parsed and rendered the existing editable local Figma backup; no Figma MCP/API, fresh Figma edit or cloud synchronization.",
+  "frames": [
+    {
+      "id": "2:2516",
+      "name": "Bank Accounts",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:83874",
+      "name": "Bank Accounts · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:2599",
+      "name": "Bank Accounts · Add account",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:70691",
+      "name": "Bank Accounts · Add account · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:68513",
+      "name": "Select Bank · profile",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:73292",
+      "name": "Select Bank · profile · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:65471",
+      "name": "Add Bank Account · profile · Ready to save",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:70575",
+      "name": "Add Bank Account · profile · Ready to save · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "9:98721",
+      "name": "Bank Accounts · Bank account added",
+      "size": {
+        "x": 388.79998779296875,
+        "y": 808.7999877929688
+      }
+    },
+    {
+      "id": "9:97531",
+      "name": "Add Bank Account · profile · Ready to save · Bank account added · Light",
+      "size": {
+        "x": 388.79998779296875,
+        "y": 808.7999877929688
+      }
+    },
+    {
+      "id": "2:1776",
+      "name": "Sell · Payout account",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:45845",
+      "name": "Sell · USDT / TRC20 · Bank account · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    }
+  ],
+  "measurements": {
+    "appWidth": 388.8,
+    "headerHeight": 56,
+    "horizontalPadding": 20,
+    "listRowHeight": 89.58,
+    "listGap": 12,
+    "formFieldHeight": 45.6,
+    "formGroupGap": 16,
+    "accountConfirmationDetailHeight": 161
+  },
+  "adaptations": [
+    "Saved account numbers are masked as required by prompt 08A.",
+    "Fixture labels and number guidance are test-only.",
+    "Missing loading, empty, unavailable, invalid, error and name-review feedback are bounded implementation additions.",
+    "The bank directory uses the existing accessible sheet with close/Back/focus return rather than a fixed 38px prototype dropdown.",
+    "The encryption assertion is replaced by the accurate masked-storage statement; no real bank adapter is configured.",
+    "First saved fixture account receives the existing Default tag; there are no edit/delete/default-change controls."
+  ]
+}

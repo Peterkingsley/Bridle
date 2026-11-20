@@ -20,8 +20,9 @@ export function Surface({ children, style }: { children: ReactNode; style?: Styl
   return <View style={[styles.surface, { backgroundColor: theme.panel, borderColor: theme.line }, style]}>{children}</View>;
 }
 
-export function Button({ label, onPress, secondary, disabled, loading, icon }: {
+export function Button({ label, onPress, secondary, disabled, loading, icon,trailingIcon,style,textStyle }: {
   label: string; onPress?: () => void; secondary?: boolean; disabled?: boolean; loading?: boolean; icon?: IconName;
+  trailingIcon?:IconName;style?:StyleProp<ViewStyle>;textStyle?:TextProps['style'];
 }) {
   const theme = useTheme();
   const inactive = disabled || loading;
@@ -33,10 +34,11 @@ export function Button({ label, onPress, secondary, disabled, loading, icon }: {
       style={({ pressed }) => [styles.button, {
         backgroundColor: inactive ? theme.quiet : secondary ? theme.panel : theme.accent,
         borderColor: secondary ? theme.line : 'transparent', opacity: pressed ? 0.82 : 1,
-      }]}
+      },style]}
     >
       {loading ? <ActivityIndicator color={ink} /> : icon && <Icon name={icon} color={ink} size={18} />}
-      <Label weight="bold" size="small" style={{ color: ink, textAlign: 'center', flexShrink: 1 }}>{label}</Label>
+      <Label weight="bold" size="small" style={[{ color: ink, textAlign: 'center', flexShrink: 1 },textStyle]}>{label}</Label>
+      {!loading&&trailingIcon&&<Icon name={trailingIcon} color={ink} size={16}/>}
     </Pressable>
   );
 }

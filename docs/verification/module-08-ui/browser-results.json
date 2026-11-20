@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-11-20T07:08:48.724Z",
+  "database": "isolated mock PostgreSQL",
+  "bankApi": "actual Fastify routes/service and fixture adapter, no external bank API",
+  "authentication": "test session resolver",
+  "checks": [
+    "Home bank entry and honest empty state using the actual in-process API and isolated PostgreSQL",
+    "bank selector, focus return, numeric field, server-resolved name, explicit save, masked confirmation and list/default display",
+    "list, form, selector and confirmation rendered in both themes",
+    "Profile bank entry returns to Profile; Home entry returns to Home",
+    "invalid numeric format blocks lookup and save",
+    "invalid account, temporary lookup failure and name-review states remain unselectable and offer retry",
+    "changing account input immediately clears previously verified name and save permission",
+    "provider unavailable state has no account-number collection or sample-account fallback",
+    "network error recovers through Retry",
+    "loading state is visible without fake account data",
+    "320px form fits and verified input stays editable",
+    "payout picker filters country/currency, keeps masked last four visible, requires selection and preserves selection when Add is cancelled",
+    "adding returns to the same picker with the new account selected; Continue revalidates its server reference"
+  ],
+  "errors": [],
+  "nativeAcceptance": false
+}

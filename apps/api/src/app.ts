@@ -16,11 +16,13 @@ import { verificationRoutes } from './kyc/routes.js';
 import type {HomeReader} from './db/home.js';
 import {createRates,type RatesService} from './rates/service.js';
 import {ratesRoutes} from './rates/routes.js';
+import {bankRoutes} from './banks/routes.js';
+import type {BankService} from './banks/service.js';
 
 export function createApp(
   config: Config,
   dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader; registration?: RegistrationService;
-    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication;verification?:VerificationService;homeOverview?:HomeReader;rates?:RatesService } = {},
+    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication;verification?:VerificationService;homeOverview?:HomeReader;rates?:RatesService;banks?:BankService } = {},
 ) {
   const app = Fastify({ logger:false,bodyLimit:16384,ajv:{customOptions:{removeAdditional:false}} });
   const home = dependencies.home ?? createMockHomeProvider();
@@ -47,6 +49,7 @@ export function createApp(
   accessRoutes(app,{auth:dependencies.auth,challenges:dependencies.challenges,sessions,webOrigin:config.webOrigin});
   socialRoutes(app,dependencies.social,config.webOrigin,dependencies.auth);
   verificationRoutes(app,{service:dependencies.verification,sessions,webOrigin:config.webOrigin});
+  bankRoutes(app,{banks:dependencies.banks,sessions,webOrigin:config.webOrigin});
   // App construction without a reference reader fails closed, never fetches live
   // data implicitly and never falls back to sample prices.
   ratesRoutes(app,dependencies.rates??createRates({...config.rates,mode:config.rates.mode==='reference'?'unavailable':config.rates.mode}));

@@ -12,6 +12,7 @@ export const palettes = {
     accent: '#D4FF1E', accentEnd: '#95B31D', tintInk: '#D9FA72', control: '#080A06',
     avatar: '#CFF63A', error: '#FFA8AC', scrim: '#00000099', volume: '#111111',
     volumeGlow: '#596F12', growth: '#171C0B',
+    bankSelection:'#1E2815',bankSelectionLine:'#485D24',bankOutline:'#FFFFFF26',bankInput:'#0D0D0D',
   },
   light: {
     canvas: '#F4F4F2', panel: '#FFFFFF', menu: '#FFFFFF', quiet: '#F4F6F0', line: '#D8DDD4',
@@ -19,6 +20,7 @@ export const palettes = {
     accent: '#D4FF1E', accentEnd: '#B8D847', tintInk: '#395A16', control: '#EBEFE7',
     avatar: '#CCEF42', error: '#AE242F', scrim: '#00000066', volume: '#FFFFFF',
     volumeGlow: '#EEFFA7', growth: '#F9FCEB',
+    bankSelection:'#F1F6E4',bankSelectionLine:'#CBD8AC',bankOutline:'#E5E7EB',bankInput:'#FFFFFF',
   },
 } satisfies Record<PreviewTheme, Record<string, string>>;
 

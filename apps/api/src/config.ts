@@ -15,6 +15,7 @@ export interface Config {
   google?:{webClientId:string;nativeClientIds:string[];testEmails:string[]};
   apple?:{clientId:string;teamId:string;keyId:string;privateKeyPath:string;testEmails:string[]};
   kyc:{mode:'unavailable'|'mock';mockSecret?:string;testTradePolicy:boolean};
+  banks:{mode:'unavailable'|'mock'};
   resend?: { apiKey: string; from: string; templateId: string; recipients: string[];resetTemplateId?:string;secondFactorTemplateId?:string };
 }
 
@@ -90,7 +91,10 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
   if(!['mock','reference','unavailable'].includes(ratesMode))throw Error('Invalid indicative rates mode.');
   const rates:Config['rates']={mode:ratesMode as RateMode,pairs:configuredPairs(input.BRIDLE_RATE_PAIRS),apiKey:input.COINGECKO_DEMO_API_KEY||undefined};
   if(rates.apiKey&&ratesMode!=='reference')throw Error('A market-data key needs reference rates mode.');
-  return { environment,providerMode:'mock',rates,port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc };
+  const bankMode=input.BRIDLE_BANK_MODE??'unavailable';
+  if(bankMode!=='unavailable'&&bankMode!=='mock')throw Error('Bank lookup is pending; only unavailable or explicit mock mode is supported.');
+  if(bankMode==='mock'&&(environment!=='mock'||!databaseUrl))throw Error('Bank fixtures require the dedicated mock database.');
+  return { environment,providerMode:'mock',rates,port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc,banks:{mode:bankMode} };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {
