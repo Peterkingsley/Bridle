@@ -16,6 +16,7 @@ export interface Config {
   apple?:{clientId:string;teamId:string;keyId:string;privateKeyPath:string;testEmails:string[]};
   kyc:{mode:'unavailable'|'mock';mockSecret?:string;testTradePolicy:boolean};
   banks:{mode:'unavailable'|'mock'};
+  buy:{mode:'unavailable'|'mock'};
   resend?: { apiKey: string; from: string; templateId: string; recipients: string[];resetTemplateId?:string;secondFactorTemplateId?:string };
 }
 
@@ -94,7 +95,10 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
   const bankMode=input.BRIDLE_BANK_MODE??'unavailable';
   if(bankMode!=='unavailable'&&bankMode!=='mock')throw Error('Bank lookup is pending; only unavailable or explicit mock mode is supported.');
   if(bankMode==='mock'&&(environment!=='mock'||!databaseUrl))throw Error('Bank fixtures require the dedicated mock database.');
-  return { environment,providerMode:'mock',rates,port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc,banks:{mode:bankMode} };
+  const buyMode=input.BRIDLE_BUY_MODE??'unavailable';
+  if(buyMode!=='unavailable'&&buyMode!=='mock')throw Error('Only unavailable or explicit mock Buy is supported.');
+  if(buyMode==='mock'&&(environment!=='mock'||bankMode!=='mock'||kyc.mode!=='mock'||!kyc.testTradePolicy))throw Error('Buy fixtures require mock bank and KYC services with the explicit test trade policy.');
+  return { environment,providerMode:'mock',rates,port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc,banks:{mode:bankMode},buy:{mode:buyMode} };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {

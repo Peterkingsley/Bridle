@@ -4,7 +4,9 @@ iOS and Android app foundation for the Bridle crypto–fiat exchange. The first 
 
 ## Start locally
 
-Module 08's saved bank list, add/lookup/confirmation flow, shared Buy/Sell picker and owner-bound bank contracts are implemented with deterministic fixtures. Real Greenstreet lookup is pending; normal sandbox shows bank verification unavailable and does not collect account numbers. Apply migration `0006_bank_accounts.sql`. See the [bank account checkpoint and provider handoff](docs/bank-accounts.md). Next is Module 09, Buy quote/network/wallet draft and review.
+Module 09's Buy form, network/amount estimate, receiving wallet, payment account, immutable review and idempotent test-order creation are implemented. All executable Buy data is fixture-only; normal sandbox remains unavailable behind the existing KYC gate. Apply migration `0007_buy_drafts.sql`. See the [Buy checkpoint and provider handoff](docs/buy-draft.md). Module 10 consumes the order ID for funding; the guide places Module 11 and 18B before provider-enabled settlement.
+
+Module 08's saved bank list, add/lookup/confirmation flow, shared Buy/Sell picker and owner-bound bank contracts are implemented with deterministic fixtures. Module 09 connects the Buy parent draft; Sell wiring remains in Module 11. Real Greenstreet lookup is pending; normal sandbox shows bank verification unavailable and does not collect account numbers. Apply migration `0006_bank_accounts.sql`. See the [bank account checkpoint and provider handoff](docs/bank-accounts.md).
 
 Module 07's calculator and reference-data integration are implemented: precise decimal estimates, editable amounts and presets, compatible crypto/fiat selection, both modes and source-age/error states. Local development uses free keyless CoinGecko crypto data with Frankfurter fiat references; no payment or API key is required. These are non-executable references, with actual fees/spreads and production licensing still pending. See the [rates checkpoint](docs/rates-calculator.md).
 

@@ -18,6 +18,8 @@ import {createRates} from './rates/service.js';
 import {createReferenceReader} from './providers/reference-rates.js';
 import {createBanks} from './banks/service.js';
 import {mockBankAdapter,unavailableBanks} from './providers/banks.js';
+import {createBuy} from './buy/service.js';
+import {mockBuy,unavailableBuy} from './providers/buy.js';
 
 try {
   const config = readConfig();
@@ -46,6 +48,7 @@ try {
   const verification=pool?createVerification(pool,{environment:config.environment,testTradePolicy:config.kyc.testTradePolicy,
     adapter:config.kyc.mode==='mock'?createMockVerification(config.kyc.mockSecret!):unavailableVerification}):undefined;
   const server = createApp(config, {
+    buy:pool?createBuy(pool,{environment:config.environment,adapter:config.buy.mode==='mock'?mockBuy:unavailableBuy,verification}):undefined,
     banks:pool?createBanks(pool,{environment:config.environment,adapter:config.banks.mode==='mock'?mockBankAdapter:unavailableBanks}):undefined,
     rates:createRates({...config.rates,reader:config.rates.mode==='reference'?createReferenceReader({assets:[...new Set(config.rates.pairs.map(p=>p.asset))],fiats:[...new Set(config.rates.pairs.map(p=>p.fiat))],apiKey:config.rates.apiKey}):undefined}),
     orders:pool ? createOrderReader(pool) : undefined,

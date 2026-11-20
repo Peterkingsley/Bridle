@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-11-20T07:44:53.489Z",
+  "checks": [
+    "Home Buy entry, fresh verified fixture gate, empty consolidated form and disabled Continue",
+    "six official coin assets render at 24px; network selection updates exact fee, estimate and time",
+    "invalid amount precision and server-rejected receiving address cannot proceed",
+    "explicit Paste reads test clipboard content and server-validated wallet reaches the shared payment picker",
+    "Back preserves amount/wallet; changing network clears incompatible destination and prior quote",
+    "review uses immutable stored quote, exact net/fee/spread, full destination inspection and masked payment account",
+    "reload and re-entry resume the server-owned review draft",
+    "expiry disables confirmation; replacement quote changes displayed net/spread and requires a separate confirmation action",
+    "lost confirmation response recovers the same durable order without another purchase, payment instructions or settlement",
+    "light-theme form, wallet/bank/review flow preserves amount/network/destination while adding and selecting a new bank",
+    "required test destination tag blocks progression; proposed missing-design state is explicitly labelled",
+    "explicit USD capability uses USD limits and only compatible US/USD payment accounts",
+    "provider estimate error has no market-reference/sample fallback and recovers when corrected",
+    "320px layout keeps form and controls within the viewport",
+    "disabled provider exposes no purchase form, addresses or executable quote"
+  ],
+  "errors": [],
+  "database": "isolated mock PostgreSQL",
+  "api": "actual Buy/bank/KYC Fastify services with signed fixture verification",
+  "authentication": "injected session identity",
+  "assets": [
+    {
+      "coin": "USDT",
+      "bytes": 1147
+    },
+    {
+      "coin": "BTC",
+      "bytes": 1812
+    },
+    {
+      "coin": "ETH",
+      "bytes": 472
+    },
+    {
+      "coin": "BNB",
+      "bytes": 1071
+    },
+    {
+      "coin": "SOL",
+      "bytes": 1640
+    },
+    {
+      "coin": "XRP",
+      "bytes": 544
+    }
+  ],
+  "nativeAcceptance": false,
+  "realProviderCalls": false
+}

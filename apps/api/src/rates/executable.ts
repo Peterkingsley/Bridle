@@ -26,5 +26,5 @@ export async function storedQuotePreflight(reader:StoredQuoteReader,reference:Qu
   }catch{return {available:false,reason:'invalid_quote'};}
   return {available:true,quote:q};
 }
-// Not wired to a write route. A successful preflight is not KYC authorization or
-// a reservation; future acceptance must recheck inside the order DB transaction.
+// Module 09 rechecks this within its explicit fixture-only acceptance transaction.
+// A preflight alone is not KYC authorization or a provider reservation.

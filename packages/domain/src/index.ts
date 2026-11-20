@@ -5,6 +5,7 @@ export type * from './kyc.js';
 export type * from './home.js';
 export type * from './rates.js';
 export type * from './banks.js';
+export type * from './buy.js';
 // Versioned informational calculator policy, separate from executable pricing.
 export const calculatorPolicy={version:'calculator-2026-11-20',rounding:'truncate_receive',maxWholeDigits:30,maxInputFractionDigits:18,
   refreshMs:300000,cryptoStaleMs:600000,cryptoExpireMs:3600000,fiatStaleMs:129600000,fiatExpireMs:604800000} as const;

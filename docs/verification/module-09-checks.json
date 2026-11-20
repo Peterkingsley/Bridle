@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-20",
+  "module": "09",
+  "status": "Local fixture implementation complete; real provider/policy/native acceptance pending",
+  "prompts": [
+    "09A",
+    "09B"
+  ],
+  "apiTestsPerEnvironment": 61,
+  "mobileTestsPerEnvironment": 26,
+  "environments": [
+    "mock",
+    "sandbox"
+  ],
+  "failures": 0,
+  "skips": 0,
+  "browser": {
+    "groups": 15,
+    "errors": [],
+    "api": "actual Buy/bank/KYC Fastify services with signed fixture verification",
+    "authentication": "injected session identity",
+    "evidence": "module-09-ui/browser-results.json"
+  },
+  "migration": "0007_buy_drafts.sql",
+  "provider": {
+    "selected": "Greenstreet",
+    "account": "not ready",
+    "realCalls": false,
+    "mode": "unavailable in normal sandbox; explicit mock only with mock KYC/banks/test policy"
+  },
+  "invariants": [
+    "fresh locked eligibility at every financial write",
+    "exact integer money and price/gross reconciliation",
+    "immutable quote and matching draft revision/pair",
+    "owner/environment/input/output/provider/fee-schedule binding",
+    "server-clock expiry and separate requote consent",
+    "asset/network destination and tag fixture validation",
+    "owned compatible payment account checked again at acceptance",
+    "one order under parallel confirmation and transport retries",
+    "key reuse mismatch rejected and accepted draft frozen",
+    "no payment instructions or journal settlement"
+  ],
+  "fixtureControls": {
+    "quoteExpiryMs": 120000,
+    "maxQuotesPerRollingHour": 50,
+    "approvedProductionPolicy": false,
+    "capabilities": 22
+  },
+  "newDependency": {
+    "package": "expo-clipboard",
+    "version": "~56.0.4",
+    "scope": "native explicit user-initiated Paste; loaded only on demand",
+    "nativeBinaryAcceptance": false
+  },
+  "checks": {
+    "lint": "passed",
+    "workspaceTypes": "passed",
+    "apiBuild": "passed",
+    "androidIosWebJsExports": "passed; no signed native build implied"
+  },
+  "native": {
+    "android": "not tested; prior AVD instability remains",
+    "ios": "not tested; compatible signed build required",
+    "clipboard": "browser path verified; native acceptance pending"
+  },
+  "remaining": [
+    "official enabled Greenstreet sandbox docs/access and quote/address/acceptance semantics",
+    "approved countries, limits, fees/spread/rounding, expiry and price-change policies",
+    "chain identity/token decimals, tag/memo and Lightning invoice rules",
+    "final tag/missing-state UI and privacy/retention details",
+    "real Smile ID/KYC, bank ownership/verification and native acceptance"
+  ],
+  "handoff": {
+    "orderStatus": "awaiting_fiat, fixture only",
+    "consumer": "Module 10",
+    "buildGuideNext": "Module 11 and 18B before provider-enabled settlement",
+    "earlierDependenciesPreserved": true
+  }
+}

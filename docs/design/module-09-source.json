@@ -1,0 +1,95 @@
+{
+  "source": "work/module-05/Bridle-KYC-approved-2026-11-19.fig",
+  "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020",
+  "method": "Parsed and rendered the saved editable local Figma file without Figma MCP/API. No Figma edit or cloud synchronization.",
+  "frames": [
+    {
+      "id": "2:812",
+      "name": "Buy · Token, network and amount",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:43301",
+      "name": "Buy · Token, network and amount · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:1044",
+      "name": "Buy · Receiving address",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:1127",
+      "name": "Buy · Address selected",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:43501",
+      "name": "Buy · USDT / TRC20 · Receiving address · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:1388",
+      "name": "Buy · Review",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:43776",
+      "name": "Buy · USDT / TRC20 · Review · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:1288",
+      "name": "Buy · Payment account",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    }
+  ],
+  "measurements": {
+    "appWidth": 388.8,
+    "headerHeight": 56,
+    "horizontalPadding": 20,
+    "purchasePanelWidth": 349,
+    "purchasePanelPadding": 14,
+    "amountHeight": 88,
+    "presetsHeight": 34,
+    "receiveHeight": 90,
+    "networkHeight": 47,
+    "continueHeight": 51,
+    "reviewCoinSlot": 44,
+    "selectorCoinSlot": 24
+  },
+  "adaptations": [
+    "Explicit fixture labels, costs/limits and synthetic supported wallet presets.",
+    "Fees/spread, expiry/requote/error/loading and created test-order handoff are bounded missing states.",
+    "Full receiving-address sheet preserves inspectable destination detail behind the compact review preview.",
+    "Required test XRP tag entry is proposed UI, pending real provider rules and design approval.",
+    "Saved payment account numbers are masked.",
+    "Long exact crypto estimates use a smaller font, without dropping precision.",
+    "Existing accessible picker sheets, official SVG assets and typography are reused; source Buy cell colors and USDT 44px badge are retained.",
+    "No payment instructions, settlement-success screen or delivery success is shown."
+  ]
+}
