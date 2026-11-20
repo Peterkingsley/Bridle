@@ -26,3 +26,7 @@ Record debits and credits as a single immutable posting set. Debits and credits 
 Use a restricted runtime database role. The order projection only needs SELECT access. Separate migration ownership from runtime privileges, and do not grant client-facing services write access to the ledger, status audit, or catalog.
 
 To exercise the database constraints locally, migrate a disposable database, point `BRIDLE_TEST_DATABASE_URL` at it, and run `npm test`. The integration test rolls its fixtures back.
+
+## Module 10 fixture extension
+
+Migration 0008 and [the funding service](buy-funding.md) add a bounded mock-only event inbox, transactional outbox, delivery jobs/leases/idempotency and authenticated fixture lookup reconciliation. Collection and final delivery use balanced fixture settlement entries. This is a local foundation for Module 10, not completion of generic/provider-specific 18B or operational 18C. Real fee/hold/compensation accounts, statements, incident/re-drive permissions and production reconciliation remain pending. Current sessions come from Module 04; the historical deny-by-default session note above describes the original 18A baseline.

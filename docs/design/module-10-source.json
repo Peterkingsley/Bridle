@@ -1,0 +1,101 @@
+{
+  "source": "work/module-05/Bridle-KYC-approved-2026-11-19.fig",
+  "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020",
+  "method": "Parsed and rendered the saved editable local Figma backup without Figma MCP/API. No source edit or cloud synchronization.",
+  "frames": [
+    {
+      "id": "9:88912",
+      "name": "Buy \u00c2\u00b7 Review \u00c2\u00b7 GTBank \u00c2\u00b7 Bank transfer details",
+      "size": {
+        "x": 388.79998779296875,
+        "y": 808.7999877929688
+      }
+    },
+    {
+      "id": "9:88245",
+      "name": "Buy \u00c2\u00b7 Review \u00c2\u00b7 GTBank \u00c2\u00b7 Bank transfer details \u00c2\u00b7 Light",
+      "size": {
+        "x": 388.79998779296875,
+        "y": 808.7999877929688
+      }
+    },
+    {
+      "id": "9:88913",
+      "name": "Buy \u00c2\u00b7 Review \u00c2\u00b7 GTBank \u00c2\u00b7 Waiting for payment",
+      "size": {
+        "x": 388.79998779296875,
+        "y": 808.7999877929688
+      }
+    },
+    {
+      "id": "9:88246",
+      "name": "Buy \u00c2\u00b7 Review \u00c2\u00b7 GTBank \u00c2\u00b7 Waiting for payment \u00c2\u00b7 Light",
+      "size": {
+        "x": 388.79998779296875,
+        "y": 808.7999877929688
+      }
+    },
+    {
+      "id": "5:35890",
+      "name": "Buy \u00c2\u00b7 USDT / TRC20 \u00c2\u00b7 Transaction successful",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:38388",
+      "name": "Buy \u00c2\u00b7 USDT / TRC20 \u00c2\u00b7 Transaction successful \u00c2\u00b7 Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    }
+  ],
+  "artwork": [
+    {
+      "node": "9:88994",
+      "asset": "waiting-dark.png",
+      "display": [
+        47,
+        47
+      ],
+      "exportScale": 2
+    },
+    {
+      "node": "9:88309",
+      "asset": "waiting-light.png",
+      "display": [
+        47,
+        47
+      ],
+      "exportScale": 2
+    },
+    {
+      "node": "38:33025",
+      "asset": "success-dark.png",
+      "display": [
+        144,
+        132
+      ],
+      "exportScale": 2
+    },
+    {
+      "node": "38:28954",
+      "asset": "success-light.png",
+      "display": [
+        144,
+        132
+      ],
+      "exportScale": 2
+    }
+  ],
+  "adaptations": [
+    "Real account/address samples replaced by unusable fixture strings; server amount/reference/expiry and masked payer shown.",
+    "Source payment swipe retained with accessible Report payment sent action; acknowledgment never confirms settlement.",
+    "Waiting copy requires final crypto delivery as well as payment confirmation.",
+    "Funded/sending/checking/expired/review/failure/loading/unavailable panels, safe refresh/resume controls and in-app receipt are proposed additions needing final copy/UI approval.",
+    "Success uses final server receipt, exact money and three completed steps; no invented rewards or XP.",
+    "400px source success adapts to 389px/320px widths without wrapping the title or clipping controls."
+  ]
+}

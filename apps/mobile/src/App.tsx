@@ -23,7 +23,7 @@ import shieldLight from '../assets/auth/shield-light.svg';
 import { VerificationFlow } from './kyc/VerificationFlow';
 import { TradeGate } from './kyc/TradeGate';
 import { BankAccountFlow } from './banks/BankAccountFlow';
-import { BuyFlow } from './buy/BuyFlow';
+import { BuyFlow,hasExistingBuyOrder } from './buy/BuyFlow';
 
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
@@ -206,7 +206,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     screen=<BankAccountFlow key={account?.userId??'preview'} back={()=>setRoute(bankReturn)} onTheme={switchTheme} bindBack={bindBankBack}
       origin={bankPreviewOrigin} scope={bankPreviewOrigin?{country:'NG',currency:'NGN'}:undefined} onSelected={bankPreviewOrigin?()=>setRoute('home'):undefined}/>;
   } else if(route==='buy') {
-    screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity}><BuyFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
+    screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity} existingOrder={hasExistingBuyOrder}><BuyFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
   } else {
     screen = <ScrollView contentContainerStyle={styles.destination}>
       <View style={styles.header}>

@@ -17,6 +17,7 @@ export interface Config {
   kyc:{mode:'unavailable'|'mock';mockSecret?:string;testTradePolicy:boolean};
   banks:{mode:'unavailable'|'mock'};
   buy:{mode:'unavailable'|'mock'};
+  funding:{mode:'unavailable'|'mock';mockSecret?:string};
   resend?: { apiKey: string; from: string; templateId: string; recipients: string[];resetTemplateId?:string;secondFactorTemplateId?:string };
 }
 
@@ -98,7 +99,10 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
   const buyMode=input.BRIDLE_BUY_MODE??'unavailable';
   if(buyMode!=='unavailable'&&buyMode!=='mock')throw Error('Only unavailable or explicit mock Buy is supported.');
   if(buyMode==='mock'&&(environment!=='mock'||bankMode!=='mock'||kyc.mode!=='mock'||!kyc.testTradePolicy))throw Error('Buy fixtures require mock bank and KYC services with the explicit test trade policy.');
-  return { environment,providerMode:'mock',rates,port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc,banks:{mode:bankMode},buy:{mode:buyMode} };
+  const fundingMode=input.BRIDLE_FUNDING_MODE??'unavailable',fundingSecret=input.BRIDLE_FUNDING_MOCK_EVENT_SECRET;
+  if(!['unavailable','mock'].includes(fundingMode))throw Error('Only unavailable or explicit fixture funding is supported.');
+  if(fundingMode==='mock'&&(environment!=='mock'||buyMode!=='mock'||!fundingSecret||fundingSecret.length<32))throw Error('Funding fixtures require mock Buy and a private event secret.');
+  return { environment,providerMode:'mock',rates,port,databaseUrl,webOrigin,otpPepper,emailMode,mockEmailCode,resend,google,apple,kyc,banks:{mode:bankMode},buy:{mode:buyMode},funding:{mode:fundingMode as 'unavailable'|'mock',mockSecret:fundingMode==='mock'?fundingSecret:undefined} };
 }
 
 function validateDatabase(value: string, environment: RuntimeEnvironment): void {

@@ -4,7 +4,9 @@ iOS and Android app foundation for the Bridle crypto–fiat exchange. The first 
 
 ## Start locally
 
-Module 09's Buy form, network/amount estimate, receiving wallet, payment account, immutable review and idempotent test-order creation are implemented. All executable Buy data is fixture-only; normal sandbox remains unavailable behind the existing KYC gate. Apply migration `0007_buy_drafts.sql`. See the [Buy checkpoint and provider handoff](docs/buy-draft.md). Module 10 consumes the order ID for funding; the guide places Module 11 and 18B before provider-enabled settlement.
+Module 10's transfer instructions, payment report/waiting states, durable event inbox/outbox and controlled crypto-delivery jobs, final success and receipt are implemented with fixtures. Apply `0008_buy_funding.sql`. Normal sandbox funding stays unavailable; Greenstreet access and policies, full 18B/18C and native acceptance remain pending. See the [funding checkpoint](docs/buy-funding.md). Next: Module 11.
+
+Module 09's Buy form, network/amount estimate, receiving wallet, payment account, immutable review and idempotent test-order creation are implemented. All executable Buy data is fixture-only; normal sandbox remains unavailable behind the existing KYC gate. Apply migration `0007_buy_drafts.sql`. See the [Buy checkpoint and provider handoff](docs/buy-draft.md). Module 10 now consumes the order ID through its fixture-only funding flow; full provider-event/operational reconciliation remains required before provider-enabled settlement.
 
 Module 08's saved bank list, add/lookup/confirmation flow, shared Buy/Sell picker and owner-bound bank contracts are implemented with deterministic fixtures. Module 09 connects the Buy parent draft; Sell wiring remains in Module 11. Real Greenstreet lookup is pending; normal sandbox shows bank verification unavailable and does not collect account numbers. Apply migration `0006_bank_accounts.sql`. See the [bank account checkpoint and provider handoff](docs/bank-accounts.md).
 

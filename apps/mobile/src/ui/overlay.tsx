@@ -6,10 +6,10 @@ import { radius, spacing, useTheme } from '../theme';
 import { IconButton, Label } from './core';
 import { Icon } from './Icon';
 
-export function Overlay({ visible, title, onClose, placement = 'sheet', children, headerLeading, hideHeaderTitle,returnFocusRef }: {
+export function Overlay({ visible, title, onClose, placement = 'sheet', children, headerLeading, hideHeaderTitle,returnFocusRef,titleStyle }: {
   visible: boolean; title: string; onClose: () => void; placement?: 'sheet' | 'menu'; children: ReactNode;
   headerLeading?:ReactNode; hideHeaderTitle?:boolean;
-  returnFocusRef?:RefObject<View|null>;
+  returnFocusRef?:RefObject<View|null>;titleStyle?:import('react-native').TextStyle;
 }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -43,7 +43,7 @@ export function Overlay({ visible, title, onClose, placement = 'sheet', children
           <View style={[styles.header,placement==='menu'?{height:36,marginBottom:7}:undefined]}>
             {headerLeading}
             <View ref={titleRef} accessible accessibilityRole="header" accessibilityLabel={title} style={styles.title}>
-              {!hideHeaderTitle&&<Label size="heading" weight="bold" style={placement==='menu'?{fontSize:20,lineHeight:24}:undefined}>{title}</Label>}
+              {!hideHeaderTitle&&<Label size="heading" weight="bold" style={[placement==='menu'?{fontSize:20,lineHeight:24}:undefined,titleStyle]}>{title}</Label>}
             </View>
             {placement==='menu'?<Pressable accessibilityRole="button" accessibilityLabel={'Close '+title} hitSlop={7} onPress={onClose} style={{width:30,height:30,borderRadius:15,backgroundColor:theme.control,alignItems:'center',justifyContent:'center'}}><Icon name="close" color={theme.ink} size={18}/></Pressable>:<IconButton label={'Close ' + title} icon="close" onPress={onClose} />}
           </View>

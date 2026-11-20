@@ -7,7 +7,7 @@ import { Icon } from './Icon';
 
 const thumbWidth = 44;
 
-export function SwipeConfirm({ label, onConfirm, disabled }: { label: string; onConfirm: () => void; disabled?: boolean }) {
+export function SwipeConfirm({ label, onConfirm, disabled, accessibleLabel='Confirm without swiping' }: { label: string; onConfirm: () => void; disabled?: boolean; accessibleLabel?:string }) {
   const theme = useTheme();
   const offset = useRef(new Animated.Value(0)).current;
   const [trackWidth, setTrackWidth] = useState(0);
@@ -47,7 +47,7 @@ export function SwipeConfirm({ label, onConfirm, disabled }: { label: string; on
         </Animated.View>
         <Label size="small" weight="bold" tone={disabled ? 'muted' : 'onAccent'} style={styles.text}>{label}</Label>
       </LinearGradient>
-      <Button label="Confirm without swiping" secondary disabled={disabled} onPress={onConfirm} />
+      <Button label={accessibleLabel} secondary disabled={disabled} onPress={onConfirm} />
     </View>
   );
 }

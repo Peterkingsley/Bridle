@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-20T08:34:13.978Z",
+  "checks": [
+    "Home > full Buy confirmation > server-issued fixture bank instructions; exact reference copy; accessible report has no settlement",
+    "reload and re-entry resume the same owned waiting order",
+    "funded and sending are distinct; non-final delivery cannot show receipt; final matched evidence opens success and immutable receipt",
+    "Done returns Home and the next Buy starts a fresh draft",
+    "light transfer/waiting/success match source styles; wrong reference exposes a distinct proposed review panel",
+    "server expiry removes transfer/report actions and never starts delivery",
+    "failed delivery has no receipt; revoked trading eligibility still allows owned funding history to be read",
+    "320px layout remains within viewport"
+  ],
+  "errors": [],
+  "database": "isolated mock PostgreSQL",
+  "api": "actual Buy/bank/KYC/funding services, private signed fixture events",
+  "nativeAcceptance": false,
+  "realProviderCalls": false
+}

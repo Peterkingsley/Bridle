@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-20",
+  "module": "10",
+  "prompts": [
+    "10A",
+    "10B"
+  ],
+  "status": "Local fixture implementation complete; provider/policy/native acceptance pending",
+  "apiTestsPerEnvironment": 75,
+  "mobileTestsPerEnvironment": 28,
+  "environments": [
+    "mock",
+    "sandbox"
+  ],
+  "failures": 0,
+  "skips": 0,
+  "browser": {
+    "groups": 8,
+    "api": "actual Buy/bank/KYC/funding services, private signed fixture events",
+    "authentication": "injected session identity",
+    "errors": [],
+    "evidence": "module-10-ui/browser-results.json",
+    "checkedAt": "2026-11-20T08:34:13.978Z"
+  },
+  "migration": "0008_buy_funding.sql",
+  "normalSandbox": {
+    "migrationApplied": true,
+    "sessionsPreserved": true,
+    "apiHealth": "ok",
+    "buy": "unavailable",
+    "funding": "unavailable",
+    "kyc": "unavailable",
+    "bank": "unavailable"
+  },
+  "commands": [
+    "npm run lint",
+    "npm run typecheck",
+    "npm test (isolated migrated mock and sandbox databases)",
+    "npm run build:api",
+    "npx expo export --platform all --max-workers 1",
+    "actual-service headless Chrome funding walkthrough"
+  ],
+  "provider": {
+    "selected": "Greenstreet",
+    "partnerAccountReady": false,
+    "realCalls": false,
+    "mode": "explicit mock only; unavailable in normal sandbox"
+  },
+  "nativeAcceptance": false,
+  "boundedFoundation": "Durable fixture inbox/outbox, jobs/leases, idempotency and lookup recovery for Module 10; not completion of all 18B/18C.",
+  "assets": [
+    {
+      "path": "apps/mobile/assets/funding/success-dark.png",
+      "bytes": 13277,
+      "pixelWidth": 288,
+      "pixelHeight": 264,
+      "sha256": "63ae3c9f398bf23f4cde4857f02dec1377384b168aa971fdbefa49420dc9c2f8"
+    },
+    {
+      "path": "apps/mobile/assets/funding/success-light.png",
+      "bytes": 13592,
+      "pixelWidth": 288,
+      "pixelHeight": 264,
+      "sha256": "6835e387fc636d8bb0700b45a1c06030879ac00920004f3c6abdc0403e2dd154"
+    },
+    {
+      "path": "apps/mobile/assets/funding/waiting-dark.png",
+      "bytes": 3193,
+      "pixelWidth": 94,
+      "pixelHeight": 94,
+      "sha256": "0e4261643a2e482c53bd774015d35af4f6451c1d16a80476826aa1a0e04504e2"
+    },
+    {
+      "path": "apps/mobile/assets/funding/waiting-light.png",
+      "bytes": 3122,
+      "pixelWidth": 94,
+      "pixelHeight": 94,
+      "sha256": "cadf8a0c43b1e2dcb4f1edf5a5675c22c6463f6f84b73d0486b4a0c772ab6687"
+    }
+  ],
+  "remaining": [
+    "official partner capability/event/collection/withdrawal/reconciliation docs and sandbox access",
+    "approved activation, fees/limits/expiry/finality/reversal/withdrawal policies",
+    "named operational/review/incident owners, approved chart/fees/holds/compensation, reports/monitoring and full 18B/18C",
+    "Smile ID readiness, privacy/controller/retention terms, final missing-state UI and native acceptance"
+  ],
+  "next": "11 Sell quote and payout-account draft/review"
+}

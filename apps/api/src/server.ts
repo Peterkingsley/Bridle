@@ -20,6 +20,8 @@ import {createBanks} from './banks/service.js';
 import {mockBankAdapter,unavailableBanks} from './providers/banks.js';
 import {createBuy} from './buy/service.js';
 import {mockBuy,unavailableBuy} from './providers/buy.js';
+import {createFunding} from './funding/service.js';
+import {createMockFunding,unavailableFunding} from './providers/funding.js';
 
 try {
   const config = readConfig();
@@ -47,7 +49,9 @@ try {
     adapters:{...(google?{google}:{}),...(apple?{apple}:{})}}):undefined;
   const verification=pool?createVerification(pool,{environment:config.environment,testTradePolicy:config.kyc.testTradePolicy,
     adapter:config.kyc.mode==='mock'?createMockVerification(config.kyc.mockSecret!):unavailableVerification}):undefined;
+  const funding=pool?createFunding(pool,{environment:config.environment,adapter:config.funding.mode==='mock'?createMockFunding(pool,config.funding.mockSecret!):unavailableFunding,verification}):undefined;
   const server = createApp(config, {
+    funding,
     buy:pool?createBuy(pool,{environment:config.environment,adapter:config.buy.mode==='mock'?mockBuy:unavailableBuy,verification}):undefined,
     banks:pool?createBanks(pool,{environment:config.environment,adapter:config.banks.mode==='mock'?mockBankAdapter:unavailableBanks}):undefined,
     rates:createRates({...config.rates,reader:config.rates.mode==='reference'?createReferenceReader({assets:[...new Set(config.rates.pairs.map(p=>p.asset))],fiats:[...new Set(config.rates.pairs.map(p=>p.fiat))],apiKey:config.rates.apiKey}):undefined}),
@@ -57,6 +61,7 @@ try {
     registration,
     challenges,auth,social,verification,
   });
+  if(config.funding.mode==='mock'&&funding){const timer=setInterval(()=>{void funding.tick().catch(()=>console.error('Fixture funding worker cycle failed; durable work remains queued.'));},2000);timer.unref();server.addHook('onClose',async()=>clearInterval(timer));}
   if (pool) server.addHook('onClose', () => pool.end());
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {
     process.once(signal, () => { void server.close(); });

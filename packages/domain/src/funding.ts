@@ -1,0 +1,9 @@
+import type {Money,OrderProjection} from './index.js';
+export interface FundingInstructions {id:string;mode:'mock';providerReference:string;bankName:string;accountName:string;accountNumber:string;paymentReference:string;expected:Money;issuedAt:string;expiresAt:string;}
+export type FundingState='instructions'|'waiting'|'funded'|'sending'|'checking_delivery'|'completed'|'expired'|'under_review'|'failed';
+export type FundingException='wrong_reference'|'wrong_currency'|'underpayment'|'overpayment'|'late_payment'|'duplicate_transfer'|'reversal'|'delivery_mismatch'|'delivery_failed'|'fee_changed'|'eligibility_changed'|'unknown_delivery'|'invalid_destination';
+export interface FundingReceipt {mode:'mock';orderId:string;paid:Money;delivered:Money;asset:string;network:string;address:string;tag:string;paymentReference:string;collectionReference:string;withdrawalReference:string;transactionId:string;completedAt:string;}
+export interface FundingSummary {mode:'mock';order:OrderProjection;state:FundingState;instructions:FundingInstructions|null;reportedAt:string|null;exception:FundingException|null;asset:string;network:string;address:string;tag:string;output:Money;withdrawalReference:string|null;receipt:FundingReceipt|null;serverTime:string;}
+export type FundingErrorCode='FUNDING_UNAVAILABLE'|'FUNDING_NOT_FOUND'|'FUNDING_CONFLICT'|'FUNDING_EXPIRED'|'FUNDING_INVALID_EVENT'|'FUNDING_EVENT_CONFLICT';
+export interface FundingEvent {eventId:string;orderId:string;instructionId:string;kind:'collection_pending'|'collection_confirmed'|'collection_reversed'|'delivery_confirmed'|'delivery_failed';providerReference:string;occurredAt:string;amount:Money;paymentReference:string|null;commandId:string|null;address:string|null;network:string|null;tag:string|null;final:boolean;transactionId:string|null;}
+export interface DeliveryCommand {id:string;orderId:string;instructionId:string;asset:string;network:string;address:string;tag:string;amount:Money;fee:Money;}
