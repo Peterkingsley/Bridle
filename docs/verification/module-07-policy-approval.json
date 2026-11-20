@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-20",
+  "policyVersion": "calculator-2026-11-20",
+  "instruction": "do them all",
+  "interpretation": "Authorization to finish the four listed remaining items, including the existing documented calculator-only policy; communicated to Peter during implementation.",
+  "approvedScope": ["Calculator display precision", "Receive truncation", "Five-minute demand cache/backoff", "Crypto stale at ten minutes and expired at one hour", "FX stale at 36 hours and expired at seven days", "No invented executable fee/spread", "Parsing bounds are not trading limits"],
+  "excludes": ["Third-party commercial licence", "Paid subscription or purchase", "Liquidity partner approval", "Executable trading pricing/limits", "KYC or production activation", "Unobserved native screen-reader acceptance"],
+  "partnerStatus": "Peter confirmed no Greenstreet, Quidax or Yellow Card partner account is ready."
+}

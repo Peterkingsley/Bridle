@@ -126,7 +126,7 @@ export function CalculatorPreview(){
       </>}
     </View>
     <View style={{flexDirection:'row',justifyContent:'space-between'}}><Utility label="Example amounts" buttonRef={amountRef} onPress={()=>open('amount')} disabled={!presets.length}/><Utility label="Refresh rates" onPress={refresh} disabled={loading||catalogLoading}/></View>
-    <HomeLabel numberOfLines={0} fontSize={11} lineHeight={15} tone={estimate.error?'error':'muted'} style={{paddingHorizontal:4*s}} accessibilityRole={estimate.error?'alert':undefined}>
+    <HomeLabel numberOfLines={0} fontSize={11} lineHeight={15} tone={estimate.error?'error':'muted'} style={{paddingHorizontal:4*s}} accessibilityLiveRegion="polite" accessibilityRole={estimate.error?'alert':undefined}>
       {estimate.error||(catalogLoading||loading?'Loading rates…':error||notice||(!ready?catalog.state==='empty'?'No supported pairs are available.':'Rates are currently unavailable.':!currentPair?'This pair is not supported in this mode.':state==='unavailable'?'Rates are currently unavailable.':state==='stale'?'Rates are stale. This estimate may be out of date.':catalog.mode==='mock'?'Sample estimate only. Not a trade quote.':'Reference estimate only. Buy/Sell prices exclude fees and spread.'))}
     </HomeLabel>
     {usable&&selectedRate?.sources.map(source=><Pressable key={source.name} accessibilityRole="link" onPress={()=>void Linking.openURL(source.name==='Powered by CoinGecko'?'https://www.coingecko.com/en/api':'https://frankfurter.dev/')} style={{minHeight:44,justifyContent:'center',paddingHorizontal:4*s}}><HomeLabel numberOfLines={0} fontSize={Math.max(11,10/s)} lineHeight={Math.max(15,14/s)} tone="muted">{source.name} · {source.name==='FX by Frankfurter'?source.asOf.slice(0,10):new Date(source.asOf).toLocaleString()}</HomeLabel></Pressable>)}
@@ -147,7 +147,7 @@ function HomeAmount({label,value,onChange,trailing,result,y,fieldY=181,unit}:{la
     <View style={[homeBox(s,15,fieldY,317,48),{borderRadius:12*s,backgroundColor:result?theme.soft:theme.quiet}]}>
       {!result&&<HomeStroke radius={12} color={theme.line}/>}
       {onChange?<TextInput accessibilityLabel={label+' '+unit} inputMode="decimal" value={value} maxLength={50} onChangeText={onChange} placeholder="0" placeholderTextColor={theme.muted} style={[homeBox(s,12,0,195,48),{fontFamily:font.bold,fontSize:22*s,lineHeight:27*s,includeFontPadding:false,color:theme.ink,padding:0}]}/>:
-        <HomeLabel accessibilityLabel={label+' '+unit} fontSize={22} lineHeight={27} weight="bold" tone={result?'result':'ink'} adjustsFontSizeToFit style={homeBox(s,12,10,195,28)}>{value}</HomeLabel>}{trailing}
+        <HomeLabel testID="calculator-result" accessibilityLabel={label+' '+unit+': '+value} accessibilityLiveRegion="polite" fontSize={22} lineHeight={27} weight="bold" tone={result?'result':'ink'} adjustsFontSizeToFit style={homeBox(s,12,10,195,28)}>{value}</HomeLabel>}{trailing}
     </View>
   </>;
 }

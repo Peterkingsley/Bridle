@@ -1,10 +1,11 @@
 {
-  "checkedAt": "2026-11-19T23:44:26.437Z",
+  "checkedAt": "2026-11-20T06:29:28.648Z",
   "ratesIntercepted": false,
   "accountIdentity": "test fixture",
   "checks": [
     "working app reads actual local reference API, with no rates interception",
     "source attribution and dates appear without sample pricing",
+    "receive accessibility label includes its current amount and unit",
     "all six existing official SVG assets load in the measured 24×24 picker slots",
     "actual reference API supports changing fiat to ZAR"
   ],

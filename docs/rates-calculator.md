@@ -26,9 +26,9 @@ The public keyless endpoint is suitable for development testing, with shared rat
 
 [Frankfurter](https://frankfurter.dev/) returns blended reference rates and explicitly distinguishes them from live trading quotes. The current USD query was checked for all five fiats. Its observation date remains visible even when crypto was updated more recently. No bank/P2P rate, local USDT premium or executable coverage is inferred from that reference.
 
-## Provisional indicative policy — pending product approval
+## Approved calculator-only policy — 20 November 2026
 
-These conservative development choices are implemented for informational estimates, not approved executable pricing:
+Peter's instruction to finish all four remaining Module 07 items approves this existing calculator-only policy. It is versioned as `calculator-2026-11-20` in the shared domain package, and the rate service consumes its cache/age thresholds. These choices govern informational estimates, not executable trading prices or third-party licensing:
 
 | Item | Current behavior |
 | --- | --- |
@@ -48,8 +48,8 @@ Default `BRIDLE_RATES_MODE=unavailable` fails closed. Use `mock` for clearly lab
 
 Validation on 20 November 2026: 43 API and 21 mobile tests passed in each isolated migrated mock and sandbox database, no failures/skips. Twenty browser check groups passed, including every one of the 60 pair/side combinations, both themes, all picker types, 320-pixel layout, invalid/precise input, stale/expiry, mismatched response, empty/restricted catalogs, retry and focus. A separate working-app check used the actual reference API and verified source dates and six loaded coin assets. A direct actual-source check passed all 60 side combinations, with non-tradable responses. No market-price snapshot is persisted in the live-check evidence.
 
-Lint, workspace TypeScript, API build and Android/iOS/web JavaScript exports passed; no new migration or dependency is needed. The existing shared Icon web DOM-property warning and intentional 503 fixture resource errors are recorded, separately from uncaught page errors (none). Native device Back, keyboard and screen-reader acceptance are pending; JavaScript exports are not a signed native installation. The existing sandbox API and normal non-preview Metro remain running.
+Follow-up checks passed 46 API and 21 mobile tests in each isolated database environment after adding the stored-quote guard and versioned policy. The 20 browser groups were rerun, including all 60 pair/side combinations. The receive result now includes its value and unit in its accessible label, and rate/status text uses a polite live region; browser checks confirm the new label. Lint, workspace types, API build and all JavaScript exports passed; no migration/dependency was added. Native Home/reference rendering was observed on Android, but repeated emulator System UI ANRs prevented completion of keyboard, picker Back and TalkBack acceptance even after Peter freed memory and the AVD was restarted. It was stopped gracefully without wiping data. iPhone native acceptance is also open. See the [exact closeout results](verification/module-07-closeout.json). The normal sandbox API and non-preview Metro remain available; a JS export is not native acceptance.
 
 ## Resume
 
-Next is Module 08, Bank Accounts and Account Verification. Independent Module 07 work is complete. Pending: product approval of the provisional display/rounding/refresh policy, production market-data licensing/service plan, and the executable provider's supported country/asset/network/fiat catalog, fee/spread rules, precision, limits, expiry and secure sandbox access. Those executable contracts belong at the 09B/11B quote checkpoints; the founder still needs a provider decision if Greenstreet is also to be replaced for actual trading. Smile ID and Apple dependencies are unchanged.
+Next is Module 08, Bank Accounts and Account Verification. The calculator policy is now approved/versioned; stored-quote preflight safeguards and a concrete [provider/licensing handoff](rates-provider-handoff.md) are prepared. Peter confirmed no liquidity partner account is ready. Production commercial rights/service access and real executable quote integration still require external provider onboarding; no alternative was silently activated. Device outcomes are recorded separately in the closeout report. Those external inputs cannot be supplied by a public calculator price feed. Smile ID and Apple dependencies are unchanged.

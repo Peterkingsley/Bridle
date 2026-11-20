@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-20",
+  "status": "Independent work completed; external access and native acceptance remain open",
+  "policy": {"version": "calculator-2026-11-20", "status": "approved for calculator-only implementation", "record": "module-07-policy-approval.json"},
+  "productionData": {"review": "completed", "activation": "blocked pending suitable commercial/display rights and service choice", "paidPlanCreated": false, "replacementActivated": false, "permissionRequest": "Draft prepared; not sent"},
+  "executableQuotes": {"status": "Stored-quote preflight and tests implemented; no provider integration activated", "partnerStatus": "Peter confirmed no partner account is ready", "publicWriteRouteAdded": false, "financialProviderCallsMade": false},
+  "apiTestsPerEnvironment": 46,
+  "mobileTestsPerEnvironment": 21,
+  "environments": ["mock", "sandbox"],
+  "failures": 0,
+  "skips": 0,
+  "browser": {"checkGroups": 20, "pairSideCombinationsIncluded": 60, "actualApiFocusedChecks": 5, "uncaughtErrors": 0, "receiveAmountAccessibilityLabel": "includes amount and unit; explicitly asserted against the current visible result", "statusLiveRegion": "polite"},
+  "checks": {"lint": "passed", "workspaceTypes": "passed", "apiBuild": "passed", "androidIosWebJavaScriptExports": "passed; max-workers 1", "newMigrations": 0, "newDependencies": 0},
+  "nativeAndroid": {
+    "environment": "Existing signed API 35 debug APK with current Metro JS; original AVD preserved",
+    "observed": ["Signed-in Home restored without automated authentication", "Native calculator rendered actual reference prices and a computed result", "Native accessibility tree exposes editable input with crypto unit"],
+    "failedEnvironment": ["Repeated System UI/Messages ANRs with low host memory", "Peter closed unused apps", "Retried the previously successful 2048 MB/four-core AVD profile", "System UI ANRs recurred; device disappeared once and native test assertions could not complete", "Windows helper activation failed twice: failed to activate captured window"],
+    "keyboardAcceptance": "not verified",
+    "pickerBackAcceptance": "not verified",
+    "talkBackSpeech": "not verified; service disabled",
+    "postFixNativeAccessibility": "not verified; value-inclusive result label was checked in browser",
+    "avdDataWiped": false,
+    "finalState": "Emulator stopped gracefully to free PC resources; account data preserved"
+  },
+  "nativeIos": {"status": "not tested", "needed": "Compatible signed build on Peter's iPhone or an available Mac/simulator; actual keyboard/VoiceOver checks", "membershipPurchased": false},
+  "evidence": {"database": "work/module-07-closeout/database-check.log", "exports": "work/module-07-closeout/export.log", "nativeAttemptScript": "work/module-07-closeout/android-check.ps1", "androidWindowCapture": "work/module-07-closeout/android-current.png (local only; not an acceptance screenshot)", "browser": "module-07-ui/browser-results.json"}
+}

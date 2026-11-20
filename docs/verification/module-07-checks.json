@@ -1,5 +1,6 @@
 {
   "date": "2026-11-20",
+  "followUp": "module-07-closeout.json supersedes the provisional-policy and device follow-up notes in this initial checkpoint",
   "apiTestsPerEnvironment": 43,
   "mobileTestsPerEnvironment": 21,
   "environments": ["mock", "sandbox"],
