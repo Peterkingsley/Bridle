@@ -1,5 +1,11 @@
 # Bridle design map
 
+## Buy/Sell received-amount redesign — 22 November 2026
+
+The Figma desktop design now separates token, network and destination/account actions and removes trade-amount entry. Buy detects fiat received; Sell detects crypto received. Both themes, Home links, original entry IDs, receipt states and exceptions were updated. The editable local backup was saved and independently parsed; cloud synchronization remains unverified. The [design checkpoint](design/received-amount-flows.md), [PNG galleries](design/received-amount-ui/README.md), [native checks](design/received-amount-verification.json) and [saved-source check](design/received-amount-saved-source.json) record the exact scope and prototype limitations. Access Bank / NGN is the basic interactive sample route; other bank choices remain visual states.
+
+This is a design-only revision. App/backend remain at Module 11 fixed-amount fixtures. Implement the revised receipt/intent contract before continuing the old Module 12 prompt unchanged; rate/fee timing and execution policies still require approval. Earlier checkpoints below record the prior implementation.
+
 ## Module 07 calculator — 20 November 2026
 
 The saved editable source was parsed/rendered locally without Figma MCP/API. The current calculator sets have 720 variants per theme; eight representative views are recorded in [the bounded source summary](design/module-07-source.json). The fixed 347 × 329 calculator and its inline crypto/fiat/amount picker layouts reuse current Inter typography, theme tokens and official coin artwork. Buy/Sell moves the crypto picker between You get and You send while preserving supported pairs. Editable amount input supplements the prototype preset view. Source attribution, refresh/examples utilities and runtime loading/error/stale/expired messages are additions below the fixed card; they are not described as existing Figma states. See [rates implementation](rates-calculator.md) and [app evidence](verification/module-07-ui/README.md).

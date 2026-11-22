@@ -1,0 +1,701 @@
+{
+  "date": "2026-11-22",
+  "file": "Bridle — Crypto-Fiat Exchange",
+  "screenCount": 398,
+  "paths": [
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "TRC20",
+      "entry": "211:126594",
+      "instructions": "211:127123",
+      "waiting": "211:127207",
+      "detected": "211:127291",
+      "success": "211:127459"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "BEP20",
+      "entry": "211:126594",
+      "instructions": "211:128137",
+      "waiting": "211:128221",
+      "detected": "211:128305",
+      "success": "211:128473"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "ERC20",
+      "entry": "211:126594",
+      "instructions": "211:129151",
+      "waiting": "211:129235",
+      "detected": "211:129319",
+      "success": "211:129487"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "SOL",
+      "entry": "211:126594",
+      "instructions": "211:130165",
+      "waiting": "211:130249",
+      "detected": "211:130333",
+      "success": "211:130501"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "BTC",
+      "network": "Bitcoin",
+      "entry": "211:126594",
+      "instructions": "211:131279",
+      "waiting": "211:131363",
+      "detected": "211:131447",
+      "success": "211:131615"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "ETH",
+      "network": "ERC20",
+      "entry": "211:126594",
+      "instructions": "211:132404",
+      "waiting": "211:132488",
+      "detected": "211:132572",
+      "success": "211:132740"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "ETH",
+      "network": "Arbitrum",
+      "entry": "211:126594",
+      "instructions": "211:133434",
+      "waiting": "211:133518",
+      "detected": "211:133602",
+      "success": "211:133770"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "ETH",
+      "network": "Base",
+      "entry": "211:126594",
+      "instructions": "211:134464",
+      "waiting": "211:134548",
+      "detected": "211:134632",
+      "success": "211:134800"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "BNB",
+      "network": "BEP20",
+      "entry": "211:126594",
+      "instructions": "211:135593",
+      "waiting": "211:135677",
+      "detected": "211:135761",
+      "success": "211:135929"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "SOL",
+      "network": "Solana",
+      "entry": "211:126594",
+      "instructions": "211:136702",
+      "waiting": "211:136786",
+      "detected": "211:136870",
+      "success": "211:137038"
+    },
+    {
+      "theme": "Dark",
+      "side": "Buy",
+      "asset": "XRP",
+      "network": "XRPL",
+      "entry": "211:126594",
+      "instructions": "211:137979",
+      "waiting": "211:138063",
+      "detected": "211:138147",
+      "success": "211:138315"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "TRC20",
+      "entry": "211:138669",
+      "instructions": "211:139026",
+      "waiting": "211:139109",
+      "detected": "211:139192",
+      "success": "211:139358"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "BEP20",
+      "entry": "211:138669",
+      "instructions": "211:139818",
+      "waiting": "211:139901",
+      "detected": "211:139984",
+      "success": "211:140150"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "ERC20",
+      "entry": "211:138669",
+      "instructions": "211:140610",
+      "waiting": "211:140693",
+      "detected": "211:140776",
+      "success": "211:140942"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "SOL",
+      "entry": "211:138669",
+      "instructions": "211:141402",
+      "waiting": "211:141485",
+      "detected": "211:141568",
+      "success": "211:141734"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "BTC",
+      "network": "Bitcoin",
+      "entry": "211:138669",
+      "instructions": "211:142293",
+      "waiting": "211:142376",
+      "detected": "211:142459",
+      "success": "211:142625"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "ETH",
+      "network": "ERC20",
+      "entry": "211:138669",
+      "instructions": "211:143195",
+      "waiting": "211:143278",
+      "detected": "211:143361",
+      "success": "211:143527"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "ETH",
+      "network": "Arbitrum",
+      "entry": "211:138669",
+      "instructions": "211:143999",
+      "waiting": "211:144082",
+      "detected": "211:144165",
+      "success": "211:144331"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "ETH",
+      "network": "Base",
+      "entry": "211:138669",
+      "instructions": "211:144803",
+      "waiting": "211:144886",
+      "detected": "211:144969",
+      "success": "211:145135"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "BNB",
+      "network": "BEP20",
+      "entry": "211:138669",
+      "instructions": "211:145705",
+      "waiting": "211:145788",
+      "detected": "211:145871",
+      "success": "211:146037"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "SOL",
+      "network": "Solana",
+      "entry": "211:138669",
+      "instructions": "211:146592",
+      "waiting": "211:146675",
+      "detected": "211:146758",
+      "success": "211:146924"
+    },
+    {
+      "theme": "Dark",
+      "side": "Sell",
+      "asset": "XRP",
+      "network": "XRPL",
+      "entry": "211:138669",
+      "instructions": "211:147479",
+      "waiting": "211:147562",
+      "detected": "211:147645",
+      "success": "211:147811"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "TRC20",
+      "entry": "211:148101",
+      "instructions": "211:148582",
+      "waiting": "211:148658",
+      "detected": "211:148734",
+      "success": "211:148886"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "BEP20",
+      "entry": "211:148101",
+      "instructions": "211:149524",
+      "waiting": "211:149600",
+      "detected": "211:149676",
+      "success": "211:149828"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "ERC20",
+      "entry": "211:148101",
+      "instructions": "211:150466",
+      "waiting": "211:150542",
+      "detected": "211:150618",
+      "success": "211:150770"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "USDT",
+      "network": "SOL",
+      "entry": "211:148101",
+      "instructions": "211:151408",
+      "waiting": "211:151484",
+      "detected": "211:151560",
+      "success": "211:151712"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "BTC",
+      "network": "Bitcoin",
+      "entry": "211:148101",
+      "instructions": "211:152442",
+      "waiting": "211:152518",
+      "detected": "211:152594",
+      "success": "211:152746"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "ETH",
+      "network": "ERC20",
+      "entry": "211:148101",
+      "instructions": "211:153487",
+      "waiting": "211:153563",
+      "detected": "211:153639",
+      "success": "211:153791"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "ETH",
+      "network": "Arbitrum",
+      "entry": "211:148101",
+      "instructions": "211:154445",
+      "waiting": "211:154521",
+      "detected": "211:154597",
+      "success": "211:154749"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "ETH",
+      "network": "Base",
+      "entry": "211:148101",
+      "instructions": "211:155403",
+      "waiting": "211:155479",
+      "detected": "211:155555",
+      "success": "211:155707"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "BNB",
+      "network": "BEP20",
+      "entry": "211:148101",
+      "instructions": "211:156452",
+      "waiting": "211:156528",
+      "detected": "211:156604",
+      "success": "211:156756"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "SOL",
+      "network": "Solana",
+      "entry": "211:148101",
+      "instructions": "211:157481",
+      "waiting": "211:157557",
+      "detected": "211:157633",
+      "success": "211:157785"
+    },
+    {
+      "theme": "Light",
+      "side": "Buy",
+      "asset": "XRP",
+      "network": "XRPL",
+      "entry": "211:148101",
+      "instructions": "211:158662",
+      "waiting": "211:158738",
+      "detected": "211:158814",
+      "success": "211:158966"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "TRC20",
+      "entry": "211:159312",
+      "instructions": "211:159637",
+      "waiting": "211:159712",
+      "detected": "211:159787",
+      "success": "211:159937"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "BEP20",
+      "entry": "211:159312",
+      "instructions": "211:160373",
+      "waiting": "211:160448",
+      "detected": "211:160523",
+      "success": "211:160673"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "ERC20",
+      "entry": "211:159312",
+      "instructions": "211:161109",
+      "waiting": "211:161184",
+      "detected": "211:161259",
+      "success": "211:161409"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "USDT",
+      "network": "SOL",
+      "entry": "211:159312",
+      "instructions": "211:161845",
+      "waiting": "211:161920",
+      "detected": "211:161995",
+      "success": "211:162145"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "BTC",
+      "network": "Bitcoin",
+      "entry": "211:159312",
+      "instructions": "211:162672",
+      "waiting": "211:162747",
+      "detected": "211:162822",
+      "success": "211:162972"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "ETH",
+      "network": "ERC20",
+      "entry": "211:159312",
+      "instructions": "211:163510",
+      "waiting": "211:163585",
+      "detected": "211:163660",
+      "success": "211:163810"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "ETH",
+      "network": "Arbitrum",
+      "entry": "211:159312",
+      "instructions": "211:164258",
+      "waiting": "211:164333",
+      "detected": "211:164408",
+      "success": "211:164558"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "ETH",
+      "network": "Base",
+      "entry": "211:159312",
+      "instructions": "211:165006",
+      "waiting": "211:165081",
+      "detected": "211:165156",
+      "success": "211:165306"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "BNB",
+      "network": "BEP20",
+      "entry": "211:159312",
+      "instructions": "211:165844",
+      "waiting": "211:165919",
+      "detected": "211:165994",
+      "success": "211:166144"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "SOL",
+      "network": "Solana",
+      "entry": "211:159312",
+      "instructions": "211:166667",
+      "waiting": "211:166742",
+      "detected": "211:166817",
+      "success": "211:166967"
+    },
+    {
+      "theme": "Light",
+      "side": "Sell",
+      "asset": "XRP",
+      "network": "XRPL",
+      "entry": "211:159312",
+      "instructions": "211:167490",
+      "waiting": "211:167565",
+      "detected": "211:167640",
+      "success": "211:167790"
+    }
+  ],
+  "homeLinksUpdated": 20,
+  "homeLinks": [
+    {
+      "home": "5:38732",
+      "side": "Buy",
+      "target": "211:148101"
+    },
+    {
+      "home": "5:38732",
+      "side": "Sell",
+      "target": "211:159312"
+    },
+    {
+      "home": "5:39311",
+      "side": "Buy",
+      "target": "211:148101"
+    },
+    {
+      "home": "5:39311",
+      "side": "Sell",
+      "target": "211:159312"
+    },
+    {
+      "home": "5:36266",
+      "side": "Buy",
+      "target": "211:126594"
+    },
+    {
+      "home": "5:36266",
+      "side": "Sell",
+      "target": "211:138669"
+    },
+    {
+      "home": "5:37062",
+      "side": "Buy",
+      "target": "211:126594"
+    },
+    {
+      "home": "5:37062",
+      "side": "Sell",
+      "target": "211:138669"
+    },
+    {
+      "home": "2:2650",
+      "side": "Buy",
+      "target": "211:148101"
+    },
+    {
+      "home": "2:2650",
+      "side": "Sell",
+      "target": "211:159312"
+    },
+    {
+      "home": "2:4",
+      "side": "Buy",
+      "target": "211:126594"
+    },
+    {
+      "home": "2:4",
+      "side": "Sell",
+      "target": "211:138669"
+    },
+    {
+      "home": "47:57754",
+      "side": "Buy",
+      "target": "211:126594"
+    },
+    {
+      "home": "47:57754",
+      "side": "Sell",
+      "target": "211:138669"
+    },
+    {
+      "home": "47:57904",
+      "side": "Buy",
+      "target": "211:126594"
+    },
+    {
+      "home": "47:57904",
+      "side": "Sell",
+      "target": "211:138669"
+    },
+    {
+      "home": "47:58227",
+      "side": "Buy",
+      "target": "211:148101"
+    },
+    {
+      "home": "47:58227",
+      "side": "Sell",
+      "target": "211:159312"
+    },
+    {
+      "home": "47:58377",
+      "side": "Buy",
+      "target": "211:148101"
+    },
+    {
+      "home": "47:58377",
+      "side": "Sell",
+      "target": "211:159312"
+    }
+  ],
+  "sections": [
+    {
+      "id": "211:126004",
+      "name": "Trade v2 · Shared components and design notes"
+    },
+    {
+      "id": "211:126212",
+      "name": "Trade v2 · Supporting states"
+    },
+    {
+      "id": "211:126593",
+      "name": "CURRENT · Buy · Auto-detected amount · Dark"
+    },
+    {
+      "id": "211:138668",
+      "name": "CURRENT · Sell · Auto-detected amount · Dark"
+    },
+    {
+      "id": "211:148100",
+      "name": "CURRENT · Buy · Auto-detected amount · Light"
+    },
+    {
+      "id": "211:159311",
+      "name": "CURRENT · Sell · Auto-detected amount · Light"
+    },
+    {
+      "id": "211:168071",
+      "name": "Trade v2 · Exceptions and implementation handoff"
+    }
+  ],
+  "entryFrames": [
+    {
+      "nodeId": "211:126594",
+      "name": "Buy · Received amount · Dark"
+    },
+    {
+      "nodeId": "211:138669",
+      "name": "Sell · Received amount · Dark"
+    },
+    {
+      "nodeId": "211:148101",
+      "name": "Buy · Received amount · Light"
+    },
+    {
+      "nodeId": "211:159312",
+      "name": "Sell · Received amount · Light"
+    }
+  ],
+  "scrollAdjusted": [],
+  "badAmount": [],
+  "brokenLinks": [],
+  "boundNodes": 1892,
+  "prototypeScope": {
+    "interactiveBank": "Access Bank / NGN",
+    "otherBanks": "Visible design states; not interactive in this basic prototype",
+    "planLimit": "Multiple-action reactions unavailable on current Figma plan"
+  },
+  "appCodeChanged": false,
+  "prototypeOnly": true,
+  "realProviderCalls": 0,
+  "cloudSync": "Not verified; desktop connection notice observed",
+  "oldEntriesUpdated": [
+    {
+      "id": "2:812",
+      "name": "Buy · Select token · Current",
+      "current": "211:126594"
+    },
+    {
+      "id": "2:1467",
+      "name": "Sell · Select token · Current",
+      "current": "211:138669"
+    },
+    {
+      "id": "5:43301",
+      "name": "Buy · Select token · Current · Light",
+      "current": "211:148101"
+    },
+    {
+      "id": "5:45573",
+      "name": "Sell · Select token · Current · Light",
+      "current": "211:159312"
+    }
+  ],
+  "polish": {
+    "duplicateThemeIconsRemoved": true,
+    "groupedMoneyLabels": true,
+    "legacyEntriesUpdated": 4,
+    "basicPrototypeNoteAdded": true
+  },
+  "exportFrames": [
+    {
+      "id": "212:172282",
+      "name": "Buy v2 · Review gallery"
+    },
+    {
+      "id": "212:172513",
+      "name": "Sell v2 · Review gallery"
+    },
+    {
+      "id": "212:175330",
+      "name": "Buy v2 · Review gallery · Light"
+    },
+    {
+      "id": "212:175561",
+      "name": "Sell v2 · Review gallery · Light"
+    }
+  ]
+}

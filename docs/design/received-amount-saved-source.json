@@ -1,0 +1,51 @@
+{
+  "file": "Bridle-received-amount-2026-11-22.fig",
+  "bytes": 2151942,
+  "sha256": "3969eecf9c89fad8f2cbcd98d8afa2ca30318eea949b2b8a48b453c58bcacad7",
+  "nodes": 98207,
+  "sections": [
+    {
+      "id": "211:126593",
+      "name": "CURRENT · Buy · Auto-detected amount · Dark"
+    },
+    {
+      "id": "211:138668",
+      "name": "CURRENT · Sell · Auto-detected amount · Dark"
+    },
+    {
+      "id": "211:148100",
+      "name": "CURRENT · Buy · Auto-detected amount · Light"
+    },
+    {
+      "id": "211:159311",
+      "name": "CURRENT · Sell · Auto-detected amount · Light"
+    }
+  ],
+  "framesInCurrentSections": 384,
+  "entries": [
+    {
+      "id": "211:126594",
+      "name": "Buy v2 · Select token"
+    },
+    {
+      "id": "211:138669",
+      "name": "Sell v2 · Select token"
+    },
+    {
+      "id": "211:148101",
+      "name": "Buy v2 · Select token · Light"
+    },
+    {
+      "id": "211:159312",
+      "name": "Sell v2 · Select token · Light"
+    }
+  ],
+  "badAmount": [],
+  "archive": [
+    {
+      "id": "212:174935",
+      "name": "ARCHIVE · Previous amount-entry screens · 22 Nov 2026"
+    }
+  ],
+  "scope": "Local saved-source structure only; not runtime, provider or cloud-sync acceptance"
+}
