@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-11-22T16:38:28.888Z",
+  "module": "11A/11B",
+  "status": "local-fixture-implemented",
+  "baselineCommit": "833128b78fa1e4fc2a2afa3a1e3c439aa441d5ef",
+  "tests": {
+    "isolatedMock": {
+      "api": 85,
+      "mobile": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedSandbox": {
+      "api": 85,
+      "mobile": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browserGroups": 10,
+    "browserErrors": [],
+    "lint": "passed",
+    "workspaceTypes": "passed",
+    "apiBuild": "passed",
+    "javascriptExports": [
+      "android",
+      "ios",
+      "web"
+    ]
+  },
+  "database": {
+    "migration": "0009_sell_drafts.sql",
+    "normalSandboxApplied": true,
+    "sessionsPreserved": true,
+    "financialModes": {
+      "kyc": "unavailable",
+      "banks": "unavailable",
+      "buy": "unavailable",
+      "sell": "unavailable",
+      "funding": "unavailable"
+    }
+  },
+  "boundaries": {
+    "realProviderCalls": false,
+    "realFundsMoved": false,
+    "depositAddressCreated": false,
+    "nativeAcceptance": false,
+    "iphone": "deferred by Peter",
+    "android": "Prior recurring emulator System UI freezes and null accessibility roots remain blocked; emulator not restarted for Module 11",
+    "newUiCopyApproval": "pending",
+    "provider": "Greenstreet selected; no partner account ready",
+    "fixturePolicy": "provisional; not approved executable pricing or launch policy",
+    "module12": "not started"
+  },
+  "evidence": {
+    "browser": "module-11-ui/browser-results.json",
+    "source": "../design/module-11-source.json",
+    "screenshots": "module-11-ui/README.md"
+  },
+  "next": "Module 12 Sell deposit instructions and lifecycle"
+}

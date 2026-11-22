@@ -1,7 +1,7 @@
-import type { AuthErrorCode,SessionCredentials,VerificationErrorCode,BankErrorCode,BuyErrorCode,FundingErrorCode } from '@bridle/domain';
+import type { AuthErrorCode,SessionCredentials,VerificationErrorCode,BankErrorCode,BuyErrorCode,FundingErrorCode,SellErrorCode } from '@bridle/domain';
 
 export class AccountError extends Error {
-  constructor(public code:AuthErrorCode|VerificationErrorCode|BankErrorCode|BuyErrorCode|FundingErrorCode,message:string,public retryAfter?:number,public status?:number){super(message);}
+  constructor(public code:AuthErrorCode|VerificationErrorCode|BankErrorCode|BuyErrorCode|FundingErrorCode|SellErrorCode,message:string,public retryAfter?:number,public status?:number){super(message);}
 }
 export function createAccountClient(options:{baseUrl:()=>string|undefined;fetcher?:typeof fetch;
   storage:{read:()=>Promise<SessionCredentials|null>;write:(value:SessionCredentials)=>Promise<void>;clear:()=>Promise<void>;requiresTokens:boolean};onExpired:()=>void}) {
@@ -48,7 +48,7 @@ export function createAccountClient(options:{baseUrl:()=>string|undefined;fetche
     async request<T>(path:string,body?:unknown,signal?:AbortSignal):Promise<T> {
       try{return await raw<T>(path,body,signal);}
       catch(error){
-        const protectedPath=path==='/v1/session'||path==='/v1/home'||path.startsWith('/v1/auth/sessions')||path==='/v1/banks'||path.startsWith('/v1/banks?')||path==='/v1/bank-accounts'||path.startsWith('/v1/bank-accounts/')||path.startsWith('/v1/buy/');
+        const protectedPath=path==='/v1/session'||path==='/v1/home'||path.startsWith('/v1/auth/sessions')||path==='/v1/banks'||path.startsWith('/v1/banks?')||path==='/v1/bank-accounts'||path.startsWith('/v1/bank-accounts/')||path.startsWith('/v1/buy/')||path.startsWith('/v1/sell/');
         if(!(error instanceof AccountError)||error.code!=='AUTHENTICATION_REQUIRED'||!protectedPath)throw error;
         await renew();
         try{return await raw<T>(path,body,signal);}

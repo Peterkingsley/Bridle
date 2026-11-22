@@ -17,9 +17,9 @@ test('concurrent expired requests share one renewal and store both rotated crede
     if(String(url).endsWith('/refresh')){renewals++;await gate;return json({sessionToken:'new-access',refreshToken:'new-refresh'});}
     return (request?.headers as Record<string,string>).Authorization==='Bearer new-access'?json({userId:'verified-user'}):denied();
   }});
-  const first=client.request('/v1/session'),second=client.request('/v1/home'),bank=client.request('/v1/bank-accounts'),buy=client.request('/v1/buy/draft');
+  const first=client.request('/v1/session'),second=client.request('/v1/home'),bank=client.request('/v1/bank-accounts'),buy=client.request('/v1/buy/draft'),sell=client.request('/v1/sell/draft');
   await new Promise(resolve=>setTimeout(resolve,10));release();
-  assert.deepEqual(await Promise.all([first,second,bank,buy]),[{userId:'verified-user'},{userId:'verified-user'},{userId:'verified-user'},{userId:'verified-user'}]);
+  assert.deepEqual(await Promise.all([first,second,bank,buy,sell]),[{userId:'verified-user'},{userId:'verified-user'},{userId:'verified-user'},{userId:'verified-user'},{userId:'verified-user'}]);
   assert.equal(renewals,1);assert.equal(expired,0);
   assert.deepEqual(await storage.read(),{sessionToken:'new-access',refreshToken:'new-refresh'});
 });

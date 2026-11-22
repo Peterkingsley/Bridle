@@ -1,0 +1,10 @@
+import type {SellDraft,SellDraftInput,SellPair,SellEstimate} from '@bridle/domain';
+import {accountRequest} from '../auth/api';
+import {checkedSellDraft} from './model';
+export const sellCatalog=(signal?:AbortSignal)=>accountRequest<{mode:'mock'|'unavailable';available:boolean;pairs:SellPair[]}>('/v1/sell/catalog',undefined,signal);
+export const resumeSell=async(signal?:AbortSignal)=>checkedSellDraft(await accountRequest<SellDraft>('/v1/sell/draft',undefined,signal));
+export const newSell=async()=>checkedSellDraft(await accountRequest<SellDraft>('/v1/sell/drafts',{}));
+export const saveSell=async(d:SellDraft,input:SellDraftInput)=>checkedSellDraft(await accountRequest<SellDraft>('/v1/sell/drafts/'+d.id,{revision:d.revision,...input}));
+export const estimateSell=(pairId:string,amount:string,signal?:AbortSignal)=>accountRequest<SellEstimate>('/v1/sell/estimate',{pairId,amount},signal);
+export const quoteSell=async(d:SellDraft)=>checkedSellDraft(await accountRequest<SellDraft>('/v1/sell/drafts/'+d.id+'/quote',{revision:d.revision}));
+export const confirmSell=async(d:SellDraft)=>{if(!d.quote)throw Error('Review a current quote first.');return checkedSellDraft(await accountRequest<SellDraft>('/v1/sell/drafts/'+d.id+'/confirm',{revision:d.revision,quoteId:d.quote.snapshot.id,quoteVersion:d.quote.snapshot.version,idempotencyKey:d.confirmationKey,consent:true}));};

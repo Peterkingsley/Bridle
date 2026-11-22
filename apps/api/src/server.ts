@@ -1,3 +1,5 @@
+import {createSell} from './sell/service.js';
+import {mockSell,unavailableSell} from './providers/sell.js';
 import { Pool } from 'pg';
 import { readFile } from 'node:fs/promises';
 import { createApp } from './app.js';
@@ -52,6 +54,7 @@ try {
   const funding=pool?createFunding(pool,{environment:config.environment,adapter:config.funding.mode==='mock'?createMockFunding(pool,config.funding.mockSecret!):unavailableFunding,verification}):undefined;
   const server = createApp(config, {
     funding,
+    sell:pool?createSell(pool,{environment:config.environment,adapter:config.sell.mode==='mock'?mockSell:unavailableSell,verification}):undefined,
     buy:pool?createBuy(pool,{environment:config.environment,adapter:config.buy.mode==='mock'?mockBuy:unavailableBuy,verification}):undefined,
     banks:pool?createBanks(pool,{environment:config.environment,adapter:config.banks.mode==='mock'?mockBankAdapter:unavailableBanks}):undefined,
     rates:createRates({...config.rates,reader:config.rates.mode==='reference'?createReferenceReader({assets:[...new Set(config.rates.pairs.map(p=>p.asset))],fiats:[...new Set(config.rates.pairs.map(p=>p.fiat))],apiKey:config.rates.apiKey}):undefined}),

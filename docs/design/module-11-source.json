@@ -1,0 +1,84 @@
+{
+  "source": "work/module-05/Bridle-KYC-approved-2026-11-19.fig",
+  "sha256": "ab76b4ac5ce4dfd1347ee0ecd7e1b8729ae0994fb1771fa26f700f5756e3f020",
+  "readAt": "2026-11-22",
+  "method": "Parse and render saved editable local Figma backup; no Figma MCP/API, source edit or cloud sync",
+  "frames": [
+    {
+      "id": "2:1467",
+      "name": "Sell · Token, network and amount",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:45573",
+      "name": "Sell · Token, network and amount · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:1696",
+      "name": "Sell · Enter amount",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:1776",
+      "name": "Sell · Payout account",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "2:1871",
+      "name": "Sell · Review",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    },
+    {
+      "id": "5:45919",
+      "name": "Sell · USDT / TRC20 · Review · Light",
+      "size": {
+        "x": 400,
+        "y": 820
+      }
+    }
+  ],
+  "measurements": {
+    "sourceFrame": [
+      400,
+      820
+    ],
+    "appViewport": [
+      389,
+      777
+    ],
+    "horizontalPadding": 20,
+    "amountPanelPadding": 14,
+    "amountPanelRadius": 19,
+    "amountFontSize": 30,
+    "reviewPanelRadius": 17,
+    "reviewPanelPadding": 20,
+    "formContinueHeight": 51,
+    "reviewConfirmHeight": 56
+  },
+  "artwork": "Existing official coin SVG assets; 24px form picker and 44px review artwork slots",
+  "adaptations": [
+    "Explicit test-only labels and provisional limits",
+    "Masked beneficiary instead of full sample bank number",
+    "Separate fee/spread and account-name disclosure",
+    "Expiry/requote/error/recovery/unavailable states",
+    "Prepared-intent handoff without deposit instructions",
+    "Lightning excluded pending provider invoice rules"
+  ],
+  "approval": "Added states/copy and executable policies remain pending; Module 10 exception-panel approval is not reused."
+}

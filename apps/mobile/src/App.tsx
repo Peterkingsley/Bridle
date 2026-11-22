@@ -1,3 +1,4 @@
+import {SellFlow,hasExistingSellOrder} from './sell/SellFlow';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, BackHandler, Platform, Pressable, ScrollView,StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -100,7 +101,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   const back = () => {
     if (busy || !ready) return false;
     if (['signUp','logIn','recovery'].includes(route) && signupBack.current) { signupBack.current(); return true; }
-    if ((route==='banks'||route==='buy')&&bankBack.current){bankBack.current();return true;}
+    if ((route==='banks'||route==='buy'||route==='sell')&&bankBack.current){bankBack.current();return true;}
     if (route === 'identity') { setRoute('home'); return true; }
     if (route in destinations) { setRoute('home'); return true; }
     const previous = entryBack(route as EntryRoute, slide);
@@ -205,6 +206,8 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     const bankPreviewOrigin=preview==='banks'&&(process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW==='buy'||process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW==='sell')?process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW:undefined;
     screen=<BankAccountFlow key={account?.userId??'preview'} back={()=>setRoute(bankReturn)} onTheme={switchTheme} bindBack={bindBankBack}
       origin={bankPreviewOrigin} scope={bankPreviewOrigin?{country:'NG',currency:'NGN'}:undefined} onSelected={bankPreviewOrigin?()=>setRoute('home'):undefined}/>;
+  } else if(route==='sell') {
+    screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity} existingOrder={hasExistingSellOrder}><SellFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
   } else if(route==='buy') {
     screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity} existingOrder={hasExistingBuyOrder}><BuyFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
   } else {
@@ -222,7 +225,6 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
         <Button label="Log out" loading={busy} onPress={()=>void logout()}/>
       </>}
     </ScrollView>;
-    if(route==='sell')screen=<TradeGate key={route} back={()=>setRoute('home')} verify={openIdentity}>{screen}</TradeGate>;
   }
   return <SafeAreaProvider>
     <ThemeContext.Provider value={theme}>

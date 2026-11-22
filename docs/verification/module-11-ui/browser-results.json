@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-22T16:38:28.888Z",
+  "checks": [
+    "Home Sell entry, empty/disabled state and six official 24px asset images render",
+    "network change updates exact fiat fee/net; excessive token precision is blocked; payout picker filters currency",
+    "Back retains exact crypto amount; review uses immutable quote, fees/spread and masked beneficiary; reload resumes review",
+    "expiry disables confirmation; changed fiat fee appears in a replacement quote requiring a separate confirmation",
+    "lost confirmation response/reload recovers one owned order and intent with no address, deposit, conversion or payout",
+    "new test sale clears old terms; light theme and Add bank return preserve exact 18-decimal ETH amount, network and new payout selection",
+    "USD scope retains same-token amount but clears incompatible beneficiary and offers only US/USD accounts",
+    "empty eligible bank list cannot reach review",
+    "provider estimate failure has no fallback; recovery and 320px layout work",
+    "unavailable financial mode hides inputs and executable quotes"
+  ],
+  "errors": [],
+  "database": "isolated mock PostgreSQL",
+  "api": "actual Sell/bank/KYC Fastify services, signed fixture verification",
+  "authentication": "injected session identity",
+  "nativeAcceptance": false,
+  "realProviderCalls": false
+}
