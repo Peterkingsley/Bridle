@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-22",
+  "uiApproval": {
+    "by": "Peter",
+    "states": [
+      "expired",
+      "failed",
+      "under_review",
+      "checking_delivery"
+    ],
+    "wordingApproved": true,
+    "financialPolicyApproval": false
+  },
+  "android": {
+    "status": "blocked by recurring emulator System UI ANR",
+    "avd": "Bridle_Sandbox",
+    "apiLevel": 35,
+    "build": {
+      "built": "2026-11-22",
+      "apkBytes": 61627959,
+      "sha256": "05075b2232f2117b217a2b488c6228eb007dc155a162a9e37b7b0f23f6b8dca7",
+      "clipboardNativeIncluded": true,
+      "architecture": "x86_64",
+      "build": "signed debug, locally compiled offline",
+      "result": "281 tasks; 35 executed, 246 up-to-date; BUILD SUCCESSFUL"
+    },
+    "installed": true,
+    "observed": [
+      "Native Home and existing Buy entry reached the server-issued test transfer sheet",
+      "The native transfer sheet rendered; screenshot saved"
+    ],
+    "accepted": false,
+    "notVerified": [
+      "native clipboard round trip",
+      "hardware Back and receipt dismissal",
+      "background/cold-relaunch completion",
+      "full native exception-state walkthrough",
+      "TalkBack speech/focus and complete accessibility acceptance"
+    ],
+    "testEnvironment": "isolated mock PostgreSQL/Fastify; injected fixture session; no real provider calls",
+    "recoveryAttempts": [
+      "1536 MB guest RAM and windowed ANGLE software graphics",
+      "System UI close/restart and app relaunch",
+      "after user closed unused apps",
+      "same AVD at 2048 MB without desktop window and using SwiftShader"
+    ],
+    "failure": "System UI is not responding recurred; UiAutomator repeatedly returned null root/no fresh usable tree. No reliable end-to-end pass recorded.",
+    "runtimeStopped": true
+  },
+  "iPhone": {
+    "status": "deferred by Peter on 2026-11-22",
+    "nativeAcceptance": false,
+    "voiceOverTested": false
+  },
+  "overallNativeAcceptance": false
+}

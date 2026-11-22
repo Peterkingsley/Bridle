@@ -84,5 +84,17 @@
     "named operational/review/incident owners, approved chart/fees/holds/compensation, reports/monitoring and full 18B/18C",
     "Smile ID readiness, privacy/controller/retention terms, final missing-state UI and native acceptance"
   ],
-  "next": "11 Sell quote and payout-account draft/review"
+  "next": "11 Sell quote and payout-account draft/review",
+  "followUp": {
+    "date": "2026-11-22",
+    "approvedUIStates": [
+      "expired",
+      "failed",
+      "under_review",
+      "checking_delivery"
+    ],
+    "android": "Rebuilt/installed with native clipboard; transfer sheet observed; full native checks blocked by recurring System UI ANR",
+    "iPhone": "Deferred by user",
+    "evidence": "module-10-device/results.json"
+  }
 }

@@ -97,5 +97,23 @@
     "Funded/sending/checking/expired/review/failure/loading/unavailable panels, safe refresh/resume controls and in-app receipt are proposed additions needing final copy/UI approval.",
     "Success uses final server receipt, exact money and three completed steps; no invented rewards or XP.",
     "400px source success adapts to 389px/320px widths without wrapping the title or clipping controls."
+  ],
+  "approvals": [
+    {
+      "date": "2026-11-22",
+      "by": "Peter",
+      "scope": [
+        "expired panel and wording",
+        "failed panel and wording",
+        "under-review panel and wording",
+        "unknown-delivery panel and wording"
+      ],
+      "excludes": [
+        "financial policies",
+        "provider activation",
+        "other unapproved states",
+        "native device acceptance"
+      ]
+    }
   ]
 }
