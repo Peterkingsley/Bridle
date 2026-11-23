@@ -6,6 +6,8 @@ The Figma desktop design now separates token, network and destination/account ac
 
 This is a design-only revision. App/backend remain at Module 11 fixed-amount fixtures. Implement the revised receipt/intent contract before continuing the old Module 12 prompt unchanged; rate/fee timing and execution policies still require approval. Earlier checkpoints below record the prior implementation.
 
+Waiting-screen follow-up, 23 November: the [current preview](design/received-amount-ui/waiting-reference.png) uses the original conversion illustration and centered status with no amount, applied to all 44 current paths. The editable visual backup is verified. The payment-details footer reaction remains pending desktop recovery and re-verification; see the handoff for the exact saved source and checks.
+
 ## Module 07 calculator — 20 November 2026
 
 The saved editable source was parsed/rendered locally without Figma MCP/API. The current calculator sets have 720 variants per theme; eight representative views are recorded in [the bounded source summary](design/module-07-source.json). The fixed 347 × 329 calculator and its inline crypto/fiat/amount picker layouts reuse current Inter typography, theme tokens and official coin artwork. Buy/Sell moves the crypto picker between You get and You send while preserving supported pairs. Editable amount input supplements the prototype preset view. Source attribution, refresh/examples utilities and runtime loading/error/stale/expired messages are additions below the fixed card; they are not described as existing Figma states. See [rates implementation](rates-calculator.md) and [app evidence](verification/module-07-ui/README.md).
