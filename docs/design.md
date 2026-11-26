@@ -1,12 +1,16 @@
 # Bridle design map
 
+## Transaction-success design — 26 November 2026
+
+All 44 current Buy/Sell success screens now use the original compact confirmation layout with the confirmed amount, crypto quantity, network/date summary, completion timeline and View Details/Done actions. The full receipt stays available behind View Details. Waiting-screen links were repaired. [Current success preview](design/received-amount-ui/success-reference.png), [saved-source checks](design/success-saved-source-verification.json) and [design handoff](design/received-amount-flows.md). The editable backup is verified locally; cloud sync is unverified. App/backend are unchanged.
+
 ## Buy/Sell received-amount redesign — 22 November 2026
 
 The Figma desktop design now separates token, network and destination/account actions and removes trade-amount entry. Buy detects fiat received; Sell detects crypto received. Both themes, Home links, original entry IDs, receipt states and exceptions were updated. The editable local backup was saved and independently parsed; cloud synchronization remains unverified. The [design checkpoint](design/received-amount-flows.md), [PNG galleries](design/received-amount-ui/README.md), [native checks](design/received-amount-verification.json) and [saved-source check](design/received-amount-saved-source.json) record the exact scope and prototype limitations. Access Bank / NGN is the basic interactive sample route; other bank choices remain visual states.
 
 This is a design-only revision. App/backend remain at Module 11 fixed-amount fixtures. Implement the revised receipt/intent contract before continuing the old Module 12 prompt unchanged; rate/fee timing and execution policies still require approval. Earlier checkpoints below record the prior implementation.
 
-Waiting-screen follow-up, 23 November: the [current preview](design/received-amount-ui/waiting-reference.png) uses the original conversion illustration and centered status with no amount, applied to all 44 current paths. The editable visual backup is verified. The payment-details footer reaction remains pending desktop recovery and re-verification; see the handoff for the exact saved source and checks.
+Waiting-screen follow-up, 23 November: the [current preview](design/received-amount-ui/waiting-reference.png) uses the original conversion illustration and centered status with no amount, applied to all 44 current paths. The editable visual backup is verified. The payment-details footer links were repaired and structurally verified on 26 November; see the handoff for saved sources and checks.
 
 ## Module 07 calculator — 20 November 2026
 

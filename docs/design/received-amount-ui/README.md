@@ -13,4 +13,8 @@ Access Bank / NGN is the interactive sample bank route. Other bank choices are v
 
 The [current waiting-screen preview](waiting-reference.png) supersedes the waiting layout in the earlier galleries above. Buy and Sell now reuse the original conversion illustration with centered waiting copy and no amount or amount-summary card, in both themes. Buy reverses the artwork direction to bank → crypto; Sell keeps crypto → bank. This is a Figma-only change; the app is unchanged.
 
-The visual revision is saved locally. The new footer's payment-details prototype reaction remains pending after Figma stopped responding during the repair; see the [checkpoint](../received-amount-flows.md).
+The visual revision is saved locally. The 26 November revision repaired and structurally verified the payment-details links; see the [checkpoint](../received-amount-flows.md).
+
+## Success-screen revision
+
+The [current success-screen preview](success-reference.png) supersedes the success layout in the earlier galleries above. All 44 Buy/Sell paths reuse the original success badge, centered title, confirmed amount and crypto quantity, network/date summary, completed timeline and View Details/Done actions. Both themes were visually inspected. Values and dates are prototype samples; app code is unchanged.
