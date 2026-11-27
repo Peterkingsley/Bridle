@@ -55,6 +55,27 @@ export function createAccountClient(options:{baseUrl:()=>string|undefined;fetche
         catch(retryError){if(retryError instanceof AccountError&&retryError.code==='AUTHENTICATION_REQUIRED')await expire();throw retryError;}
       }
     },
+    async download(path:string,accept:string):Promise<Response> {
+      const send=async()=>{
+        const base=options.baseUrl();
+        if(!base)throw new AccountError('SERVICE_UNAVAILABLE','Account access is currently unavailable. Please try again later.');
+        const credentials=await options.storage.read();
+        const response=await fetcher(base.replace(/\/$/,'')+path,{method:'GET',credentials:'include',headers:{Accept:accept,...(credentials?.sessionToken?{Authorization:'Bearer '+credentials.sessionToken}:{})}});
+        if(response.ok)return response;
+        let result:unknown;
+        try{result=await response.json();}catch{result={};}
+        const error=result as {error?:{code?:AuthErrorCode|VerificationErrorCode|BankErrorCode|BuyErrorCode|FundingErrorCode|SellErrorCode;message?:string;retryAfter?:number}};
+        throw new AccountError(error.error?.code??'SERVICE_UNAVAILABLE',error.error?.message??'Something went wrong. Try again in a moment.',error.error?.retryAfter,response.status);
+      };
+      try{return await send();}
+      catch(error){
+        const protectedPath=path.startsWith('/v1/received/');
+        if(!(error instanceof AccountError)||error.code!=='AUTHENTICATION_REQUIRED'||!protectedPath)throw error;
+        await renew();
+        try{return await send();}
+        catch(retryError){if(retryError instanceof AccountError&&retryError.code==='AUTHENTICATION_REQUIRED')await expire();throw retryError;}
+      }
+    },
     raw,
   };
 }

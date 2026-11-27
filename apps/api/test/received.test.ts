@@ -787,3 +787,56 @@ test(
     }
   },
 );
+
+test(
+  "completed owner transactions provide immutable PDF and image receipts",
+  database,
+  async () => {
+    const h = await harness();
+    try {
+      if (h.environment !== "mock") return;
+      await h.approve();
+      const created = await h.post("/v1/received/intents", {
+        ...(await h.setup()),
+        idempotencyKey: randomUUID(),
+      });
+      let intent = created.json<ReceivedIntent>();
+      const pending = await h.app.inject({
+        url: "/v1/received/intents/" + intent.id + "/receipt.pdf",
+        headers: h.owner.auth,
+      });
+      assert.equal(pending.statusCode, 409);
+      intent = (await h.event(intent, "receipt_confirmed")).response.json();
+      intent = (await h.event(intent, "conversion_accepted", "0")).response.json();
+      intent = (await h.event(intent, "delivery_completed")).response.json();
+      assert.equal(intent.state, "completed");
+      const pdf = await h.app.inject({
+        url: "/v1/received/intents/" + intent.id + "/receipt.pdf",
+        headers: h.owner.auth,
+      });
+      assert.equal(pdf.statusCode, 200, pdf.body);
+      assert.match(pdf.headers["content-type"]!, /^application\/pdf/);
+      assert.match(pdf.headers["content-disposition"]!, /attachment/);
+      assert.ok(pdf.body.startsWith("%PDF-"));
+      const image = await h.app.inject({
+        url: "/v1/received/intents/" + intent.id + "/receipt.svg",
+        headers: h.owner.auth,
+      });
+      assert.equal(image.statusCode, 200, image.body);
+      assert.match(image.headers["content-type"]!, /^image\/svg\+xml/);
+      assert.match(image.body, /Bridle/);
+      assert.ok(!image.body.includes("0000000001"));
+      assert.equal(
+        (
+          await h.app.inject({
+            url: "/v1/received/intents/" + intent.id + "/receipt.pdf",
+            headers: h.other.auth,
+          })
+        ).statusCode,
+        404,
+      );
+    } finally {
+      await h.close();
+    }
+  },
+);

@@ -27,7 +27,8 @@ type Code =
   | "CONFLICT"
   | "INVALID_SETUP"
   | "INVALID_EVENT"
-  | "EVENT_ORDER";
+  | "EVENT_ORDER"
+  | "RECEIPT_NOT_FINAL";
 export class ReceivedError extends Error {
   constructor(public code: Code) {
     super(code);

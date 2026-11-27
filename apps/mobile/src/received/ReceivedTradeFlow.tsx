@@ -31,6 +31,7 @@ import { BankAccountFlow } from "../banks/BankAccountFlow";
 import { bankAccounts } from "../banks/api";
 import {
   createReceived,
+  downloadReceipt,
   latestReceived,
   readReceived,
   receivedCatalog,
@@ -97,6 +98,7 @@ export function ReceivedTradeFlow({
     [error, setError] = useState(""),
     [copied, setCopied] = useState(""),
     [help, setHelp] = useState(false);
+  const [downloading, setDownloading] = useState<"pdf" | "image" | null>(null);
   const live = useRef(true),
     running = useRef(false),
     polling = useRef(false),
@@ -198,6 +200,19 @@ export function ReceivedTradeFlow({
     } finally {
       running.current = false;
       if (live.current) setBusy(false);
+    }
+  }
+  async function download(format: "pdf" | "image") {
+    if (!intent || downloading) return;
+    setDownloading(format);
+    setError("");
+    try {
+      await downloadReceipt(intent.id, format);
+    } catch (e) {
+      if (live.current)
+        setError(e instanceof Error ? e.message : "Couldn’t download the receipt.");
+    } finally {
+      if (live.current) setDownloading(null);
     }
   }
   const goBack = useCallback(() => {
@@ -1195,6 +1210,26 @@ export function ReceivedTradeFlow({
                 label="Back to success"
                 onPress={() => setStep("status")}
               />
+              {intent.state === "completed" && (
+                <View style={{ flexDirection: "row", gap: 10 }}>
+                  <View style={{ flex: 1 }}>
+                    <Button
+                      label={downloading === "pdf" ? "Preparing PDF…" : "Download PDF"}
+                      secondary
+                      disabled={!!downloading}
+                      onPress={() => void download("pdf")}
+                    />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Button
+                      label={downloading === "image" ? "Preparing image…" : "Download image"}
+                      secondary
+                      disabled={!!downloading}
+                      onPress={() => void download("image")}
+                    />
+                  </View>
+                </View>
+              )}
             </>
           )}
           {!!copied && (

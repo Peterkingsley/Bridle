@@ -6,6 +6,7 @@ import type {
   TradeSide,
 } from "@bridle/domain";
 import { accountRequest } from "../auth/api";
+export { downloadReceipt, type ReceiptFormat } from "./receipt-download";
 import { checkedReceived } from "./model";
 export const receivedCatalog = (side: TradeSide, signal?: AbortSignal) =>
   accountRequest<ReceivedCatalog>(

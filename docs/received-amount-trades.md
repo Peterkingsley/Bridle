@@ -25,6 +25,8 @@ All `/v1/received` endpoints require the existing account session, reject an una
 | `GET /v1/received/latest?side=buy\|sell` | Resume active owned intent |
 | `GET /v1/received/intents/:id` | Refresh one intent, including completed receipt |
 | `GET /v1/received/intents?before=<owned-id>` | Newest-first history, 20 per page with next cursor |
+| `GET /v1/received/intents/:id/receipt.pdf` | Download a final owner-only PDF receipt |
+| `GET /v1/received/intents/:id/receipt.svg` | Download a final owner-only branded image receipt |
 | `POST /_fixtures/received/events` | Private signed synthetic provider inbox; browser origins rejected |
 
 Creation accepts `side`, `pairId`, `address`, `tag`, `bankAccountId`, `termsVersion: receipt-fixture-v1` and `idempotencyKey`. Sell address/tag must be empty. Buy accepts only documented `TEST-ONLY` wallet fixtures. The catalog covers USDT, BTC, ETH, BNB, SOL and XRP with compatible networks and NGN/USD fixture bank pairs; Lightning remains unavailable.
@@ -49,7 +51,7 @@ Synthetic event body: `eventId`, `intentId`, `kind`, `receiptReference`, `amount
 
 Receipt/event identity locks, a locked account/intent, unique constraints and immutable confirmation/event/job/payout records protect concurrent retries. Reusing an event ID with different content is rejected. Changed/additional receipts, late receipts, invalid limits, or a changed KYC/bank status route to review. Wrong asset/network/unit or invalid signatures are rejected. An independently confirmed delivery or payout can resolve an unknown outcome only when it matches the existing reference; a client refresh, Back action, swipe or timer cannot confirm money. Returned payouts produce a review state and need a compensating/reversal workflow rather than a second payout. Completed delivery and amounts cannot regress. Response revisions prevent older polling responses from replacing newer state.
 
-The mobile polls only while active, cancels reads on unmount and resumes durable state after reload or a lost create response. It uses real clipboard APIs. It never advances financial status on a local timer. Requests and screenshots contain synthetic data only.
+The mobile polls only while active, cancels reads on unmount and resumes durable state after reload or a lost create response. It uses real clipboard APIs. It never advances financial status on a local timer. Requests and screenshots contain synthetic data only. Only a completed intent can download a receipt. The server generates both files from its frozen terms and references, applies owner authorization and `no-store`, and never puts a session credential in a download URL. Wallet and account values in the downloadable record are masked. Native download opens the system save/share sheet; web triggers a regular file download.
 
 ## Provisional fixture pricing
 

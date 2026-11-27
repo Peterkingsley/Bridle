@@ -3,6 +3,7 @@ import type { ReceivedEvent, ReceivedSetup, TradeSide } from "@bridle/domain";
 import type { SessionResolver } from "../auth/session.js";
 import { VerificationError } from "../kyc/service.js";
 import { ReceivedError, type ReceivedService } from "./service.js";
+import { receiptPdf, receiptSvg } from "./receipt-renderer.js";
 export function receivedRoutes(
   app: FastifyInstance,
   options: {
@@ -33,6 +34,7 @@ export function receivedRoutes(
             INVALID_SETUP: 422,
             INVALID_EVENT: 403,
             EVENT_ORDER: 409,
+            RECEIPT_NOT_FINAL: 409,
           } as const
         )[error.code],
         code: "RECEIVED_" + error.code,
@@ -48,6 +50,8 @@ export function receivedRoutes(
             INVALID_EVENT: "This receipt event is not allowed.",
             EVENT_ORDER:
               "Receipt confirmation is required before delivery can be recorded.",
+            RECEIPT_NOT_FINAL:
+              "The final receipt is not available yet. Check the payment status again shortly.",
           } as const
         )[error.code],
       };
@@ -143,6 +147,32 @@ export function receivedRoutes(
         },
       },
       (r) => ready().get(r.receivedOwner!, r.params.id),
+    );
+    scope.get<{ Params: { id: string } }>(
+      "/v1/received/intents/:id/receipt.pdf",
+      { schema: { params: { type: "object", additionalProperties: false, required: ["id"], properties: { id: uuid } }, querystring: empty } },
+      async (r, reply) => {
+        const intent = await ready().get(r.receivedOwner!, r.params.id);
+        if (intent.state !== "completed") throw new ReceivedError("RECEIPT_NOT_FINAL");
+        reply
+          .header("Content-Type", "application/pdf")
+          .header("Content-Disposition", `attachment; filename="bridle-receipt-${intent.id}.pdf"`)
+          .header("X-Content-Type-Options", "nosniff");
+        return reply.send(receiptPdf(intent));
+      },
+    );
+    scope.get<{ Params: { id: string } }>(
+      "/v1/received/intents/:id/receipt.svg",
+      { schema: { params: { type: "object", additionalProperties: false, required: ["id"], properties: { id: uuid } }, querystring: empty } },
+      async (r, reply) => {
+        const intent = await ready().get(r.receivedOwner!, r.params.id);
+        if (intent.state !== "completed") throw new ReceivedError("RECEIPT_NOT_FINAL");
+        reply
+          .header("Content-Type", "image/svg+xml")
+          .header("Content-Disposition", `attachment; filename="bridle-receipt-${intent.id}.svg"`)
+          .header("X-Content-Type-Options", "nosniff");
+        return reply.send(receiptSvg(intent));
+      },
     );
     scope.post<{ Body: ReceivedSetup & { idempotencyKey: string } }>(
       "/v1/received/intents",

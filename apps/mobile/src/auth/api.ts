@@ -16,6 +16,7 @@ const client=createAccountClient({baseUrl:()=>process.env.EXPO_PUBLIC_BRIDLE_API
   storage:{read:loadCredentials,write:saveCredentials,clear:clearCredentials,requiresTokens:Platform.OS!=='web'},
   onExpired:()=>{for(const listener of expiredListeners)listener();}});
 export const accountRequest=client.request;
+export const accountDownload=client.download;
 
 async function acceptAccount(account:AuthenticatedAccount) {
   if(account.sessionToken&&account.refreshToken){
