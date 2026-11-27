@@ -1,5 +1,14 @@
 import type { BuyPair, Money, SavedBankAccount } from "./index.js";
 export type TradeSide = "buy" | "sell";
+export type PayoutStatus =
+  | "queued"
+  | "submitted"
+  | "pending"
+  | "completed"
+  | "failed"
+  | "returned"
+  | "under_review"
+  | "unknown";
 export type ReceivedState =
   | "waiting"
   | "detected"
@@ -42,6 +51,9 @@ export interface ReceivedIntent {
   terms: ReceivedTerms | null;
   conversionReference: string | null;
   conversionAcceptedAt: string | null;
+  payoutReference: string | null;
+  payoutStatus: PayoutStatus | null;
+  payoutSubmittedAt: string | null;
   deliveryReference: string | null;
   instructions: {
     accountName: string;
@@ -60,6 +72,13 @@ export interface ReceivedEvent {
     | "conversion_accepted"
     | "conversion_failed"
     | "conversion_unknown"
+    | "payout_submitted"
+    | "payout_pending"
+    | "payout_completed"
+    | "payout_failed"
+    | "payout_returned"
+    | "payout_under_review"
+    | "payout_unknown"
     | "deposit_mismatch"
     | "deposit_partial"
     | "deposit_reorg"
@@ -74,6 +93,7 @@ export interface ReceivedEvent {
   network: string;
   deliveryReference?: string;
   conversionReference?: string;
+  payoutReference?: string;
 }
 export interface ReceivedCatalog {
   available: boolean;

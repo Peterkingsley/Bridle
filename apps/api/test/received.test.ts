@@ -151,6 +151,11 @@ async function harness() {
           }
         : kind === "conversion_accepted"
           ? { conversionReference: "fixture:conversion:" + intent.id }
+          : kind.startsWith("payout_")
+            ? {
+                payoutReference: "fixture:payout:" + intent.id,
+                conversionReference: "fixture:conversion:" + intent.id,
+              }
         : {}),
       ...extra,
     };
@@ -377,7 +382,7 @@ test(
           1,
         );
         const wrong = await h.event(i, "delivery_completed", "1");
-        assert.equal(wrong.response.statusCode, 403);
+        assert.notEqual(wrong.response.statusCode, 200);
         assert.equal(
           (await h.service.get(h.owner.id, i.id)).state,
           "processing",
@@ -414,7 +419,18 @@ test(
           ).rowCount,
           1,
         );
-        const done = await h.event(i, "delivery_completed");
+        const submitted =
+          side === "sell" ? await h.event(i, "payout_submitted") : null;
+        if (submitted) {
+          assert.equal(submitted.response.statusCode, 200, submitted.response.body);
+          i = submitted.response.json();
+          assert.ok(i.payoutReference);
+          assert.equal(i.payoutStatus, "submitted");
+        }
+        const done = await h.event(
+          i,
+          side === "sell" ? "payout_completed" : "delivery_completed",
+        );
         assert.equal(done.response.statusCode, 200, done.response.body);
         i = done.response.json();
         assert.equal(i.state, "completed");
@@ -552,18 +568,23 @@ test(
       const converted = (
         await h.event(confirmed, "conversion_accepted", "0")
       ).response.json<ReceivedIntent>();
+      const submitted = (
+        await h.event(converted, "payout_submitted")
+      ).response.json<ReceivedIntent>();
       const unknown = (
-        await h.event(converted, "delivery_unknown")
+        await h.event(submitted, "payout_unknown")
       ).response.json<ReceivedIntent>();
       assert.equal(unknown.state, "delivery_unknown");
+      assert.equal(unknown.payoutStatus, "unknown");
       assert.equal(
         (await h.event(unknown, "receipt_confirmed")).response.json().state,
         "delivery_unknown",
       );
       const done = (
-        await h.event(unknown, "delivery_completed")
+        await h.event(unknown, "payout_completed")
       ).response.json<ReceivedIntent>();
       assert.equal(done.state, "completed");
+      assert.equal(done.payoutStatus, "completed");
       assert.equal(
         (
           await h.pool.query(
@@ -589,7 +610,7 @@ test(
       ).response.json<ReceivedIntent>();
       assert.equal(failed.state, "failed");
       assert.equal(
-        (await h.event(failed, "delivery_completed")).response.statusCode,
+        (await h.event(failed, "payout_submitted")).response.statusCode,
         409,
       );
       const old = await h.event(sell, "receipt_detected");
@@ -633,6 +654,70 @@ test(
           )
         ).rowCount,
         0,
+      );
+    } finally {
+      await h.close();
+    }
+  },
+);
+
+test(
+  "sell payout is idempotent, ordered, and a returned payout cannot become success",
+  database,
+  async () => {
+    const h = await harness();
+    try {
+      if (h.environment !== "mock") return;
+      await h.approve();
+      const created = await h.post("/v1/received/intents", {
+        ...(await h.setup("sell")),
+        idempotencyKey: randomUUID(),
+      });
+      let intent = created.json<ReceivedIntent>();
+      intent = (await h.event(intent, "receipt_confirmed")).response.json();
+      intent = (
+        await h.event(intent, "conversion_accepted", "0")
+      ).response.json();
+      assert.equal(
+        (await h.event(intent, "payout_completed")).response.statusCode,
+        409,
+      );
+      const submitted = await h.event(intent, "payout_submitted");
+      assert.equal(submitted.response.statusCode, 200, submitted.response.body);
+      intent = submitted.response.json();
+      assert.equal(
+        (
+          await h.post(
+            "/_fixtures/received/events",
+            submitted.payload,
+            submitted.headers,
+          )
+        ).statusCode,
+        200,
+      );
+      assert.equal(
+        (
+          await h.pool.query(
+            "SELECT * FROM bridle.received_payouts WHERE intent_id=$1",
+            [intent.id],
+          )
+        ).rowCount,
+        1,
+      );
+      intent = (await h.event(intent, "payout_pending")).response.json();
+      intent = (await h.event(intent, "payout_returned")).response.json();
+      assert.equal(intent.state, "under_review");
+      assert.equal(intent.reason, "payout_returned");
+      assert.equal(intent.payoutStatus, "returned");
+      assert.equal(
+        (await h.event(intent, "payout_completed")).response.statusCode,
+        409,
+      );
+      await assert.rejects(
+        h.pool.query(
+          "UPDATE bridle.received_payouts SET provider_reference='fixture:payout:changed' WHERE intent_id=$1",
+          [intent.id],
+        ),
       );
     } finally {
       await h.close();

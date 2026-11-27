@@ -5,13 +5,13 @@
     "cloudSyncVerified": false,
     "figmaBackup": "Bridle-success-reference-2026-11-26.fig"
   },
-  "baselineCommit": "5b91c9e",
+  "baselineCommit": "d641a76629a871ff018f19a08d781005fbc585d3",
   "database": {
     "temporaryClustersStopped": true,
-    "migration": "0011_received_sell_conversions.sql",
+    "migration": "0012_received_sell_payouts.sql",
     "usualSandboxApplied": true,
     "module12ReceivedApi": {
-      "tests": 8,
+      "tests": 9,
       "failed": 0,
       "environment": "isolated_mock"
     },
@@ -29,6 +29,8 @@
     "browserGroups": 15,
     "sellDepositQr": "passed",
     "conversionBeforeDelivery": "passed",
+    "sellPayoutBeforeSuccess": "passed in isolated mock API checks",
+    "module13BrowserPayoutWording": "not rerun",
     "lint": "passed",
     "types": "passed",
     "nestedBankGroup": 1,
@@ -44,10 +46,11 @@
       "ios",
       "web"
     ],
-    "receivedApi": 8
+    "receivedApi": 9
   },
   "scope": {
     "independentDeliveryConfirmation": true,
+    "sellRequiresConfirmedPayout": true,
     "fullUnifiedTransactionHistory": false,
     "signedSyntheticReceipts": true,
     "privateEnvFilesChanged": false,

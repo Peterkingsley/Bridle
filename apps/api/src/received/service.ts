@@ -51,6 +51,9 @@ type Row = {
   completed_at: Date | null;
   conversion_reference: string | null;
   conversion_accepted_at: Date | null;
+  payout_reference: string | null;
+  payout_status: ReceivedIntent["payoutStatus"];
+  payout_submitted_at: Date | null;
   delivery_reference: string | null;
 };
 const hash = (v: unknown) =>
@@ -132,6 +135,9 @@ export function createReceived(
       terms,
       conversionReference: r.conversion_reference,
       conversionAcceptedAt: r.conversion_accepted_at?.toISOString() ?? null,
+      payoutReference: r.payout_reference,
+      payoutStatus: r.payout_status,
+      payoutSubmittedAt: r.payout_submitted_at?.toISOString() ?? null,
       deliveryReference: r.delivery_reference,
       instructions: {
         accountName: "Bridle · Demo collection",
@@ -459,7 +465,7 @@ export function createReceived(
             r.conversion_reference !== input.conversionReference
           )
             throw new ReceivedError("CONFLICT");
-          if (state === "under_review" || state === "failed")
+          if (state !== "processing")
             throw new ReceivedError("EVENT_ORDER");
           if (!r.conversion_reference) {
             await db.query(
@@ -477,7 +483,7 @@ export function createReceived(
               [environment, r.id, new Date(now())],
             );
             await db.query(
-              "UPDATE bridle.received_intents SET conversion_reference=$1,conversion_accepted_at=$2 WHERE environment=$3 AND id=$4",
+              "UPDATE bridle.received_intents SET conversion_reference=$1,conversion_accepted_at=$2,payout_status=CASE WHEN side='sell' THEN 'queued' ELSE payout_status END WHERE environment=$3 AND id=$4",
               [input.conversionReference, new Date(now()), environment, r.id],
             );
           }
@@ -493,7 +499,123 @@ export function createReceived(
             state = "delivery_unknown";
             reason = "conversion_unknown";
           }
+        } else if (input.kind === "payout_submitted") {
+          if (r.side !== "sell" || !r.conversion_reference)
+            throw new ReceivedError("EVENT_ORDER");
+          if (!input.payoutReference?.startsWith("fixture:payout:"))
+            throw new ReceivedError("INVALID_EVENT");
+          if (input.conversionReference !== r.conversion_reference)
+            throw new ReceivedError("EVENT_ORDER");
+          if (r.payout_reference && r.payout_reference !== input.payoutReference)
+            throw new ReceivedError("CONFLICT");
+          if (state === "under_review" || state === "failed")
+            throw new ReceivedError("EVENT_ORDER");
+          let minor: string;
+          try {
+            minor = parseMoney(terms.delivered.unit, input.amount).minorUnits;
+          } catch {
+            throw new ReceivedError("INVALID_EVENT");
+          }
+          if (
+            input.unit !== p.currency ||
+            minor !== terms.delivered.minorUnits
+          )
+            throw new ReceivedError("INVALID_EVENT");
+          if (!r.payout_reference) {
+            await db.query(
+              "INSERT INTO bridle.received_payouts VALUES($1,$2,$3,$4,$5,$6)",
+              [
+                environment,
+                r.id,
+                input.payoutReference,
+                r.bank_snapshot,
+                terms.delivered,
+                new Date(now()),
+              ],
+            );
+            await db.query(
+              "UPDATE bridle.received_intents SET payout_reference=$1,payout_status='submitted',payout_submitted_at=$2 WHERE environment=$3 AND id=$4",
+              [input.payoutReference, new Date(now()), environment, r.id],
+            );
+          }
+          state = "processing";
+          reason = null;
+        } else if (
+          input.kind === "payout_pending" ||
+          input.kind === "payout_unknown" ||
+          input.kind === "payout_under_review" ||
+          input.kind === "payout_failed" ||
+          input.kind === "payout_returned" ||
+          input.kind === "payout_completed"
+        ) {
+          if (
+            r.side !== "sell" ||
+            !r.payout_reference ||
+            input.payoutReference !== r.payout_reference
+          )
+            throw new ReceivedError("EVENT_ORDER");
+          if (
+            state === "completed" ||
+            r.payout_status === "failed" ||
+            r.payout_status === "returned" ||
+            r.payout_status === "under_review"
+          )
+            throw new ReceivedError("EVENT_ORDER");
+          if (input.conversionReference !== r.conversion_reference)
+            throw new ReceivedError("EVENT_ORDER");
+          let minor: string;
+          try {
+            minor = parseMoney(terms.delivered.unit, input.amount).minorUnits;
+          } catch {
+            throw new ReceivedError("INVALID_EVENT");
+          }
+          if (input.unit !== p.currency || minor !== terms.delivered.minorUnits)
+            throw new ReceivedError("INVALID_EVENT");
+          if (input.kind === "payout_completed") {
+            state = "completed";
+            reason = null;
+            await db.query(
+              "UPDATE bridle.received_intents SET completed_at=COALESCE(completed_at,$1),delivery_reference=$2,payout_status='completed' WHERE environment=$3 AND id=$4",
+              [new Date(now()), r.payout_reference, environment, r.id],
+            );
+          } else if (input.kind === "payout_failed") {
+            state = "failed";
+            reason = "payout_failed";
+            await db.query(
+              "UPDATE bridle.received_intents SET payout_status='failed' WHERE environment=$1 AND id=$2",
+              [environment, r.id],
+            );
+          } else if (input.kind === "payout_returned") {
+            state = "under_review";
+            reason = "payout_returned";
+            await db.query(
+              "UPDATE bridle.received_intents SET payout_status='returned' WHERE environment=$1 AND id=$2",
+              [environment, r.id],
+            );
+          } else if (input.kind === "payout_under_review") {
+            state = "under_review";
+            reason = "payout_under_review";
+            await db.query(
+              "UPDATE bridle.received_intents SET payout_status='under_review' WHERE environment=$1 AND id=$2",
+              [environment, r.id],
+            );
+          } else if (input.kind === "payout_unknown") {
+            state = "delivery_unknown";
+            reason = "payout_unknown";
+            await db.query(
+              "UPDATE bridle.received_intents SET payout_status='unknown' WHERE environment=$1 AND id=$2",
+              [environment, r.id],
+            );
+          } else {
+            state = "processing";
+            reason = null;
+            await db.query(
+              "UPDATE bridle.received_intents SET payout_status='pending' WHERE environment=$1 AND id=$2",
+              [environment, r.id],
+            );
+          }
         } else if (input.kind === "delivery_completed") {
+          if (r.side === "sell") throw new ReceivedError("EVENT_ORDER");
           let minor: string;
           try {
             minor = parseMoney(terms.delivered.unit, input.amount).minorUnits;

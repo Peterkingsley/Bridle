@@ -1074,25 +1074,39 @@ export function ReceivedTradeFlow({
                     processing:
                       side === "buy"
                         ? "Sending your " + intent.pair.asset
-                        : intent.conversionReference
-                          ? "Sending your fiat payout"
+                        : intent.payoutStatus === "queued"
+                          ? "Preparing your fiat payout"
+                          : intent.payoutReference
+                            ? "Payout pending"
+                            : intent.conversionReference
+                              ? "Preparing your fiat payout"
                           : "Converting your " + intent.pair.asset,
                     expired: "Payment details expired",
                     under_review:
-                      intent.reason === "deposit_partial"
+                      intent.reason === "payout_returned"
+                        ? "Payout returned"
+                        : intent.reason === "payout_under_review"
+                          ? "Payout needs review"
+                        : intent.reason === "deposit_partial"
                         ? "Partial deposit needs review"
                         : intent.reason === "deposit_reorg"
                           ? "Deposit confirmation changed"
                           : intent.reason === "deposit_mismatch"
                             ? "Deposit needs review"
                             : "Your payment needs review",
-                    failed: "Delivery failed",
-                    delivery_unknown: "We’re checking your delivery",
+                    failed:
+                      side === "sell" ? "Payout failed" : "Delivery failed",
+                    delivery_unknown:
+                      side === "sell"
+                        ? "We’re checking your payout"
+                        : "We’re checking your delivery",
                   } as Record<string, string>
                 )[intent.state] ?? "Checking your payment",
                 intent.state === "processing"
-                  ? intent.conversionReference
-                    ? "Conversion is confirmed. We’re completing your delivery and will update this trade when it is confirmed."
+                  ? side === "sell" && intent.payoutReference
+                    ? "Your bank payout was submitted. We will update this trade when the provider confirms the final result."
+                    : intent.conversionReference
+                      ? "Conversion is confirmed. We’re preparing your payout and will update this trade when it is confirmed."
                     : "Your confirmed funds are being converted. We will update this trade when delivery is confirmed."
                   : intent.state === "expired"
                     ? "Do not send funds to expired details. If you already sent funds, keep your reference and contact support."
@@ -1163,9 +1177,13 @@ export function ReceivedTradeFlow({
                   intent.conversionReference ?? "Pending conversion",
                 )}
                 {row(
-                  "Delivery reference",
-                  intent.deliveryReference ?? "Pending",
+                  side === "sell" ? "Payout reference" : "Delivery reference",
+                  side === "sell"
+                    ? intent.payoutReference ?? "Pending"
+                    : intent.deliveryReference ?? "Pending",
                 )}
+                {side === "sell" &&
+                  row("Payout status", intent.payoutStatus ?? "Pending")}
                 {row(
                   "Completed",
                   intent.completedAt

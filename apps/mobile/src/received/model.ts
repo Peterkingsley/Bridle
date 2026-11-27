@@ -67,6 +67,27 @@ export function checkedReceived(v: ReceivedIntent, side?: TradeSide) {
         throw Error("Invalid confirmed amount.");
     }
   if (
+    v.payoutStatus !== null &&
+    ![
+      "queued",
+      "submitted",
+      "pending",
+      "completed",
+      "failed",
+      "returned",
+      "under_review",
+      "unknown",
+    ].includes(v.payoutStatus)
+  )
+    throw Error("Invalid payout status.");
+  if (
+    v.setup.side === "sell" &&
+    v.state === "completed" &&
+    (!v.payoutReference?.startsWith("fixture:payout:") ||
+      v.payoutStatus !== "completed")
+  )
+    throw Error("Fiat payout is not confirmed.");
+  if (
     v.state === "completed" &&
     (!v.completedAt ||
       !Number.isFinite(Date.parse(v.completedAt)) ||
