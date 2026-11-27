@@ -10,7 +10,7 @@ This is an isolated fixture implementation. No real bank account/address is issu
 
 ## Configuration and migration
 
-Apply `0010_received_intents.sql` with `npm run db:migrate` before starting the updated API. It preserves authentication sessions and all earlier trade records. New tables are constrained to the `mock` environment. Never edit an applied migration; the next migration is `0011_name.sql`.
+Apply `0010_received_intents.sql` and `0011_received_sell_conversions.sql` with `npm run db:migrate` before starting the updated API. They preserve authentication sessions and all earlier trade records. New tables are constrained to the `mock` environment. Never edit an applied migration.
 
 Normal sandbox remains unavailable. The fixture requires a separate mock database and the existing explicit mock KYC, bank, test-trade-policy, Buy/Sell and funding settings. Buy needs mock Buy plus mock funding; Sell needs mock Sell plus mock funding. The server-only `BRIDLE_FUNDING_MOCK_EVENT_SECRET` authenticates synthetic events. There is no public/mobile secret or new production enable switch. See `apps/api/.env.example` and the existing KYC/bank/funding setup guides. Do not send real funds to demo details.
 
@@ -35,8 +35,10 @@ Synthetic event body: `eventId`, `intentId`, `kind`, `receiptReference`, `amount
 | --- | --- |
 | Created | `waiting`, instructions expire after one hour |
 | `receipt_detected` | `detected`, no confirmed terms or execution work |
-| `receipt_confirmed` | `processing`, frozen terms and exactly one prepared fixture delivery job |
-| `delivery_completed` | `completed` only with matching confirmed receipt and exact output/unit/reference |
+| `receipt_confirmed` | `processing`, frozen terms and exactly one prepared fixture conversion job |
+| `conversion_accepted` | freezes one provider-style execution reference and creates the payout/delivery job |
+| `delivery_completed` | `completed` only after matching receipt **and** conversion acceptance, with exact output/unit/reference |
+| `deposit_mismatch`, `deposit_partial`, `deposit_reorg` | `under_review`; no automatic conversion or delivery |
 | `delivery_failed` / `delivery_unknown` | Bounded failure/checking state; no automatic second delivery job |
 | `review_required` | `under_review`, no automatic execution |
 | Expired instructions | `expired`; late funds route to review |
@@ -54,5 +56,7 @@ These are test constants, not approved commercial terms or executable market pri
 The founder must supply approved partner sandbox access and official schemas for fiat collection, crypto deposits/finality, liquidity conversion and crypto delivery/fiat payout. Provider-specific event signatures, idempotent remote operations, lookup/reconciliation and durable execution workers must be implemented and accepted. Replace the synthetic inbox and demo instructions; never expose its secret to the app.
 
 Approve actual coverage, receipt limits, rate/fee timing and customer terms, slippage, partial/multiple/late funds, network confirmation/reorg handling, expiry, refunds, recovery and review escalation. Complete ledger/journal integration and operational reconciliation for the revised lifecycle. Smile ID KYB/account readiness, named compliance/review staff and real-device acceptance remain separate dependencies. No paid account is needed for the completed fixture checks.
+
+For Sell, the instructions view renders a decodable QR from the generated test deposit address, alongside the textual address, network and tag. The fixture QR must never be represented as a live payment address.
 
 See the [Figma handoff](design/received-amount-flows.md), [app verification](verification/received-amount-ui/README.md) and [art manifest](design/received-app-art.json).

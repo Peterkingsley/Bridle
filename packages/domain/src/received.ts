@@ -40,6 +40,8 @@ export interface ReceivedIntent {
   expiresAt: string;
   completedAt: string | null;
   terms: ReceivedTerms | null;
+  conversionReference: string | null;
+  conversionAcceptedAt: string | null;
   deliveryReference: string | null;
   instructions: {
     accountName: string;
@@ -55,6 +57,12 @@ export interface ReceivedEvent {
   kind:
     | "receipt_detected"
     | "receipt_confirmed"
+    | "conversion_accepted"
+    | "conversion_failed"
+    | "conversion_unknown"
+    | "deposit_mismatch"
+    | "deposit_partial"
+    | "deposit_reorg"
     | "delivery_completed"
     | "delivery_failed"
     | "delivery_unknown"
@@ -65,6 +73,7 @@ export interface ReceivedEvent {
   asset: string;
   network: string;
   deliveryReference?: string;
+  conversionReference?: string;
 }
 export interface ReceivedCatalog {
   available: boolean;

@@ -200,6 +200,12 @@ export function receivedRoutes(
               enum: [
                 "receipt_detected",
                 "receipt_confirmed",
+                "conversion_accepted",
+                "conversion_failed",
+                "conversion_unknown",
+                "deposit_mismatch",
+                "deposit_partial",
+                "deposit_reorg",
                 "delivery_completed",
                 "delivery_failed",
                 "delivery_unknown",
@@ -218,6 +224,11 @@ export function receivedRoutes(
             deliveryReference: {
               type: "string",
               pattern: "^fixture:",
+              maxLength: 160,
+            },
+            conversionReference: {
+              type: "string",
+              pattern: "^fixture:conversion:",
               maxLength: 160,
             },
           },

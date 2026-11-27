@@ -145,7 +145,12 @@ async function harness() {
       asset: intent.pair.asset,
       network: intent.pair.network,
       ...(kind === "delivery_completed"
-        ? { deliveryReference: "fixture:delivery:" + intent.id }
+        ? {
+            deliveryReference: "fixture:delivery:" + intent.id,
+            conversionReference: "fixture:conversion:" + intent.id,
+          }
+        : kind === "conversion_accepted"
+          ? { conversionReference: "fixture:conversion:" + intent.id }
         : {}),
       ...extra,
     };
@@ -356,7 +361,7 @@ test(
         assert.equal(
           (
             await h.pool.query(
-              "SELECT * FROM bridle.received_delivery_jobs WHERE intent_id=$1",
+              "SELECT * FROM bridle.received_conversion_jobs WHERE intent_id=$1",
               [i.id],
             )
           ).rowCount,
@@ -376,6 +381,38 @@ test(
         assert.equal(
           (await h.service.get(h.owner.id, i.id)).state,
           "processing",
+        );
+        const converted = await h.event(i, "conversion_accepted", "0");
+        assert.equal(converted.response.statusCode, 200, converted.response.body);
+        i = converted.response.json();
+        assert.ok(i.conversionReference);
+        assert.equal(
+          (
+            await h.post(
+              "/_fixtures/received/events",
+              converted.payload,
+              converted.headers,
+            )
+          ).statusCode,
+          200,
+        );
+        assert.equal(
+          (
+            await h.pool.query(
+              "SELECT * FROM bridle.received_conversions WHERE intent_id=$1",
+              [i.id],
+            )
+          ).rowCount,
+          1,
+        );
+        assert.equal(
+          (
+            await h.pool.query(
+              "SELECT * FROM bridle.received_delivery_jobs WHERE intent_id=$1",
+              [i.id],
+            )
+          ).rowCount,
+          1,
         );
         const done = await h.event(i, "delivery_completed");
         assert.equal(done.response.statusCode, 200, done.response.body);
@@ -403,6 +440,12 @@ test(
         await assert.rejects(
           h.pool.query(
             "UPDATE bridle.received_confirmations SET terms='{}' WHERE intent_id=$1",
+            [i.id],
+          ),
+        );
+        await assert.rejects(
+          h.pool.query(
+            "UPDATE bridle.received_conversions SET final_terms='{}' WHERE intent_id=$1",
             [i.id],
           ),
         );
@@ -461,6 +504,19 @@ test(
       const late = await h.event(sell, "receipt_confirmed", "100");
       assert.equal(late.response.json().state, "under_review");
       assert.equal(late.response.json().terms, null);
+      const reorg = await h.service.create(
+        h.owner.id,
+        await h.setup("sell"),
+        randomUUID(),
+      );
+      const review = await h.event(reorg, "deposit_reorg", "0");
+      assert.equal(review.response.json().state, "under_review");
+      assert.equal(review.response.json().reason, "deposit_reorg");
+      assert.equal(
+        (await h.event(review.response.json(), "conversion_accepted", "0"))
+          .response.statusCode,
+        409,
+      );
     } finally {
       await h.close();
     }
@@ -493,8 +549,11 @@ test(
         confirmed = (
           await h.event(sell, "receipt_confirmed")
         ).response.json<ReceivedIntent>();
+      const converted = (
+        await h.event(confirmed, "conversion_accepted", "0")
+      ).response.json<ReceivedIntent>();
       const unknown = (
-        await h.event(confirmed, "delivery_unknown")
+        await h.event(converted, "delivery_unknown")
       ).response.json<ReceivedIntent>();
       assert.equal(unknown.state, "delivery_unknown");
       assert.equal(
@@ -513,6 +572,25 @@ test(
           )
         ).rowCount,
         1,
+      );
+      const failedSell = await h.service.create(
+        h.owner.id,
+        await h.setup("sell"),
+        randomUUID(),
+      );
+      const failedConfirmed = (
+        await h.event(failedSell, "receipt_confirmed")
+      ).response.json<ReceivedIntent>();
+      const failedConversion = (
+        await h.event(failedConfirmed, "conversion_accepted", "0")
+      ).response.json<ReceivedIntent>();
+      const failed = (
+        await h.event(failedConversion, "conversion_failed", "0")
+      ).response.json<ReceivedIntent>();
+      assert.equal(failed.state, "failed");
+      assert.equal(
+        (await h.event(failed, "delivery_completed")).response.statusCode,
+        409,
       );
       const old = await h.event(sell, "receipt_detected");
       h.advance(301000);

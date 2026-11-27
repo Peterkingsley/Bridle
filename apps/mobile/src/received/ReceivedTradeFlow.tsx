@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { Image } from "expo-image";
 import * as Crypto from "expo-crypto";
+import QRCode from "react-native-qrcode-svg";
 import type {
   BuyPair,
   Coin,
@@ -785,6 +786,25 @@ export function ReceivedTradeFlow({
                 ) : (
                   <>
                     {row("Network", intent.pair.network)}
+                    <View
+                      accessible
+                      accessibilityLabel={
+                        "QR code for the test " +
+                        intent.pair.network +
+                        " deposit address"
+                      }
+                      style={{ alignItems: "center", paddingVertical: 4 }}
+                    >
+                      <QRCode
+                        value={intent.instructions.depositAddress}
+                        size={174 * scale}
+                        color={theme.ink}
+                        backgroundColor={theme.panel}
+                      />
+                      <Label tone="muted" size="caption" style={{ marginTop: 9 }}>
+                        Scan to use this test deposit address
+                      </Label>
+                    </View>
                     <Label selectable weight="bold" size="small">
                       {intent.instructions.depositAddress}
                     </Label>
@@ -1054,15 +1074,26 @@ export function ReceivedTradeFlow({
                     processing:
                       side === "buy"
                         ? "Sending your " + intent.pair.asset
-                        : "Converting your " + intent.pair.asset,
+                        : intent.conversionReference
+                          ? "Sending your fiat payout"
+                          : "Converting your " + intent.pair.asset,
                     expired: "Payment details expired",
-                    under_review: "Your payment needs review",
+                    under_review:
+                      intent.reason === "deposit_partial"
+                        ? "Partial deposit needs review"
+                        : intent.reason === "deposit_reorg"
+                          ? "Deposit confirmation changed"
+                          : intent.reason === "deposit_mismatch"
+                            ? "Deposit needs review"
+                            : "Your payment needs review",
                     failed: "Delivery failed",
                     delivery_unknown: "We’re checking your delivery",
                   } as Record<string, string>
                 )[intent.state] ?? "Checking your payment",
                 intent.state === "processing"
-                  ? "Your confirmed funds are being processed. We will update this trade when delivery is confirmed."
+                  ? intent.conversionReference
+                    ? "Conversion is confirmed. We’re completing your delivery and will update this trade when it is confirmed."
+                    : "Your confirmed funds are being converted. We will update this trade when delivery is confirmed."
                   : intent.state === "expired"
                     ? "Do not send funds to expired details. If you already sent funds, keep your reference and contact support."
                     : "Keep your reference. Do not create a duplicate transfer or send again.",
@@ -1127,6 +1158,10 @@ export function ReceivedTradeFlow({
                 {intent.setup.tag && row("Destination tag", intent.setup.tag)}
                 {row("Reference", intent.reference)}
                 {row("Receipt reference", intent.terms.receiptReference)}
+                {row(
+                  "Conversion reference",
+                  intent.conversionReference ?? "Pending conversion",
+                )}
                 {row(
                   "Delivery reference",
                   intent.deliveryReference ?? "Pending",

@@ -34,6 +34,7 @@
     "react-native": "0.85.3",
     "react-native-nitro-google-signin": "2.3.1",
     "react-native-nitro-modules": "0.37.2",
+    "react-native-qrcode-svg": "^6.3.56",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-svg": "15.15.4",
     "react-native-web": "~0.21.0"

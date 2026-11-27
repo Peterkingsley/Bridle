@@ -49,6 +49,8 @@ type Row = {
   created_at: Date;
   expires_at: Date;
   completed_at: Date | null;
+  conversion_reference: string | null;
+  conversion_accepted_at: Date | null;
   delivery_reference: string | null;
 };
 const hash = (v: unknown) =>
@@ -128,6 +130,8 @@ export function createReceived(
       expiresAt: r.expires_at.toISOString(),
       completedAt: r.completed_at?.toISOString() ?? null,
       terms,
+      conversionReference: r.conversion_reference,
+      conversionAcceptedAt: r.conversion_accepted_at?.toISOString() ?? null,
       deliveryReference: r.delivery_reference,
       instructions: {
         accountName: "Bridle · Demo collection",
@@ -340,7 +344,16 @@ export function createReceived(
       let state = r.state,
         reason = r.reason,
         terms = current.terms;
-      if (input.kind.startsWith("receipt_")) {
+      if (
+        input.kind === "deposit_mismatch" ||
+        input.kind === "deposit_partial" ||
+        input.kind === "deposit_reorg"
+      ) {
+        if (state !== "completed") {
+          state = "under_review";
+          reason = input.kind;
+        }
+      } else if (input.kind.startsWith("receipt_")) {
         if (input.unit !== (r.side === "buy" ? p.currency : p.asset))
           throw new ReceivedError("INVALID_EVENT");
         let minor: string;
@@ -417,7 +430,7 @@ export function createReceived(
                   [environment, r.id, input.receiptReference, terms],
                 );
                 await db.query(
-                  "INSERT INTO bridle.received_delivery_jobs VALUES($1,$2,$3)",
+                  "INSERT INTO bridle.received_conversion_jobs VALUES($1,$2,$3)",
                   [environment, r.id, new Date(now())],
                 );
                 state = "processing";
@@ -438,7 +451,49 @@ export function createReceived(
       } else {
         if (!terms || r.receipt_reference !== input.receiptReference)
           throw new ReceivedError("EVENT_ORDER");
-        if (input.kind === "delivery_completed") {
+        if (input.kind === "conversion_accepted") {
+          if (!input.conversionReference?.startsWith("fixture:conversion:"))
+            throw new ReceivedError("INVALID_EVENT");
+          if (
+            r.conversion_reference &&
+            r.conversion_reference !== input.conversionReference
+          )
+            throw new ReceivedError("CONFLICT");
+          if (state === "under_review" || state === "failed")
+            throw new ReceivedError("EVENT_ORDER");
+          if (!r.conversion_reference) {
+            await db.query(
+              "INSERT INTO bridle.received_conversions VALUES($1,$2,$3,$4,$5)",
+              [
+                environment,
+                r.id,
+                input.conversionReference,
+                new Date(now()),
+                terms,
+              ],
+            );
+            await db.query(
+              "INSERT INTO bridle.received_delivery_jobs VALUES($1,$2,$3)",
+              [environment, r.id, new Date(now())],
+            );
+            await db.query(
+              "UPDATE bridle.received_intents SET conversion_reference=$1,conversion_accepted_at=$2 WHERE environment=$3 AND id=$4",
+              [input.conversionReference, new Date(now()), environment, r.id],
+            );
+          }
+          state = "processing";
+          reason = null;
+        } else if (input.kind === "conversion_failed") {
+          if (state !== "completed") {
+            state = "failed";
+            reason = "conversion_failed";
+          }
+        } else if (input.kind === "conversion_unknown") {
+          if (state !== "completed") {
+            state = "delivery_unknown";
+            reason = "conversion_unknown";
+          }
+        } else if (input.kind === "delivery_completed") {
           let minor: string;
           try {
             minor = parseMoney(terms.delivered.unit, input.amount).minorUnits;
@@ -456,7 +511,13 @@ export function createReceived(
             r.delivery_reference !== input.deliveryReference
           )
             throw new ReceivedError("CONFLICT");
-          if (state === "under_review") throw new ReceivedError("EVENT_ORDER");
+          if (
+            state === "under_review" ||
+            state === "failed" ||
+            !r.conversion_reference ||
+            input.conversionReference !== r.conversion_reference
+          )
+            throw new ReceivedError("EVENT_ORDER");
           state = "completed";
           reason = null;
           await db.query(

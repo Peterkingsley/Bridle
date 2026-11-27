@@ -8,8 +8,13 @@
   "baselineCommit": "5b91c9e",
   "database": {
     "temporaryClustersStopped": true,
-    "migration": "0010_received_intents.sql",
+    "migration": "0011_received_sell_conversions.sql",
     "usualSandboxApplied": true,
+    "module12ReceivedApi": {
+      "tests": 8,
+      "failed": 0,
+      "environment": "isolated_mock"
+    },
     "normalHealth": "ok",
     "unauthenticatedCatalogStatus": 401
   },
@@ -22,6 +27,8 @@
     },
     "uncaughtBrowserPageErrors": [],
     "browserGroups": 15,
+    "sellDepositQr": "passed",
+    "conversionBeforeDelivery": "passed",
     "lint": "passed",
     "types": "passed",
     "nestedBankGroup": 1,
