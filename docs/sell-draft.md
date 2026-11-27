@@ -1,3 +1,5 @@
+> Current mobile flow: [received-amount trades](received-amount-trades.md) supersede fixed-amount entry. This document retains the earlier fixture API and stored-data contract.
+
 # Module 11: Sell quote and payout account
 
 Checkpoint: 22 November 2026. Prompts 11A and 11B are implemented locally with deterministic fixtures through one server-confirmed Sell order in `awaiting_crypto` and one prepared deposit intent. Greenstreet remains selected, but no partner account is ready. Normal sandbox keeps Sell, banks, KYC, Buy and funding unavailable. There is no real quote, deposit address, chain deposit, conversion or payout.

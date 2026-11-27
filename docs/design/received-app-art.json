@@ -1,0 +1,236 @@
+{
+  "sourceFile": "Bridle-success-reference-2026-11-26.fig",
+  "assets": [
+    {
+      "bytes": 272096,
+      "name": "buy-usdt-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179041",
+      "layoutWidth": 358,
+      "sha256": "acf5c8068d2cb03beb282b2611c85423c89be8543f49988a107812c5184aec66"
+    },
+    {
+      "bytes": 273617,
+      "name": "buy-btc-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179209",
+      "layoutWidth": 358,
+      "sha256": "d60a231643c36cfe990c9b54512489a2eb153b932eeb5ecada5ec67db46d371c"
+    },
+    {
+      "bytes": 272634,
+      "name": "buy-eth-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179251",
+      "layoutWidth": 358,
+      "sha256": "caa0d9999c51d3b3578b500009a09510c78814fb6a84bbc0b70294ea112bf72f"
+    },
+    {
+      "bytes": 274253,
+      "name": "buy-bnb-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179389",
+      "layoutWidth": 358,
+      "sha256": "9f307017a8173d6a0ca7b8f76620bfe9d20d23fd92cac66954985b2ce27b62ec"
+    },
+    {
+      "bytes": 276052,
+      "name": "buy-sol-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179430",
+      "layoutWidth": 358,
+      "sha256": "ba8c85a6493717ada9900915dc66dcef37453adf75104b8220eda021e64e9352"
+    },
+    {
+      "bytes": 272472,
+      "name": "buy-xrp-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179471",
+      "layoutWidth": 358,
+      "sha256": "6a9dd664fda031265c781ac52d437d8b78fe1f151a95f2f8a653332d09e7edc3"
+    },
+    {
+      "bytes": 271862,
+      "name": "sell-usdt-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179512",
+      "layoutWidth": 358,
+      "sha256": "00f68754694537afc44a1d15726a468d2ecc86aa90dca5a7067cb1cac5e5d489"
+    },
+    {
+      "bytes": 273018,
+      "name": "sell-btc-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179680",
+      "layoutWidth": 358,
+      "sha256": "3538efb5e54b23181bbaec7699abe5468676279035bcf2477eb470fc1b851287"
+    },
+    {
+      "bytes": 272413,
+      "name": "sell-eth-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179722",
+      "layoutWidth": 358,
+      "sha256": "c7334568a76c24730f114b07459fb1a239c277bf72f3ec3994f6ef79228abbdd"
+    },
+    {
+      "bytes": 274078,
+      "name": "sell-bnb-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179860",
+      "layoutWidth": 358,
+      "sha256": "e79ea8ba12929421912b4e4a7a337a4a0c03be6a5157b222f57c319a16e31242"
+    },
+    {
+      "bytes": 275910,
+      "name": "sell-sol-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179901",
+      "layoutWidth": 358,
+      "sha256": "fe15db08670847793f5dbf686eaa3b74365f2af084a7db2a48114bd505aa2f3a"
+    },
+    {
+      "bytes": 272023,
+      "name": "sell-xrp-dark",
+      "layoutHeight": 248,
+      "sourceNode": "212:179942",
+      "layoutWidth": 358,
+      "sha256": "86a0eb25f9c4fafc4acd72bcd58b8842597f583ed707274eb4dab93cac53df11"
+    },
+    {
+      "bytes": 259177,
+      "name": "buy-usdt-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:179983",
+      "layoutWidth": 358,
+      "sha256": "4b1dd1b8ff4dee33279f69351da36004adaa9e48db9351d0a135f6d5d44e8e10"
+    },
+    {
+      "bytes": 260992,
+      "name": "buy-btc-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180151",
+      "layoutWidth": 358,
+      "sha256": "91c7cf5d89b5b78396295d663760a443d1adae16a2575b7ab93c6524dacd0fbf"
+    },
+    {
+      "bytes": 259528,
+      "name": "buy-eth-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180193",
+      "layoutWidth": 358,
+      "sha256": "1a0fd05e956ac2103b97e30763d1f6ed80ab13413d8be34ec3ef25cb62803b1a"
+    },
+    {
+      "bytes": 259801,
+      "name": "buy-bnb-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180331",
+      "layoutWidth": 358,
+      "sha256": "18643ec359854b30eb6f5bb2a17b1f217d938f9db11852bad3615e8b0ab70742"
+    },
+    {
+      "bytes": 263308,
+      "name": "buy-sol-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180372",
+      "layoutWidth": 358,
+      "sha256": "8de361f262a79e3c5a2fba8a8dcf77939a6e925a24c2e07be8cb5c0b9428d868"
+    },
+    {
+      "bytes": 256861,
+      "name": "buy-xrp-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180413",
+      "layoutWidth": 358,
+      "sha256": "7d697f94f5a2c793d4802bcea869b42a9291d12f623c3f9a81c77a35aeb0f34b"
+    },
+    {
+      "bytes": 258522,
+      "name": "sell-usdt-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180454",
+      "layoutWidth": 358,
+      "sha256": "64c4fdbedf5b2d5762be7ffe66ed693f1a2be12fa3ec41ef49734776a336895b"
+    },
+    {
+      "bytes": 259385,
+      "name": "sell-btc-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180622",
+      "layoutWidth": 358,
+      "sha256": "dc30b6b7a1663c4ffc35c414085db0bd002b76c7e5d7edf6aabd34b244b512ad"
+    },
+    {
+      "bytes": 259071,
+      "name": "sell-eth-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180664",
+      "layoutWidth": 358,
+      "sha256": "5bff9a29241194e9f64ddc717e3ea98631f33a86fc31349b8994d7804b92bb0e"
+    },
+    {
+      "bytes": 259146,
+      "name": "sell-bnb-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180802",
+      "layoutWidth": 358,
+      "sha256": "f272dd59edfa30c5fab52778c48965b2675f64cf0883bda4d536fcde14ff6713"
+    },
+    {
+      "bytes": 262582,
+      "name": "sell-sol-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180843",
+      "layoutWidth": 358,
+      "sha256": "66d8b52ed5c8db7c67bee85d87c96b999f20b3a9763a8f16c67e06bdbb57d1a6"
+    },
+    {
+      "bytes": 256592,
+      "name": "sell-xrp-light",
+      "layoutHeight": 248,
+      "sourceNode": "212:180884",
+      "layoutWidth": 358,
+      "sha256": "1246bd181711aa6a62a3b6c033df4f854cd0ffc09ecbc769cd4e34ddbc78d924"
+    },
+    {
+      "bytes": 628,
+      "name": "receipt-dark",
+      "layoutHeight": 18,
+      "sourceNode": "38:33078",
+      "layoutWidth": 18,
+      "sha256": "595f7680dbff38d384c64f0ba9ddba051faa0934ba7584067b4f97ebeafd7342"
+    },
+    {
+      "bytes": 890,
+      "name": "network-dark",
+      "layoutHeight": 13,
+      "sourceNode": "38:33049",
+      "layoutWidth": 13,
+      "sha256": "4b38c8a533101ec47aceb722972a1cf49282630d22b6c203ae54d9542ec75cab"
+    },
+    {
+      "bytes": 662,
+      "name": "receipt-light",
+      "layoutHeight": 18,
+      "sourceNode": "38:29007",
+      "layoutWidth": 18,
+      "sha256": "c4257d5fbe2cb66127659bc58efa85ab9b5d8e4f18ca46ca83aaea3f1a63009e"
+    },
+    {
+      "bytes": 1018,
+      "name": "network-light",
+      "layoutHeight": 13,
+      "sourceNode": "38:28978",
+      "layoutWidth": 13,
+      "sha256": "800abaefc5de8491300b2736ec9f294a6dad3c0815b2c21aaeedc3dd0f5d3280"
+    }
+  ],
+  "waitingExport": "Native desktop Figma read-only development plugin, 2x PNG, 716 by 496",
+  "successBadges": "Existing original assets/funding/success-dark.png and success-light.png",
+  "cloudSyncVerified": false,
+  "sourceSha256": "c6424cfddc34cf570a07a28efea6b6486f04de8874d5d6df3871891ab3c2c6fc",
+  "wholeScreenImagesUsedAsUI": false,
+  "figmaMcpUsed": false,
+  "detailIcons": "Original saved Figma node render, 2x PNG"
+}

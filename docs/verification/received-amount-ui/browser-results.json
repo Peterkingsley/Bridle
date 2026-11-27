@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-11-27T09:18:37.010Z",
+  "checks": [
+    "buy dark: separate actions, no amount control, idempotent/resumable intent, clipboard, receipt detection, confirmation, independent delivery, success receipt and Done",
+    "sell light: separate actions, no amount control, idempotent/resumable intent, clipboard, receipt detection, confirmation, independent delivery, success receipt and Done",
+    "buy light: separate actions, no amount control, idempotent/resumable intent, clipboard, receipt detection, confirmation, independent delivery, success receipt and Done",
+    "sell dark: separate actions, no amount control, idempotent/resumable intent, clipboard, receipt detection, confirmation, independent delivery, success receipt and Done",
+    "XRP destination tag is a separate required step; USD bank selection and Back retain compatible setup",
+    "320px viewport fits without horizontal overflow",
+    "buy dark: expired shows bounded status and refresh without execution",
+    "buy dark: under_review shows bounded status and refresh without execution",
+    "buy dark: failed shows bounded status and refresh without execution",
+    "buy dark: delivery_unknown shows bounded status and refresh without execution",
+    "sell light: expired shows bounded status and refresh without execution",
+    "sell light: under_review shows bounded status and refresh without execution",
+    "sell light: failed shows bounded status and refresh without execution",
+    "sell light: delivery_unknown shows bounded status and refresh without execution",
+    "unavailable provider mode has no trade-entry controls"
+  ],
+  "errors": [],
+  "source": "actual Fastify received/bank/KYC services and isolated PostgreSQL with injected session identity",
+  "realProviderCalls": false,
+  "nativeAcceptance": false
+}

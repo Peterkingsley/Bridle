@@ -1,3 +1,5 @@
+> Current mobile flow: [received-amount trades](received-amount-trades.md) supersede fixed-amount entry. This document retains the earlier fixture API and stored-data contract.
+
 # Module 18A trade and ledger contracts
 
 The shared TypeScript contracts are in `packages/domain/src/trade.ts`. Migration `0001_trade_foundation.sql` stores the monetary unit catalog, versioned quote snapshots, orders, order audit records and the journal. Account registration, provider adapters, operational settlement commands and reconciliation are separate modules. The current API runs with mock adapters.

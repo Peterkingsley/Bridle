@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-27T09:21:38.517Z",
+  "checks": [
+    "Add verified bank account, select it for review, Back retains the new account, and cancel nested picker returns to setup"
+  ],
+  "errors": [],
+  "source": "actual Fastify received/bank/KYC services and isolated PostgreSQL with injected session identity",
+  "realProviderCalls": false,
+  "nativeAcceptance": false
+}

@@ -40,6 +40,8 @@ SHA-256: `3969eecf9c89fad8f2cbcd98d8afa2ca30318eea949b2b8a48b453c58bcacad7`. Siz
 
 ## Development handoff
 
+**Implemented checkpoint, 27 November 2026:** the app now uses the received-amount flow below with signed simulated receipt/delivery events, durable owner-scoped intents, waiting/success screens in both themes and reopened receipts. See [current implementation](../received-amount-trades.md) and [verification](../verification/received-amount-ui/README.md). The following fixed-amount handoff describes the prior baseline; its provider-policy dependencies remain outstanding.
+
 App and backend code remain at Module 11 implementation commit `59cb3fd1adfa9a1fd7f89b889aea13669eafc5c0`. The existing Modules 09–11 still use fixed-amount fixture drafts/quotes. Normal financial providers remain unavailable; existing KYC, bank and environment restrictions remain. Metro and API were stopped to free RAM for Figma; code and configuration were unchanged.
 
 **Next: implement this revised contract across Buy/Sell before continuing the old Module 12 prompt unchanged.** Hiding amount input alone is insufficient. A server-owned funding/deposit intent must accept authenticated provider receipt events, derive immutable received amounts and applied terms, and execute conversion/delivery once. Preserve ownership, amount precision, environment isolation, event authentication, finality, idempotency, durable events and reconciliation. A client report, swipe or timer cannot advance financial truth.

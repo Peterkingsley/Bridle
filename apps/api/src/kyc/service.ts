@@ -110,6 +110,6 @@ export function createVerification(pool:Pool,options:{environment:Environment;ad
       return work(db);
     });
   }
-  return {status,start,ownedAction,callback,withTradeEligibility};
+  return {status,start,ownedAction,callback,withTradeEligibility,eligibilityInTransaction:async(db:PoolClient,userId:string)=>(await statusIn(db,userId)).eligibility};
 }
 export type VerificationService=ReturnType<typeof createVerification>;

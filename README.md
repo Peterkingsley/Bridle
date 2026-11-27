@@ -4,9 +4,14 @@ iOS and Android app foundation for the Bridle crypto–fiat exchange. The first 
 
 ## Start locally
 
-Success-screen design checkpoint (26 November 2026): all 44 current Buy/Sell success screens now match the original compact confirmation layout and show the confirmed amount, quantity and completed timeline. View Details opens the full receipt; Done returns Home. Waiting links are repaired and no amounts appear while waiting. [Current preview](docs/design/received-amount-ui/success-reference.png) and [saved-source checks](docs/design/success-saved-source-verification.json). Figma design only; app/backend implementation remains pending and cloud sync is unverified.
+Resume from the [development checkpoint](docs/development-status.md).
 
-Latest checkpoint (22 November 2026): the desktop Figma Buy/Sell redesign is saved, with one main action per screen and no amount entry. Buy detects fiat received; Sell detects crypto received. Both themes and Home links are updated. App/backend still use the Module 11 fixed-amount fixture contract. Next is implementing the revised receipt/intent contract before continuing Module 12 unchanged. See the [design handoff, backup and PNGs](docs/design/received-amount-flows.md). Cloud sync is unverified.
+Current development checkpoint (27 November 2026): Buy/Sell now use separate token, network and destination/account steps, with no amount entry. Durable intents derive exact terms from signed simulated receipts; success requires independent delivery confirmation. Both themes, receipts and the Home menu Transactions entry are connected. Real providers remain unavailable. Apply migration 0010 before starting the API. See the [implementation and remaining integrations](docs/received-amount-trades.md) and [verification](docs/verification/received-amount-ui/README.md).
+
+
+Success-screen design checkpoint (26 November 2026): all 44 current Buy/Sell success screens now match the original compact confirmation layout and show the confirmed amount, quantity and completed timeline. View Details opens the full receipt; Done returns Home. Waiting links are repaired and no amounts appear while waiting. [Current preview](docs/design/received-amount-ui/success-reference.png) and [saved-source checks](docs/design/success-saved-source-verification.json). The app/backend fixture implementation is now complete; see the current checkpoint below. Figma cloud sync is unverified.
+
+Latest checkpoint (22 November 2026): the desktop Figma Buy/Sell redesign is saved, with one main action per screen and no amount entry. Buy detects fiat received; Sell detects crypto received. Both themes and Home links are updated. This historical design checkpoint is superseded by the received-amount implementation below. See the [design handoff, backup and PNGs](docs/design/received-amount-flows.md). Cloud sync is unverified.
 
 Waiting-screen follow-up (23 November 2026): the Figma visual revision reuses the original conversion illustration, with centered waiting status and no amount on all 44 paths. [Preview in both themes](docs/design/received-amount-ui/waiting-reference.png). The local editable backup and source checks are recorded in the design handoff. The payment-details footer links were repaired and structurally verified on 26 November. App code is unchanged.
 

@@ -1,3 +1,5 @@
+> Current mobile flow: [received-amount trades](received-amount-trades.md) supersede fixed-amount entry. This document retains the earlier fixture API and stored-data contract.
+
 # Module 09: Buy quote, network and receiving wallet
 
 Checkpoint: 20 November 2026. Prompts 09A and 09B have a local fixture implementation through a server-confirmed test order in `awaiting_fiat`. There is no real executable quote, chain-address verification, payment instruction, funds movement or crypto delivery. Greenstreet remains selected; the founder has no ready partner account. Normal sandbox has `BRIDLE_BUY_MODE=unavailable` and keeps the existing KYC gate.

@@ -1,0 +1,54 @@
+{
+  "source": {
+    "figmaMcpUsed": false,
+    "sha256": "c6424cfddc34cf570a07a28efea6b6486f04de8874d5d6df3871891ab3c2c6fc",
+    "cloudSyncVerified": false,
+    "figmaBackup": "Bridle-success-reference-2026-11-26.fig"
+  },
+  "baselineCommit": "5b91c9e",
+  "database": {
+    "temporaryClustersStopped": true,
+    "migration": "0010_received_intents.sql",
+    "usualSandboxApplied": true,
+    "normalHealth": "ok",
+    "unauthenticatedCatalogStatus": 401
+  },
+  "tests": {
+    "isolatedSandbox": {
+      "mobile": 32,
+      "failed": 0,
+      "skipped": 0,
+      "api": 93
+    },
+    "uncaughtBrowserPageErrors": [],
+    "browserGroups": 15,
+    "lint": "passed",
+    "types": "passed",
+    "nestedBankGroup": 1,
+    "apiBuild": "passed",
+    "isolatedMock": {
+      "mobile": 32,
+      "failed": 0,
+      "skipped": 0,
+      "api": 93
+    },
+    "exports": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "receivedApi": 8
+  },
+  "scope": {
+    "independentDeliveryConfirmation": true,
+    "fullUnifiedTransactionHistory": false,
+    "signedSyntheticReceipts": true,
+    "privateEnvFilesChanged": false,
+    "realProviderCalls": false,
+    "revisedFlowLedgerPosting": false,
+    "nativeDeviceAcceptance": false,
+    "realFundsMovement": false
+  },
+  "checkedDate": "2026-11-27",
+  "status": "received-amount-fixture-implemented"
+}

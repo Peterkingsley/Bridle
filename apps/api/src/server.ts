@@ -24,6 +24,7 @@ import {createBuy} from './buy/service.js';
 import {mockBuy,unavailableBuy} from './providers/buy.js';
 import {createFunding} from './funding/service.js';
 import {createMockFunding,unavailableFunding} from './providers/funding.js';
+import {createReceived} from './received/service.js';
 
 try {
   const config = readConfig();
@@ -53,6 +54,7 @@ try {
     adapter:config.kyc.mode==='mock'?createMockVerification(config.kyc.mockSecret!):unavailableVerification}):undefined;
   const funding=pool?createFunding(pool,{environment:config.environment,adapter:config.funding.mode==='mock'?createMockFunding(pool,config.funding.mockSecret!):unavailableFunding,verification}):undefined;
   const server = createApp(config, {
+    received:pool?createReceived(pool,{environment:config.environment,enabled:{buy:config.buy.mode==='mock'&&config.funding.mode==='mock',sell:config.sell.mode==='mock'&&config.funding.mode==='mock'},secret:config.funding.mockSecret,verification}):undefined,
     funding,
     sell:pool?createSell(pool,{environment:config.environment,adapter:config.sell.mode==='mock'?mockSell:unavailableSell,verification}):undefined,
     buy:pool?createBuy(pool,{environment:config.environment,adapter:config.buy.mode==='mock'?mockBuy:unavailableBuy,verification}):undefined,

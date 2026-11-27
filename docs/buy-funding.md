@@ -1,3 +1,5 @@
+> Current mobile flow: [received-amount trades](received-amount-trades.md) supersede fixed-amount entry. This document retains the earlier fixture API and stored-data contract.
+
 # Module 10: Buy funding and crypto delivery
 
 Checkpoint: 20 November 2026. Prompts 10A and 10B are implemented and locally verified with deterministic fixtures. No financial partner account is ready. Greenstreet remains the selected, unverified provider; normal sandbox keeps Buy, bank lookup, KYC and funding unavailable. No real money or crypto moved.

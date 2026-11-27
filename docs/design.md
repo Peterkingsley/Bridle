@@ -84,6 +84,8 @@ Module 02 uses the latest local backup's welcome layers and source construction 
 
 Coin artwork is stored locally under `apps/mobile/assets/coins` and mounted by `CoinMark.tsx` in onboarding artwork and crypto selectors.
 
+The received-amount redesign is implemented in `received/ReceivedTradeFlow.tsx` with shared native controls and both themes. Original waiting illustrations were exported through the desktop Figma development plugin, without Figma MCP/API. The [art manifest](design/received-app-art.json) records their source IDs and geometry. Original compact success badges, receipt and network glyphs are reused. Screens remain functional UI, rather than full-screen image replacements. The header theme target is moved below the OS status area for safe-area access. New received-intent history uses the existing app card/text primitives; it is a bounded receipt-access extension, not a claim that the full original Transaction History design/module has been implemented. See [implementation and limits](received-amount-trades.md).
+
 | Coin | Original source |
 | --- | --- |
 | BTC | [Bitcoin Design](https://bitcoin.design/assets/images/guide/getting-started/visual-language/bitcoin-symbol.svg) |
