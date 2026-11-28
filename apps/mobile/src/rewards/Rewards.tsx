@@ -55,7 +55,7 @@ export function Rewards({ back, open }: { back: () => void; open: (action: Rewar
     </Surface>
 
     {tab === 'missions' ? <Missions open={open} /> : <Achievements />}
-    <Label size="caption" tone="muted" style={styles.fixtureNote}>Sample progress only — live reward rules are pending approval.</Label>
+    <Label size="caption" tone="muted" style={styles.fixtureNote}>Sandbox rewards only — XP has no cash, crypto or transfer value.</Label>
   </ScrollView>;
 }
 

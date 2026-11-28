@@ -14,7 +14,7 @@ export type * from './rewards.js';
 // terms, balances, or instructions to award XP.
 export const rewardFixture = {
   dataMode: 'fixture' as const,
-  rulesVersion: 'fixture-only-2026-11-27',
+  rulesVersion: 'sandbox-v1-2026-11-28',
   tier: 'Bronze Trader', level: 'Level 2', experience: 320, nextTierExperience: 1000,
   progress: [
     { label: 'First Trade', value: 'Done', complete: true },
@@ -34,6 +34,29 @@ export const rewardFixture = {
     { id: 'streak-5', title: '5 Day Streak', detail: 'Achievement unlocked', state: 'unlocked' },
     { id: 'trades-10', title: '10 Trades', detail: 'Locked achievement', state: 'locked' },
   ],
+} as const;
+export const rewardPolicy = {
+  version: 'sandbox-v1-2026-11-28',
+  ownerRole: 'Rewards Operations Lead',
+  resetTimezone: 'UTC',
+  tiers: [
+    { name: 'Bronze Trader', minimumXp: 0 },
+    { name: 'Silver Trader', minimumXp: 1000 },
+    { name: 'Gold Trader', minimumXp: 3000 },
+    { name: 'Platinum Trader', minimumXp: 7500 },
+  ],
+  rules: {
+    firstCompletedTrade: { xp: 50, cadence: 'once' },
+    identityVerified: { xp: 200, cadence: 'once' },
+    firstBankAccount: { xp: 100, cadence: 'once' },
+    volumeOneThousandUsd: { xp: 150, cadence: 'once' },
+    tenCompletedTrades: { xp: 200, cadence: 'once' },
+    fiveDayStreak: { xp: 100, cadence: 'once' },
+    dailyCompletedTrade: { xp: 25, cadence: 'daily' },
+    dailyVolumeOneHundredUsd: { xp: 50, cadence: 'daily' },
+  },
+  lateEventWindowHours: 72,
+  monetaryValue: false,
 } as const;
 // Versioned informational calculator policy, separate from executable pricing.
 export const calculatorPolicy={version:'calculator-2026-11-20',rounding:'truncate_receive',maxWholeDigits:30,maxInputFractionDigits:18,
