@@ -6,7 +6,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Inter_400Regular, Inter_500Medium, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { StatusBar } from 'expo-status-bar';
-import type { PreviewTheme, AccountProfile,HomeFixtureVariant } from '@bridle/domain';
+import type { PreviewTheme, AccountProfile,AppearancePreference,HomeFixtureVariant } from '@bridle/domain';
 import { ComponentPreview } from './ComponentPreview';
 import { destinations, Home, type Destination,type HomeFocusTarget } from './Home';
 import { palettes, ThemeContext } from './theme';
@@ -29,6 +29,7 @@ import { ReceivedHistory } from './received/ReceivedHistory';
 import { Rewards } from './rewards/Rewards';
 import { Profile } from './profile/Profile';
 import { Security } from './profile/Security';
+import {loadProfilePreferences} from './profile/api';
 
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
@@ -88,6 +89,15 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   useEffect(()=>onSessionExpired(()=>{setAccount(undefined);setIdentityPrompt(false);setOffline(false);setHomeFocus(undefined);setRoute('logIn');}),[]);
   useEffect(()=>{
     if(!account)return;
+    let active=true;
+    void loadProfilePreferences().then(preferences=>{
+      if(!active||preferences.appearance==='system')return;
+      setTheme(preferences.appearance);
+    }).catch(()=>{});
+    return()=>{active=false;};
+  },[account?.userId]);
+  useEffect(()=>{
+    if(!account)return;
     const controller=new AbortController();let checking=false;
     const check=async()=>{
       if(checking||AppState.currentState==='background')return;checking=true;
@@ -126,6 +136,11 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
     void AsyncStorage.setItem(themeKey, next).catch(() => {});
+  };
+  const applyAppearance=(appearance:AppearancePreference)=>{
+    if(appearance==='system')return;
+    setTheme(appearance);
+    void AsyncStorage.setItem(themeKey,appearance).catch(()=>{});
   };
   const finish = async (destination: 'signUp' | 'logIn') => {
     if (completing.current) return;
@@ -223,7 +238,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
   } else if(route==='buy') {
     screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity} existingOrder={hasExistingBuyOrder}><BuyFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
   } else if(route==='profile'&&account) {
-    screen=<Profile account={account} back={()=>setRoute('home')} theme={theme} onTheme={switchTheme} logout={()=>void logout()} open={target=>{
+    screen=<Profile account={account} back={()=>setRoute('home')} theme={theme} onTheme={switchTheme} onAppearanceSaved={applyAppearance} logout={()=>void logout()} open={target=>{
       if(target==='banks'){setBankReturn('profile');setRoute('banks');}
       else if(target==='rewards')setRoute('rewards');
       else if(target==='identity')setRoute('identity');

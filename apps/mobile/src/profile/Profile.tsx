@@ -8,10 +8,10 @@ import {loadProfilePreferences,saveProfilePreferences} from './api';
 
 type Page='main'|'edit'|'notifications'|'appearance';
 const defaults=(account:AccountProfile):ProfilePreferences=>({displayName:account.fullName,notifications:{transactions:true,product:false,marketing:true},appearance:'system'});
-export function Profile({account,back,open,theme,onTheme,logout}:{account:AccountProfile;back:()=>void;open:(route:'banks'|'rewards'|'identity'|'security')=>void;theme:'dark'|'light';onTheme:()=>void;logout:()=>void}) {
+export function Profile({account,back,open,theme,onTheme,onAppearanceSaved,logout}:{account:AccountProfile;back:()=>void;open:(route:'banks'|'rewards'|'identity'|'security')=>void;theme:'dark'|'light';onTheme:()=>void;onAppearanceSaved:(value:AppearancePreference)=>void;logout:()=>void}) {
  const colors=useTheme(),[page,setPage]=useState<Page>('main'),[prefs,setPrefs]=useState<ProfilePreferences>(defaults(account)),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{let live=true;void loadProfilePreferences().then(value=>live&&setPrefs(value)).catch(()=>live&&setStatus('Preferences are unavailable. Showing saved defaults.'));return()=>{live=false;};},[]);
- const save=async(next:ProfilePreferences)=>{setBusy(true);setStatus('');try{setPrefs(await saveProfilePreferences(next));setStatus('Saved.');setPage('main');}catch{setStatus('Couldn’t save changes. Please try again.');}finally{setBusy(false);}};
+ const save=async(next:ProfilePreferences)=>{setBusy(true);setStatus('');try{const saved=await saveProfilePreferences(next);setPrefs(saved);if(page==='appearance')onAppearanceSaved(saved.appearance);setStatus('Saved.');setPage('main');}catch{setStatus('Couldn’t save changes. Please try again.');}finally{setBusy(false);}};
  const heading=page==='main'?'Profile':page==='edit'?'Edit profile':page==='notifications'?'Notifications':'Appearance';
  return <ScrollView contentContainerStyle={styles.page}><View style={styles.header}><IconButton label="Back" icon="back" onPress={()=>page==='main'?back():setPage('main')}/><Label accessibilityRole="header" size="title" weight="bold">{heading}</Label></View>
  {status?<Label tone={status==='Saved.'?'result':'error'} accessibilityRole="alert">{status}</Label>:null}
