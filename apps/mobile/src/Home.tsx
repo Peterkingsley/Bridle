@@ -18,7 +18,7 @@ import {accountRequest} from './auth/api';
 import {checkedHomeOverview,emptyHomeSummary,homeFixture} from './home/overview';
 
 export const destinations = {
-  profile:'Profile',banks:'Bank Accounts',transactions:'Transactions',rewards:'Rewards · Missions',buy:'Buy Crypto',sell:'Sell Crypto',notifications:'Notifications',
+  profile:'Profile',banks:'Bank Accounts',transactions:'Transactions',rewards:'Rewards · Missions',buy:'Buy Crypto',sell:'Sell Crypto',notifications:'Notifications',security:'Security',
 } as const;
 export type Destination = keyof typeof destinations;
 const menuItems = [['profile','profile'],['banks','bank'],['transactions','transactions'],['rewards','rewards']] as const satisfies ReadonlyArray<readonly [Destination,IconName]>;

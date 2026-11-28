@@ -1,4 +1,12 @@
-# Development checkpoint — 27 November 2026
+# Development checkpoint — 28 November 2026
+
+## Module 16 — Profile, Settings and Security (in progress)
+
+Module 16A is implemented in the sandbox: Profile now has the approved identity/tier summary and working destinations for Edit profile, Rewards, Bank Accounts, Security, Notifications, Appearance and Customer service. The profile deliberately omits the removed Achievements, verification and repeated Bridle-brand rows. Display name, three notification choices and appearance preference are account-owned preferences in migration `0013_profile_preferences.sql`; reads and writes are authenticated and owner-scoped. The UI includes loading-safe defaults, saved/error feedback and restart-safe server persistence once the migration is applied.
+
+Module 16B remains next: Change password, purpose-bound email two-step enable/disable, device labels, signed-in devices and session revocation. The existing Module 04 server session endpoints already support listing/revoking authenticated sessions, but no Module 16B screen or sensitive-change flow is claimed complete. Customer service destination is intentionally truthful: no contact channel or provider has been approved.
+
+Validation for 16A: API and mobile typechecks passed, lint passed, API build passed and the mobile suite passed (33 tests). Native visual/device acceptance is still pending; no real notification provider was enabled.
 
 ## Module 15 — Rewards, Missions and Achievements (in progress)
 

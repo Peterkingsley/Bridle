@@ -25,6 +25,7 @@ import {mockBuy,unavailableBuy} from './providers/buy.js';
 import {createFunding} from './funding/service.js';
 import {createMockFunding,unavailableFunding} from './providers/funding.js';
 import {createReceived} from './received/service.js';
+import {createProfilePreferences} from './profile/service.js';
 
 try {
   const config = readConfig();
@@ -65,6 +66,7 @@ try {
     sessions:pool ? createStoredSessions(pool,config.environment) : undefined,
     registration,
     challenges,auth,social,verification,
+    profile:pool?createProfilePreferences(pool,config.environment):undefined,
   });
   if(config.funding.mode==='mock'&&funding){const timer=setInterval(()=>{void funding.tick().catch(()=>console.error('Fixture funding worker cycle failed; durable work remains queued.'));},2000);timer.unref();server.addHook('onClose',async()=>clearInterval(timer));}
   if (pool) server.addHook('onClose', () => pool.end());

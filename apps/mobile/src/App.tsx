@@ -27,6 +27,7 @@ import { BankAccountFlow } from './banks/BankAccountFlow';
 import { BuyFlow,hasExistingBuyOrder } from './buy/BuyFlow';
 import { ReceivedHistory } from './received/ReceivedHistory';
 import { Rewards } from './rewards/Rewards';
+import { Profile } from './profile/Profile';
 
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
@@ -35,7 +36,7 @@ const requestedFixture=process.env.EXPO_PUBLIC_BRIDLE_HOME_FIXTURE;
 const homeFixtureVariant:HomeFixtureVariant=requestedFixture==='after_buy'||requestedFixture==='after_sell'||requestedFixture==='new_account'?requestedFixture:'populated';
 const featureAvailability:Record<Destination,string>={profile:'Some profile features are currently unavailable.',banks:'Bank accounts are currently unavailable.',
   transactions:'Transaction history is currently unavailable.',rewards:'Rewards and missions are currently unavailable.',buy:'Buying crypto is currently unavailable.',sell:'Selling crypto is currently unavailable.',
-  notifications:'Your notification inbox is currently unavailable.'};
+  notifications:'Your notification inbox is currently unavailable.',security:'Security controls are coming in Module 16B.'};
 
 export default function App({ restoreSession = restoreAccountSession }: { restoreSession?: RestoreSession }) {
   const [route, setRoute] = useState<Route>('launch');
@@ -220,6 +221,13 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity} existingOrder={hasExistingSellOrder}><SellFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
   } else if(route==='buy') {
     screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity} existingOrder={hasExistingBuyOrder}><BuyFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
+  } else if(route==='profile'&&account) {
+    screen=<Profile account={account} back={()=>setRoute('home')} theme={theme} onTheme={switchTheme} logout={()=>void logout()} open={target=>{
+      if(target==='banks'){setBankReturn('profile');setRoute('banks');}
+      else if(target==='rewards')setRoute('rewards');
+      else if(target==='identity')setRoute('identity');
+      else setRoute('security' as Route);
+    }}/>;
   } else {
     screen = <ScrollView contentContainerStyle={styles.destination}>
       <View style={styles.header}>
@@ -227,13 +235,6 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
         <Label accessibilityRole="header" size="title" weight="bold">{destinations[route]}</Label>
       </View>
       <Surface><Label tone="muted">{featureAvailability[route]}</Label></Surface>
-      {route==='profile'&&account&&<>
-        {!!logoutError&&<Label tone="error" accessibilityRole="alert">{logoutError}</Label>}
-        {account.kycStatus!=='verified'&&<Button label="Verify your identity" onPress={()=>setRoute('identity')}/>}
-        <Button label="Bank Accounts" secondary onPress={()=>{setBankReturn('profile');setRoute('banks');}}/>
-        <Button label="Rewards" secondary onPress={()=>navigateFeature('rewards','menu')}/>
-        <Button label="Log out" loading={busy} onPress={()=>void logout()}/>
-      </>}
     </ScrollView>;
   }
   return <SafeAreaProvider>

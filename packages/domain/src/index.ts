@@ -9,6 +9,7 @@ export type * from './buy.js';
 export type * from './funding.js';
 export type * from './received.js';
 export type * from './rewards.js';
+export type * from './profile.js';
 // Module 15 is deliberately fixture-only until Bridle's reward owner approves
 // the production rules. These values are visual prototypes, not entitlement
 // terms, balances, or instructions to award XP.

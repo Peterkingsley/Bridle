@@ -26,11 +26,13 @@ import {fundingRoutes} from './funding/routes.js';
 import type {FundingService} from './funding/service.js';
 import {receivedRoutes} from './received/routes.js';
 import type {ReceivedService} from './received/service.js';
+import type {ProfilePreferenceService} from './profile/service.js';
+import {profileRoutes} from './profile/routes.js';
 
 export function createApp(
   config: Config,
   dependencies: { sessions?: SessionResolver; home?: HomePreviewProvider; orders?: OrderReader; registration?: RegistrationService;
-    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication;verification?:VerificationService;homeOverview?:HomeReader;rates?:RatesService;banks?:BankService;buy?:BuyService;sell?:SellService;funding?:FundingService;received?:ReceivedService } = {},
+    auth?:Authentication;challenges?:AuthChallenges;social?:SocialAuthentication;verification?:VerificationService;homeOverview?:HomeReader;rates?:RatesService;banks?:BankService;buy?:BuyService;sell?:SellService;funding?:FundingService;received?:ReceivedService;profile?:ProfilePreferenceService } = {},
 ) {
   const app = Fastify({ logger:false,bodyLimit:16384,ajv:{customOptions:{removeAdditional:false}} });
   const home = dependencies.home ?? createMockHomeProvider();
@@ -62,6 +64,7 @@ export function createApp(
   sellRoutes(app,{sell:dependencies.sell,sessions,webOrigin:config.webOrigin});
   fundingRoutes(app,{service:dependencies.funding,sessions,webOrigin:config.webOrigin});
   receivedRoutes(app,{service:dependencies.received,sessions,webOrigin:config.webOrigin});
+  profileRoutes(app,{service:dependencies.profile,sessions});
   // App construction without a reference reader fails closed, never fetches live
   // data implicitly and never falls back to sample prices.
   ratesRoutes(app,dependencies.rates??createRates({...config.rates,mode:config.rates.mode==='reference'?'unavailable':config.rates.mode}));
