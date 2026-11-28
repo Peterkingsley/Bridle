@@ -14,7 +14,7 @@ export interface AuthUser extends AccountProfile {id:string;email:string;full_na
   credential_version:number;second_factor_enabled:boolean;kyc_status:AccountProfile['kycStatus'];}
 export const profile=(user:AuthUser):AccountProfile=>({userId:user.id,fullName:user.full_name,emailVerified:true,kycStatus:user.kyc_status});
 export interface ChallengeOptions {
-  environment:Environment;pepper:string;email:Record<ChallengePurpose,VerificationEmail>;now?:()=>number;code?:()=>string;
+  environment:Environment;pepper:string;email:Record<Exclude<ChallengePurpose,'security_change'>,VerificationEmail>&Partial<Record<'security_change',VerificationEmail>>;now?:()=>number;code?:()=>string;
 }
 export function createAuthChallenges(pool:Pool,options:ChallengeOptions) {
   const {environment,pepper}=options;
@@ -32,7 +32,7 @@ export function createAuthChallenges(pool:Pool,options:ChallengeOptions) {
   }
   async function deliver(row:ChallengeRow,code:string):Promise<Result<EmailChallenge>> {
     let sent=true;
-    try{await options.email[row.purpose].send({to:row.email,code,idempotencyKey:environment+'/'+row.purpose+'/'+row.token_hash+'/'+row.generation});}
+    try{await (options.email[row.purpose]??options.email.login_second_factor).send({to:row.email,code,idempotencyKey:environment+'/'+row.purpose+'/'+row.token_hash+'/'+row.generation});}
     catch{sent=false;}
     await pool.query(`UPDATE bridle.auth_challenges SET delivery=$1 WHERE environment=$2 AND token_hash=$3 AND generation=$4 AND status='pending'`,
       [sent?'sent':'failed',environment,row.token_hash,row.generation]);
@@ -83,7 +83,7 @@ export function createAuthChallenges(pool:Pool,options:ChallengeOptions) {
       return result.ok?deliver(result.value,code):result;
     },
     async verify(purpose:ChallengePurpose,token:string,code:string,deviceLabel?:string):Promise<Result<
-      {resetToken:string}|{account:AccountProfile&{sessionToken:string;refreshToken:string}}>> {
+      {resetToken:string}|{securityToken:string}|{account:AccountProfile&{sessionToken:string;refreshToken:string}}>> {
       return transaction(pool,async db=>{
         const row=await locked(db,purpose,token);
         if(!row||row.status!=='pending')return fail('CHALLENGE_CLOSED');
@@ -96,11 +96,11 @@ export function createAuthChallenges(pool:Pool,options:ChallengeOptions) {
           await db.query('UPDATE bridle.auth_challenges SET attempts=attempts+1 WHERE environment=$1 AND token_hash=$2',[environment,row.token_hash]);
           return fail(row.attempts===4?'TOO_MANY_ATTEMPTS':'INVALID_CODE');
         }
-        if(purpose==='password_reset') {
-          const resetToken=opaqueToken();
+        if(purpose==='password_reset'||purpose==='security_change') {
+          const grantToken=opaqueToken();
           await db.query(`UPDATE bridle.auth_challenges SET status='verified',code_digest=NULL,grant_hash=$1,expires_at=$2 WHERE environment=$3 AND token_hash=$4`,
-            [tokenHash(resetToken),new Date(now()+600000),environment,row.token_hash]);
-          return {ok:true,value:{resetToken}};
+            [tokenHash(grantToken),new Date(now()+600000),environment,row.token_hash]);
+          return {ok:true,value:purpose==='password_reset'?{resetToken:grantToken}:{securityToken:grantToken}};
         }
         const credentials=await issueSession(db,environment,user.id,now(),deviceLabel);
         await db.query(`UPDATE bridle.auth_challenges SET status='used',code_digest=NULL WHERE environment=$1 AND token_hash=$2`,[environment,row.token_hash]);

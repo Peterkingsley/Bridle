@@ -35,15 +35,15 @@ try {
     environment:config.environment,pepper:config.otpPepper,email,
     code:config.mockEmailCode ? () => config.mockEmailCode! : undefined,
   }) : undefined;
-  const challengeEmail=async(purpose:'reset'|'login',templateId?:string)=>{
+  const challengeEmail=async(purpose:'reset'|'login'|'security',templateId?:string)=>{
     if(!config.resend)return createMockEmail();
-    const subject=purpose==='reset'?'Reset your Bridle password':'Your Bridle sign-in code';
+    const subject=purpose==='reset'?'Reset your Bridle password':purpose==='security'?'Confirm your Bridle security change':'Your Bridle sign-in code';
     return templateId?createResendEmail({...config.resend,templateId,subject}):createResendHtmlEmail({...config.resend,subject,
       htmlTemplate:await readFile(new URL('../templates/'+(purpose==='reset'?'reset-password':'login-code')+'.html',import.meta.url),'utf8')});
   };
   const challenges=pool&&config.otpPepper?createAuthChallenges(pool,{
     environment:config.environment,pepper:config.otpPepper,
-    email:{password_reset:await challengeEmail('reset',config.resend?.resetTemplateId),login_second_factor:await challengeEmail('login',config.resend?.secondFactorTemplateId)},
+    email:{password_reset:await challengeEmail('reset',config.resend?.resetTemplateId),login_second_factor:await challengeEmail('login',config.resend?.secondFactorTemplateId),security_change:await challengeEmail('security',config.resend?.secondFactorTemplateId)},
     code:config.mockEmailCode?()=>config.mockEmailCode!:undefined,
   }):undefined;
   const auth=pool&&config.otpPepper&&challenges?createAuthentication(pool,{environment:config.environment,pepper:config.otpPepper,challenges}):undefined;

@@ -23,6 +23,7 @@ const messages={
   PROVIDER_UNAVAILABLE:'This sign-in option isn’t available yet. Use your email and password.',
   INVALID_CALLBACK:'We couldn’t complete sign-in. Please try again.',
   ACCOUNT_LINK_REQUIRED:'Use your existing sign-in method to access this account. Linking requires verification in Security.',
+  PASSWORD_UNAVAILABLE:'This account uses social sign-in. Continue with Google or Apple to access it.',
 };
 export function sendAuth<T>(request:FastifyRequest,reply:FastifyReply,result:Result<T>,status=200) {
   if(result.ok)return reply.code(status).send(result.value);
@@ -66,6 +67,42 @@ export function accessRoutes(app:FastifyInstance,options:{auth?:Authentication;c
     if(!auth)return sendAuth(request,reply,fail('SERVICE_UNAVAILABLE'));
     await auth.logout(accessCredential(request),request.headers.origin?cookieValue(request,'bridle_refresh'):request.body.refreshToken);
     clearCredentials(reply,webOrigin);return reply.code(204).send();
+  });
+  app.get('/v1/auth/security',async(request,reply)=>{
+    const session=await sessions.resolve(request);
+    if(!auth||!session)return sendAuth(request,reply,fail('AUTHENTICATION_REQUIRED'));
+    const user=await auth.securityUser(session.userId);
+    if(!user)return sendAuth(request,reply,fail('AUTHENTICATION_REQUIRED'));
+    return {passwordAvailable:!!user.password_hash,twoStepEnabled:user.second_factor_enabled};
+  });
+  app.post<{Body:{currentPassword:string;newPassword:string}}>('/v1/auth/security/password',{schema:{body:closedObject({currentPassword:{type:'string',minLength:1,maxLength:128},newPassword:{type:'string',minLength:8,maxLength:128}})}},async(request,reply)=>{
+    const session=await sessions.resolve(request);
+    if(!auth||!session)return sendAuth(request,reply,fail('AUTHENTICATION_REQUIRED'));
+    if(Object.keys(resetPasswordValidation(request.body.newPassword,request.body.newPassword)).length)return sendAuth(request,reply,fail('INVALID_REQUEST'));
+    const result=await auth.changePassword(session.userId,request.body.currentPassword,request.body.newPassword);
+    if(result.ok)clearCredentials(reply,webOrigin);
+    return sendAuth(request,reply,result);
+  });
+  app.post('/v1/auth/security/two-step/start',async(request,reply)=>{
+    const session=await sessions.resolve(request);
+    if(!auth||!challenges||!session)return sendAuth(request,reply,fail('AUTHENTICATION_REQUIRED'));
+    const user=await auth.securityUser(session.userId);
+    if(!user)return sendAuth(request,reply,fail('AUTHENTICATION_REQUIRED'));
+    return sendAuth(request,reply,await challenges.start('security_change',user.email,user,request.ip),202);
+  });
+  for(const action of ['resume','resend','cancel'] as const) app.post<{Body:{challengeToken:string}}>(`/v1/auth/security/two-step/${action}`,{schema:{body:challengeBody}},async(request,reply)=>{
+    const session=await sessions.resolve(request);
+    if(!challenges||!session)return sendAuth(request,reply,fail('AUTHENTICATION_REQUIRED'));
+    if(action==='cancel'){await challenges.cancel('security_change',request.body.challengeToken);return reply.code(204).send();}
+    return sendAuth(request,reply,action==='resume'?await challenges.resume('security_change',request.body.challengeToken):await challenges.resend('security_change',request.body.challengeToken,request.ip));
+  });
+  app.post<{Body:{challengeToken:string;code:string;enabled:boolean}}>('/v1/auth/security/two-step/verify',{schema:{body:closedObject({challengeToken:token,code:{type:'string',pattern:'^[0-9]{6}$'},enabled:{type:'boolean'}})}},async(request,reply)=>{
+    const session=await sessions.resolve(request);
+    if(!auth||!challenges||!session)return sendAuth(request,reply,fail('AUTHENTICATION_REQUIRED'));
+    const proof=await challenges.verify('security_change',request.body.challengeToken,request.body.code);
+    if(!proof.ok)return sendAuth(request,reply,proof);
+    if(!('securityToken' in proof.value))return sendAuth(request,reply,fail('CHALLENGE_CLOSED'));
+    return sendAuth(request,reply,await auth.setSecondFactor(session.userId,proof.value.securityToken,request.body.enabled));
   });
   app.get('/v1/auth/sessions',async(request,reply)=>{
     const session=await sessions.resolve(request);

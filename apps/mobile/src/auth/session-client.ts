@@ -48,7 +48,7 @@ export function createAccountClient(options:{baseUrl:()=>string|undefined;fetche
     async request<T>(path:string,body?:unknown,signal?:AbortSignal):Promise<T> {
       try{return await raw<T>(path,body,signal);}
       catch(error){
-        const protectedPath=path==='/v1/session'||path==='/v1/home'||path.startsWith('/v1/auth/sessions')||path==='/v1/banks'||path.startsWith('/v1/banks?')||path==='/v1/bank-accounts'||path.startsWith('/v1/bank-accounts/')||path.startsWith('/v1/buy/')||path.startsWith('/v1/sell/');
+        const protectedPath=path==='/v1/session'||path==='/v1/home'||path.startsWith('/v1/auth/sessions')||path.startsWith('/v1/auth/security')||path==='/v1/banks'||path.startsWith('/v1/banks?')||path==='/v1/bank-accounts'||path.startsWith('/v1/bank-accounts/')||path.startsWith('/v1/buy/')||path.startsWith('/v1/sell/')||path.startsWith('/v1/profile/');
         if(!(error instanceof AccountError)||error.code!=='AUTHENTICATION_REQUIRED'||!protectedPath)throw error;
         await renew();
         try{return await raw<T>(path,body,signal);}

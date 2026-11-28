@@ -8,6 +8,30 @@ export function createAuthentication(pool:Pool,options:{environment:Environment;
   const {environment,pepper,challenges}=options,now=options.now??Date.now;
   const dummy=hash('Bridle non-account timing fixture',{type:argon2id,memoryCost:19456,timeCost:2,parallelism:1});
   return {
+    async securityUser(userId:string) {
+      return (await pool.query<AuthUser>('SELECT * FROM bridle.auth_users WHERE environment=$1 AND id=$2',[environment,userId])).rows[0];
+    },
+    async changePassword(userId:string,currentPassword:string,nextPassword:string) {
+      return transaction(pool,async db=>{
+        const user=(await db.query<AuthUser>('SELECT * FROM bridle.auth_users WHERE environment=$1 AND id=$2 FOR UPDATE',[environment,userId])).rows[0];
+        if(!user?.password_hash)return fail('PASSWORD_UNAVAILABLE');
+        if(!await verify(user.password_hash,currentPassword))return fail('INVALID_CREDENTIALS');
+        const passwordHash=await hash(nextPassword,{type:argon2id,memoryCost:19456,timeCost:2,parallelism:1});
+        await db.query('UPDATE bridle.auth_users SET password_hash=$1,credential_version=credential_version+1 WHERE environment=$2 AND id=$3',[passwordHash,environment,userId]);
+        await db.query('UPDATE bridle.auth_sessions SET revoked_at=$1 WHERE environment=$2 AND user_id=$3 AND revoked_at IS NULL',[new Date(now()),environment,userId]);
+        await db.query(`UPDATE bridle.auth_challenges SET status='revoked',code_digest=NULL,grant_hash=NULL WHERE environment=$1 AND user_id=$2 AND status IN ('pending','verified')`,[environment,userId]);
+        return {ok:true,value:undefined} as const;
+      });
+    },
+    async setSecondFactor(userId:string,securityToken:string,enabled:boolean) {
+      return transaction(pool,async db=>{
+        const challenge=(await db.query<{user_id:string|null;status:string;expires_at:Date}>('SELECT user_id,status,expires_at FROM bridle.auth_challenges WHERE environment=$1 AND purpose=\'security_change\' AND grant_hash=$2 FOR UPDATE',[environment,tokenHash(securityToken)])).rows[0];
+        if(!challenge||challenge.user_id!==userId||challenge.status!=='verified'||challenge.expires_at.getTime()<=now())return fail('CHALLENGE_CLOSED');
+        await db.query('UPDATE bridle.auth_users SET second_factor_enabled=$1 WHERE environment=$2 AND id=$3',[enabled,environment,userId]);
+        await db.query('UPDATE bridle.auth_challenges SET status=\'used\',grant_hash=NULL WHERE environment=$1 AND purpose=\'security_change\' AND grant_hash=$2',[environment,tokenHash(securityToken)]);
+        return {ok:true,value:undefined} as const;
+      });
+    },
     async login(email:string,password:string,ip:string,deviceLabel?:string):Promise<Result<LoginResult>> {
       const address=email.trim().toLowerCase();
       if(!await rateLimit(pool,environment,pepper,'login:ip',ip,30,now())||

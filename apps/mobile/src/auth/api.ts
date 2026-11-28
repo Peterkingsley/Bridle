@@ -75,6 +75,17 @@ export async function signOut() {
   await clearCredentials();await savePendingAccess(null);await savePendingSignup(null);
   return confirmed;
 }
+export type SecurityState={passwordAvailable:boolean;twoStepEnabled:boolean};
+export type SignedInDevice={id:string;label:string;createdAt:string;lastSeenAt:string;current:boolean};
+export const securityState=()=>accountRequest<SecurityState>('/v1/auth/security');
+export const signedInDevices=async()=> (await accountRequest<{devices:SignedInDevice[]}>('/v1/auth/sessions')).devices;
+export const revokeDevice=(sessionId:string)=>accountRequest<void>('/v1/auth/sessions/revoke',{sessionId});
+export const changePassword=(currentPassword:string,newPassword:string)=>accountRequest<void>('/v1/auth/security/password',{currentPassword,newPassword});
+export const beginTwoStep=()=>accountRequest<PendingSignup>('/v1/auth/security/two-step/start',{});
+export const resumeTwoStep=(challengeToken:string)=>accountRequest<EmailChallenge>('/v1/auth/security/two-step/resume',{challengeToken});
+export const resendTwoStep=(challengeToken:string)=>accountRequest<EmailChallenge>('/v1/auth/security/two-step/resend',{challengeToken});
+export const cancelTwoStep=(challengeToken:string)=>accountRequest<void>('/v1/auth/security/two-step/cancel',{challengeToken});
+export const verifyTwoStep=(challengeToken:string,code:string,enabled:boolean)=>accountRequest<void>('/v1/auth/security/two-step/verify',{challengeToken,code,enabled});
 export async function signInWithProvider(provider:IdentityProvider,intent:'signup'|'login'='login'):Promise<LoginResult|null> {
   const enabled=await accountRequest<Record<IdentityProvider,boolean>>('/v1/auth/providers');
   if(!enabled[provider])throw new AccountError('PROVIDER_UNAVAILABLE',(provider==='google'?'Google':'Apple')+' sign-in isn’t set up yet. Use your email and password.');

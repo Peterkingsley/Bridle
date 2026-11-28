@@ -28,6 +28,7 @@ import { BuyFlow,hasExistingBuyOrder } from './buy/BuyFlow';
 import { ReceivedHistory } from './received/ReceivedHistory';
 import { Rewards } from './rewards/Rewards';
 import { Profile } from './profile/Profile';
+import { Security } from './profile/Security';
 
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
@@ -228,6 +229,8 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       else if(target==='identity')setRoute('identity');
       else setRoute('security' as Route);
     }}/>;
+  } else if(route==='security') {
+    screen=<Security back={()=>setRoute('profile')} onSignedOut={()=>{setAccount(undefined);setIdentityPrompt(false);setRoute('logIn');}}/>;
   } else {
     screen = <ScrollView contentContainerStyle={styles.destination}>
       <View style={styles.header}>
