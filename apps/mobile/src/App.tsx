@@ -30,8 +30,9 @@ import { Rewards } from './rewards/Rewards';
 import { Profile } from './profile/Profile';
 import { Security } from './profile/Security';
 import {loadProfilePreferences} from './profile/api';
+import {Support} from './support/Support';
 
-type Route = EntryRoute | Destination | 'identity';
+type Route = EntryRoute | Destination | 'identity' | 'support';
 const themeKey = 'bridle.theme';
 const preview = process.env.EXPO_PUBLIC_BRIDLE_PREVIEW;
 const requestedFixture=process.env.EXPO_PUBLIC_BRIDLE_HOME_FIXTURE;
@@ -118,6 +119,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
     if (['signUp','logIn','recovery'].includes(route) && signupBack.current) { signupBack.current(); return true; }
     if ((route==='banks'||route==='buy'||route==='sell'||route==='transactions')&&bankBack.current){bankBack.current();return true;}
     if (route === 'identity') { setRoute('home'); return true; }
+    if (route === 'support') { setRoute('profile'); return true; }
     if (route in destinations) { setRoute('home'); return true; }
     const previous = entryBack(route as EntryRoute, slide);
     if (!previous) return false;
@@ -242,8 +244,11 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       if(target==='banks'){setBankReturn('profile');setRoute('banks');}
       else if(target==='rewards')setRoute('rewards');
       else if(target==='identity')setRoute('identity');
+      else if(target==='support')setRoute('support');
       else setRoute('security' as Route);
     }}/>;
+  } else if(route==='support') {
+    screen=<Support back={()=>setRoute('profile')}/>;
   } else if(route==='security') {
     screen=<Security back={()=>setRoute('profile')} onSignedOut={()=>{setAccount(undefined);setIdentityPrompt(false);setRoute('logIn');}}/>;
   } else {
