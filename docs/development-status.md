@@ -1,5 +1,11 @@
 # Development checkpoint — 27 November 2026
 
+## Module 15 — Rewards, Missions and Achievements (in progress)
+
+The Rewards entry is now live from Home → menu and Profile. It follows the approved Figma hierarchy: tier progress, a four-item milestone strip, the Trade & Earn explainer, daily missions and achievement states in both existing app themes. `Missions` and `Achievements` switch in-screen; the KYC and bank-account mission actions preserve a return route back to Rewards. All displayed XP, tier and mission outcomes are clearly labelled fixture data, separate from account balances and incapable of granting any entitlement.
+
+Production award rules are intentionally not active. Before the rule engine can award XP, appoint a reward-rule owner and approve: XP amounts, tier thresholds, mission conditions, achievement thresholds, daily-reset timezone, late-event/reversal handling and correction authority. The eventual server implementation must award only from authenticated final domain events, be versioned and idempotent, and never award for opening a screen or pressing a button.
+
 The received-amount redesign is implemented on top of Modules 01–13. Buy and Sell use separate selection steps with no amount field. Signed simulated receipt events determine exact terms. Buy success needs a separate simulated crypto-delivery confirmation. Sell conversion acceptance creates a queued payout; an immutable, beneficiary-bound payout submission and matching final payout confirmation are required before success. Pending, unknown, failed, returned and review payout outcomes remain visibly incomplete. Sell deposit instructions include a QR generated from its clearly marked test address. The waiting, success and receipt views work in both themes. Home → menu → Transactions reopens the new test trades and receipts. Completed owner transactions now offer authenticated downloadable PDF and SVG image receipts; native devices use the system save/share sheet and web downloads the file directly.
 
 Migrations 0010–0012 are applied to the usual local sandbox database. Normal financial/KYC adapters remain unavailable; no private environment file was changed to enable fixtures. Isolated test databases have been stopped. Test preview overrides are process-only. Existing auth, legacy drafts/orders, funding records and ledger data are preserved.

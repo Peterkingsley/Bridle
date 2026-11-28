@@ -8,6 +8,33 @@ export type * from './banks.js';
 export type * from './buy.js';
 export type * from './funding.js';
 export type * from './received.js';
+export type * from './rewards.js';
+// Module 15 is deliberately fixture-only until Bridle's reward owner approves
+// the production rules. These values are visual prototypes, not entitlement
+// terms, balances, or instructions to award XP.
+export const rewardFixture = {
+  dataMode: 'fixture' as const,
+  rulesVersion: 'fixture-only-2026-11-27',
+  tier: 'Bronze Trader', level: 'Level 2', experience: 320, nextTierExperience: 1000,
+  progress: [
+    { label: 'First Trade', value: 'Done', complete: true },
+    { label: '$1K Volume', value: '320', complete: false },
+    { label: '5 Day Streak', value: '0 days', complete: false },
+    { label: '10 Trades', value: '1 trade', complete: false },
+  ],
+  missions: [
+    { id: 'make-first-trade', title: 'Make 1 trade', xp: 50, state: 'done', action: 'none' },
+    { id: 'trade-100', title: 'Trade $100 or more', xp: 100, state: 'done', action: 'none' },
+    { id: 'complete-kyc', title: 'Complete KYC', xp: 200, state: 'pending', action: 'verify_identity' },
+    { id: 'add-bank-account', title: 'Add a bank account', xp: 100, state: 'available', action: 'add_bank_account' },
+  ],
+  achievements: [
+    { id: 'first-trade', title: 'First Trade', detail: 'Achievement unlocked', state: 'unlocked' },
+    { id: 'volume-1k', title: '$1K Volume', detail: 'Locked achievement', state: 'locked' },
+    { id: 'streak-5', title: '5 Day Streak', detail: 'Achievement unlocked', state: 'unlocked' },
+    { id: 'trades-10', title: '10 Trades', detail: 'Locked achievement', state: 'locked' },
+  ],
+} as const;
 // Versioned informational calculator policy, separate from executable pricing.
 export const calculatorPolicy={version:'calculator-2026-11-20',rounding:'truncate_receive',maxWholeDigits:30,maxInputFractionDigits:18,
   refreshMs:300000,cryptoStaleMs:600000,cryptoExpireMs:3600000,fiatStaleMs:129600000,fiatExpireMs:604800000} as const;

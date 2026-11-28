@@ -21,6 +21,9 @@ const paths = {
   key: 'M14 10a5 5 0 1 0-5 5h2l2 2h3v-3h3l2-2-3-3h-4Zm-6 0h.01',
   lock: 'M6 10h12v10H6zM8 10V7a4 4 0 1 1 8 0v3m-4 4v2',
   eye: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  trophy: 'M8 4h8v4a4 4 0 0 1-8 0V4Zm0 2H5v1a3 3 0 0 0 3 3m8-4h3v1a3 3 0 0 1-3 3m-4 2v5m-3 3h6M8 21h8',
+  sparkle: 'm12 3 1.4 5.6L19 10l-5.6 1.4L12 17l-1.4-5.6L5 10l5.6-1.4L12 3ZM19 16l.6 2.4L22 19l-2.4.6L19 22l-.6-2.4L16 19l2.4-.6L19 16Z',
+  checkCircle: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-4-9 2.5 2.5L16 9',
 } as const;
 
 export type IconName = keyof typeof paths;

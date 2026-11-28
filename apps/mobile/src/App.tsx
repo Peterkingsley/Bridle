@@ -26,6 +26,7 @@ import { TradeGate } from './kyc/TradeGate';
 import { BankAccountFlow } from './banks/BankAccountFlow';
 import { BuyFlow,hasExistingBuyOrder } from './buy/BuyFlow';
 import { ReceivedHistory } from './received/ReceivedHistory';
+import { Rewards } from './rewards/Rewards';
 
 type Route = EntryRoute | Destination | 'identity';
 const themeKey = 'bridle.theme';
@@ -39,9 +40,10 @@ const featureAvailability:Record<Destination,string>={profile:'Some profile feat
 export default function App({ restoreSession = restoreAccountSession }: { restoreSession?: RestoreSession }) {
   const [route, setRoute] = useState<Route>('launch');
   const [homeFocus,setHomeFocus]=useState<HomeFocusTarget>();
-  const [bankReturn,setBankReturn]=useState<'home'|'profile'>('home');
+  const [bankReturn,setBankReturn]=useState<'home'|'profile'|'rewards'>('home');
+  const [identityReturn,setIdentityReturn]=useState<'home'|'rewards'>('home');
   const navigateFeature=useCallback((next:Destination,origin?:HomeFocusTarget)=>{if(next==='banks')setBankReturn('home');setHomeFocus(origin);setRoute(next);},[]);
-  const openIdentity=useCallback(()=>setRoute('identity'),[]);
+  const openIdentity=useCallback(()=>{setIdentityReturn('home');setRoute('identity');},[]);
   const [slide, setSlide] = useState(0);
   const [theme, setTheme] = useState<PreviewTheme>('dark');
   const [ready, setReady] = useState(false);
@@ -201,7 +203,7 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       </Overlay>
     </>;
   } else if (route === 'identity') {
-    screen = <VerificationFlow back={()=>setRoute('home')} onTheme={switchTheme}
+    screen = <VerificationFlow back={()=>setRoute(identityReturn)} onTheme={switchTheme}
       onSummary={value=>setAccount(current=>current?{...current,kycStatus:value.state}:current)}/>;
   } else if (route==='banks') {
     const bankPreviewOrigin=preview==='banks'&&(process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW==='buy'||process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW==='sell')?process.env.EXPO_PUBLIC_BRIDLE_BANK_FLOW:undefined;
@@ -209,6 +211,11 @@ export default function App({ restoreSession = restoreAccountSession }: { restor
       origin={bankPreviewOrigin} scope={bankPreviewOrigin?{country:'NG',currency:'NGN'}:undefined} onSelected={bankPreviewOrigin?()=>setRoute('home'):undefined}/>;
   } else if(route==='transactions') {
     screen=<ReceivedHistory key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/>;
+  } else if(route==='rewards') {
+    screen=<Rewards back={()=>setRoute('home')} open={action=>{
+      if(action==='identity'){setIdentityReturn('rewards');setRoute('identity');}
+      else {setBankReturn('rewards');setRoute('banks');}
+    }}/>;
   } else if(route==='sell') {
     screen=<TradeGate back={()=>setRoute('home')} verify={openIdentity} existingOrder={hasExistingSellOrder}><SellFlow key={account?.userId??'preview'} back={()=>setRoute('home')} onTheme={switchTheme} bindBack={bindBankBack}/></TradeGate>;
   } else if(route==='buy') {
