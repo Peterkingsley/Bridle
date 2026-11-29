@@ -4,6 +4,7 @@ export const onboardingKey = 'bridle.onboarding.completed';
 export type EntryRoute = 'launch' | 'welcome' | 'signUp' | 'logIn' | 'recovery' | 'home';
 export type SessionState = 'authenticated' | 'signed-out' | 'unavailable';
 export type RestoreSession = (signal: AbortSignal) => Promise<SessionState | { state: SessionState; account?: AccountProfile }>;
+const defaultApiBaseUrl='https://bridle-api-sandbox.onrender.com';
 
 export interface EntryStorage {
   getItem(key: string): Promise<string | null>;
@@ -11,7 +12,7 @@ export interface EntryStorage {
 }
 
 export async function restoreApiSession(signal: AbortSignal, token?: string | null): Promise<SessionState> {
-  const baseUrl = process.env.EXPO_PUBLIC_BRIDLE_API_URL;
+  const baseUrl = process.env.EXPO_PUBLIC_BRIDLE_API_URL || defaultApiBaseUrl;
   if (!baseUrl) return 'signed-out';
   const response = await fetch(baseUrl.replace(/\/$/, '') + '/v1/session', {
     credentials: 'include', signal, headers: { Accept:'application/json',...(token ? { Authorization:'Bearer ' + token } : {}) },

@@ -9,10 +9,11 @@ import { runGoogleSignIn } from './google-flow';
 import { nativeAppleCredential } from './apple-sdk';
 import { runAppleSignIn } from './apple-flow';
 export {AccountError} from './session-client';
+const apiBaseUrl=()=>process.env.EXPO_PUBLIC_BRIDLE_API_URL||'https://bridle-api-sandbox.onrender.com';
 
 const expiredListeners=new Set<()=>void>();
 export function onSessionExpired(listener:()=>void){expiredListeners.add(listener);return()=>{expiredListeners.delete(listener);};}
-const client=createAccountClient({baseUrl:()=>process.env.EXPO_PUBLIC_BRIDLE_API_URL,
+const client=createAccountClient({baseUrl:apiBaseUrl,
   storage:{read:loadCredentials,write:saveCredentials,clear:clearCredentials,requiresTokens:Platform.OS!=='web'},
   onExpired:()=>{for(const listener of expiredListeners)listener();}});
 export const accountRequest=client.request;
@@ -106,7 +107,7 @@ export async function signInWithProvider(provider:IdentityProvider,intent:'signu
   return result;
 }
 export const restoreAccountSession:RestoreSession=async signal=>{
-  if(!process.env.EXPO_PUBLIC_BRIDLE_API_URL)return 'signed-out';
+  if(!apiBaseUrl())return 'signed-out';
   try {
     const account=await accountRequest<AccountProfile>('/v1/session',undefined,signal);
     if(typeof account.userId!=='string'||account.emailVerified!==true||typeof account.fullName!=='string')return 'unavailable';
