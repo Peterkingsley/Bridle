@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: bridle-api-sandbox
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:api
+    preDeployCommand: npm run db:migrate -w @bridle/api
+    startCommand: npm run start -w @bridle/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.1
+      - key: BRIDLE_ENV
+        value: sandbox
+      - key: BRIDLE_PROVIDER_MODE
+        value: mock
+      - key: BRIDLE_HOST
+        value: 0.0.0.0
+      - key: BRIDLE_EMAIL_MODE
+        value: mock
+      - key: BRIDLE_KYC_MODE
+        value: unavailable
+      - key: BRIDLE_RATES_MODE
+        value: unavailable
+      - key: BRIDLE_BANK_MODE
+        value: unavailable
+      - key: BRIDLE_BUY_MODE
+        value: unavailable
+      - key: BRIDLE_SELL_MODE
+        value: unavailable
+      - key: BRIDLE_FUNDING_MODE
+        value: unavailable
+      - key: BRIDLE_DATABASE_URL
+        fromDatabase:
+          name: bridle-sandbox-db
+          property: connectionString
+      - key: BRIDLE_OTP_PEPPER
+        sync: false
+      - key: BRIDLE_WEB_ORIGIN
+        sync: false
+
+databases:
+  - name: bridle-sandbox-db
+    plan: free
+    databaseName: bridle_sandbox
+    user: bridle

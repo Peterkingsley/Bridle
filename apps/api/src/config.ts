@@ -34,7 +34,7 @@ export function readConfig(input: NodeJS.ProcessEnv = process.env): Config {
     throw new Error('Only mock provider adapters are available.');
   }
 
-  const port = Number(input.BRIDLE_PORT ?? 3000);
+  const port = Number(input.PORT ?? input.BRIDLE_PORT ?? 3000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('BRIDLE_PORT must be an integer from 1 to 65535.');
   }
