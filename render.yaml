@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     buildCommand: npm ci && npm run build:api
-    startCommand: npm run start -w @bridle/api
+    startCommand: npm run db:migrate -w @bridle/api && npm run start -w @bridle/api
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
