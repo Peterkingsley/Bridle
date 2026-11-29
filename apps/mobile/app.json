@@ -30,6 +30,12 @@
       ],
       "./plugins/withWindowsCmakePaths.cjs",
       "expo-sharing"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f04be1c9-55e2-4b05-8291-eb27dedef615"
+      }
+    },
+    "owner": "akademiapp21"
   }
 }
